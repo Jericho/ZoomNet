@@ -17,7 +17,7 @@ namespace ZoomNet.Json
 		where T : Enum
 	{
 		// 'Preference' is used to determine which string value to use when serializing an enum value. The lower the number, the higher the preference.
-		private static readonly Dictionary<T, (List<(string Value, int Preference)> Strings, int IntValue)> _enumToString = new();
+		private static readonly Dictionary<T, (List<(string Value, int Preference)> Strings, long BackerValue)> _enumToString = new();
 
 		static StringEnumConverter()
 		{
@@ -38,7 +38,7 @@ namespace ZoomNet.Json
 				// THIS IS A VERY DELIBERATE CHOICE!
 				// When a given enum value is not decorated with any of the attributes, we want to use the integer value for serialization. This is mandated by the Zoom API.
 				// This "fallback" logic is implemented in the Write method below.
-				_enumToString.Add(enumValue, (new List<(string Value, int Preference)> { (name, int.MaxValue) }, System.Convert.ToInt32(enumValue)));
+				_enumToString.Add(enumValue, (new List<(string Value, int Preference)> { (name, int.MaxValue) }, System.Convert.ToInt64(enumValue)));
 
 				// Old logic favored MultipleValuesEnumMember default over EnumMember/JsonPropertyName/Description when serializing.
 				// To keep backward compatibility, set preferences accordingly:
@@ -78,7 +78,7 @@ namespace ZoomNet.Json
 
 			// In rare scenarios the Zoom API returns the numerical value as a string.
 			// For example: an integer value like 1 is returned as the string "1".
-			if (int.TryParse(stringValue, out int numberValue))
+			if (long.TryParse(stringValue, out long numberValue))
 			{
 				value = (T)Enum.ToObject(typeof(T), numberValue);
 				return true;
@@ -119,7 +119,7 @@ namespace ZoomNet.Json
 					else throw new JsonException($"There is no value in the {typeof(T).Name} enum that corresponds to '{stringValue}'.");
 
 				case JsonTokenType.Number:
-					var numberValue = reader.GetInt32();
+					var numberValue = reader.GetInt64();
 					return (T)Enum.ToObject(typeof(T), numberValue);
 
 				case JsonTokenType.Null:
