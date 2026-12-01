@@ -301,7 +301,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.UpdatedOn.ShouldBe(1628705277325.FromUnixTime(Internal.UnixTimePrecision.Milliseconds));
 			parsedEvent.Id.ShouldBe(MeetingId);
 			parsedEvent.Uuid.ShouldBe(MeetingUuid);
-			parsedEvent.HostId.ShouldBe(HostId);
+			parsedEvent.HostId.ShouldBe("I6zp-pPbTl22Z29H786Ixg");
 			parsedEvent.Type.ShouldBe(RecordingType.PersonnalMeeting);
 			parsedEvent.OldTitle.ShouldBe("My Old Personal Recording");
 			parsedEvent.NewTitle.ShouldBe("My New Personal Recording");
