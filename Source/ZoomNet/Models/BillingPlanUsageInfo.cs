@@ -43,7 +43,7 @@ namespace ZoomNet.Models
 
 		/// <summary>Gets or sets the United plan usage information.</summary>
 		[JsonPropertyName("plan_united")]
-		public BillingPlanUsage UnitedPlan { get; set; }
+		public BillingUnitedPlanUsage UnitedPlan { get; set; }
 
 		/// <summary>Gets or sets the Visitor Management plan usage information.</summary>
 		[JsonPropertyName("plan_visitor_management")]
@@ -72,6 +72,10 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the Node base plan usage information.</summary>
 		[JsonPropertyName("plan_znode_base")]
 		public BillingPlanUsage NodeBasePlan { get; set; }
+
+		/// <summary>Gets or sets the Zoom Clips Plus plan usage information.</summary>
+		[JsonPropertyName("plan_zoom_clips_plus")]
+		public BillingPlanUsage ZoomClipsPlusPlan { get; set; }
 
 		/// <summary>Gets or sets the Events plan usage information.</summary>
 		[JsonPropertyName("plan_zoom_events")]
