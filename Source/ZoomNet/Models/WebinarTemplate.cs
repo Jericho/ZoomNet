@@ -12,5 +12,9 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the Name of the template.</summary>
 		[JsonPropertyName("name")]
 		public string Name { get; set; }
+
+		/// <summary>Gets or sets the Type of the template.</summary>
+		[JsonPropertyName("type")]
+		public WebinarTemplateType Type { get; set; }
 	}
 }
