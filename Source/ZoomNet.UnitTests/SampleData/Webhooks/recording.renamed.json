@@ -6,14 +6,14 @@
     "operator": "admin@example.com",
     "operator_id": "z8yCxjabcdEFGHfp8uQ",
     "time_stamp": "1628705277325",
-    "object": {
+    "old_object": {
       "uuid": "4444AAAiAAAAAiAiAiiAii==",
       "id": 1234567890,
       "topic": "My Old Personal Recording",
       "type": 4,
       "host_id": "I6zp-pPbTl22Z29H786Ixg"
     },
-    "recording_file": {
+    "object": {
       "uuid": "4444AAAiAAAAAiAiAiiAii==",
       "id": 1234567890,
       "topic": "My New Personal Recording",
