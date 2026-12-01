@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Text.Json.Serialization;
 
 namespace ZoomNet.Models
@@ -19,13 +20,17 @@ namespace ZoomNet.Models
 		[JsonPropertyName("cms_user_id")]
 		public string CmsUserId { get; set; }
 
+		/// <summary>Gets or sets the cluster.</summary>
+		[JsonPropertyName("cluster")]
+		public string Cluster { get; set; }
+
 		/// <summary>Gets or sets the company.</summary>
 		[JsonPropertyName("company")]
 		public string Company { get; set; }
 
-		/// <summary>Gets or sets the date and time when the user was created.</summary>
-		[JsonPropertyName("created_at")]
-		public DateTime CreatedOn { get; set; }
+		/// <summary>Gets or sets the cost center.</summary>
+		[JsonPropertyName("cost_center")]
+		public string CostCenter { get; set; }
 
 		/// <summary>Gets or sets the custom attributes.</summary>
 		[JsonPropertyName("custom_attributes")]
@@ -34,6 +39,20 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the department.</summary>
 		[JsonPropertyName("dept")]
 		public string Department { get; set; }
+
+		/// <summary>Gets or sets the display name.</summary>
+		[JsonPropertyName("display_name")]
+		public string DisplayName { get; set; }
+
+		/// <summary>Gets or sets the divisions the user belongs to.</summary>
+		[JsonPropertyName("divisions")]
+		public Division[] Divisions { get; set; }
+
+		/// <summary>Gets or sets the ids of the division the user belongs to.</summary>
+		/// <remarks>Only a single division is supported.</remarks>
+		[JsonPropertyName("division_ids")]
+		[Obsolete("Replaced by Divisions")]
+		public string[] DivisionIds { get; set; }
 
 		/// <summary>Gets or sets a valid email address.</summary>
 		[JsonPropertyName("email")]
@@ -88,13 +107,18 @@ namespace ZoomNet.Models
 		[JsonPropertyName("last_name")]
 		public string LastName { get; set; }
 
+		/// <summary>Gets or sets the detailed license subscription information.</summary>
+		/// <remarks>Returned only for accounts with multiple subscription plans enabled that contain duplicate plans.</remarks>
+		[JsonPropertyName("license_info_list")]
+		public LicenseInfo[] Licenses { get; set; }
+
 		/// <summary>Gets or sets the location.</summary>
 		[JsonPropertyName("location")]
 		public string Location { get; set; }
 
-		/// <summary>Gets or sets the user's login method.</summary>
-		[JsonPropertyName("login_type")]
-		public LoginType LoginType { get; set; }
+		/// <summary>Gets or sets the user's login methods.</summary>
+		[JsonPropertyName("login_types")]
+		public LoginType[] LoginTypes { get; set; }
 
 		/// <summary>Gets or sets the manager.</summary>
 		[JsonPropertyName("manager")]
@@ -125,7 +149,7 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the united plan type.</summary>
 		/// <remarks>Only returned if user is enrolled in the Zoom United plan.</remarks>
 		[JsonPropertyName("plan_united_type")]
-		public string UnitedPlanType { get; set; }
+		public UnitedPlanType? UnitedPlanType { get; set; }
 
 		/// <summary>Gets or sets the personal meeting id.</summary>
 		[JsonPropertyName("pmi")]
@@ -163,12 +187,31 @@ namespace ZoomNet.Models
 		[JsonPropertyName("use_pmi")]
 		public bool UsePersonalMeetingId { get; set; }
 
+		/// <summary>Gets or sets the date and time when the user was created.</summary>
+		[JsonPropertyName("user_created_at")]
+		public DateTime CreatedOn { get; set; } = DateTime.MinValue; // Important to set a known default value so that DeprecatedCreatedOn does not overwrite a deserialized value.
+
+		/// <summary>Sets the date and time when the user was created.</summary>
+		[JsonPropertyName("created_at")]
+#if NET5_0_OR_GREATER
+		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
+#endif
+		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
+		public DateTime DeprecatedCreatedOn
+		{
+			set { if (CreatedOn == DateTime.MinValue) CreatedOn = value; }
+		}
+
 		/// <summary>Gets or sets the personal meeting room URL, if the user has one.</summary>
 		[JsonPropertyName("vanity_url")]
 		public string VanityUrl { get; set; }
 
-		/// <summary>Gets or sets a value indicating whether the user is verified or not.</summary>
+		/// <summary>Gets or sets a value indicating whether the user's email address for the Zoom account is verified.</summary>
 		[JsonPropertyName("verified")]
 		public bool IsVerified { get; set; }
+
+		/// <summary>Gets or sets a value indicating whether the user's email address for the Zoom account is verified.</summary>
+		[JsonPropertyName("zoom_one_type")]
+		public LicenseOption ZoomOneType { get; set; }
 	}
 }
