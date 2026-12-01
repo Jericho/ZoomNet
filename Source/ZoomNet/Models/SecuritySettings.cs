@@ -29,6 +29,11 @@ namespace ZoomNet.Models
 		[JsonPropertyName("end_to_end_encrypted_meetings")]
 		public bool EndToEndEncryptionEnabled { get; set; }
 
+		/// <summary>Gets or sets a value indicating whether passwords are required for participants joining all instant and scheduled meetings.</summary>
+		/// <remarks>Does not apply to Personal Meeting ID (PMI) meetings.</remarks>
+		[JsonPropertyName("meeting_password")]
+		public bool PasswordIsRequiredToJoinMeeting { get; set; }
+
 		/// <summary>Gets or sets the password requirements.</summary>
 		[JsonPropertyName("meeting_password_requirement")]
 		public PasswordRequirements PasswordRequirements { get; set; }
@@ -67,5 +72,13 @@ namespace ZoomNet.Models
 		/// </summary>
 		[JsonPropertyName("webinar_password")]
 		public bool GeneratePasswordForScheduledWebinars { get; set; }
+
+		/// <summary>
+		/// Gets or sets a value indicating whether all participants must join in FIPS mode.
+		/// A client restart is required for participants not already in FIPS mode.
+		/// Recommended for government-hardened organizations only.
+		/// </summary>
+		[JsonPropertyName("enforce_fips_mode")]
+		public bool EnforceFipsMode { get; set; }
 	}
 }
