@@ -25,10 +25,8 @@ namespace ZoomNet.Models
 		[JsonPropertyName("name")]
 		public string Name { get; set; }
 
-		/// <summary>
-		/// Gets or sets a value indicating whether the Personal Zoom Room will consume a Zoom Rooms license and have access to "Pro" features.
-		/// Note: this field will only be present for Personal Zoom Rooms.
-		/// </summary>
+		/// <summary>Gets or sets a value indicating whether the Personal Zoom Room will consume a Zoom Rooms license and have access to "Pro" features.</summary>
+		/// <remarks>Only be present for Personal Zoom Rooms.</remarks>
 		[JsonPropertyName("pro_device")]
 		public bool? IsProDevice { get; set; }
 
@@ -40,9 +38,9 @@ namespace ZoomNet.Models
 		[JsonPropertyName("status")]
 		public RoomStatus Status { get; set; }
 
-		/// <summary>Gets or sets the list of tag ID associated with the Zoom Room.</summary>
-		[JsonPropertyName("tag_ids")]
-		public string[] Tags { get; set; }
+		/// <summary>Gets or sets the tags associated with the Zoom Room.</summary>
+		[JsonPropertyName("tags")]
+		public RoomTagSummary[] Tags { get; set; }
 
 		/// <summary>Gets or sets the type.</summary>
 		[JsonPropertyName("type")]
