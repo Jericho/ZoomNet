@@ -49,6 +49,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("location")]
 		public string Location { get; set; }
 
+		/// <summary>Gets or sets the room location ID.</summary>
+		[JsonPropertyName("location_id")]
+		public string LocationId { get; set; }
+
 		/// <summary>Gets or sets the Zoom room microphone.</summary>
 		[JsonPropertyName("microphone")]
 		public string Microphone { get; set; }
