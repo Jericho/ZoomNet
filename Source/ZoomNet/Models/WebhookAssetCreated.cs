@@ -42,6 +42,14 @@ namespace ZoomNet.Models
 		[JsonPropertyName("date_time_ms")]
 		public DateTime CreatedOn { get; set; }
 
+		/// <summary>Gets or sets the division ID associated with the asset.</summary>
+		[JsonPropertyName("division_id")]
+		public string DivisionId { get; set; }
+
+		/// <summary>Gets or sets the division name associated with the asset.</summary>
+		[JsonPropertyName("division_name")]
+		public string DivisionName { get; set; }
+
 		/// <summary>Gets or sets the id of the user that last modified this data.</summary>
 		[JsonPropertyName("modified_by")]
 		public string ModifiedBy { get; set; }
