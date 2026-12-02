@@ -10,6 +10,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("duration")]
 		public int Duration { get; set; }
 
+		/// <summary>Gets or sets the email address of the webinar host.</summary>
+		[JsonPropertyName("host_email")]
+		public string HostEmail { get; set; }
+
 		/// <summary>Gets or sets the ID of the user who is set as the host of the webinar.</summary>
 		[JsonPropertyName("host_id")]
 		public string HostId { get; set; }
