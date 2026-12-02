@@ -161,11 +161,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.ModifiedFields.Length.ShouldBe(13);
 			parsedEvent.ModifiedFields.ShouldContain(f => f.FieldName == "settings");
 
-			parsedEvent.MeetingFields.ShouldNotBeNull();
-			parsedEvent.MeetingFields.Length.ShouldBe(14);
-			parsedEvent.MeetingFields.ShouldContain(f => f.FieldName == "id");
-			parsedEvent.MeetingFields.ShouldContain(f => f.FieldName == "uuid");
-			parsedEvent.MeetingFields.ShouldContain(f => f.FieldName == "topic");
+			VerifyMeetingInfo(parsedEvent.Meeting);
 		}
 
 		[Fact]
