@@ -104,7 +104,7 @@ namespace ZoomNet.Json
 						.Select(key => (FieldName: key, OldValue: oldMeetingValues[key], NewValue: (object)null))
 						.ToArray();
 
-					// Fields that are not present in the old values, but are present in the new  values. Presumably because they were added.
+					// Fields that are not present in the old values, but are present in the new values. Presumably because they were added.
 					var meetingFieldsValueWasAdded = newMeetingValues.Keys
 						.Where(key => !oldMeetingValues.ContainsKey(key))
 						.Select(key => (FieldName: key, OldValue: (object)null, NewValue: newMeetingValues[key]))
@@ -112,10 +112,6 @@ namespace ZoomNet.Json
 
 					// Combine the three arrays into a single array of modified fields.
 					meetingUpdatedEvent.ModifiedFields = meetingFieldsValueWasModified.Concat(meetingFieldsValueWasCleared).Concat(meetingFieldsValueWasAdded).ToArray();
-
-					meetingUpdatedEvent.MeetingFields = newMeetingValues
-						.Select(kvp => (FieldName: kvp.Key, Value: kvp.Value))
-						.ToArray();
 
 					return meetingUpdatedEvent;
 				case Models.Webhooks.EventType.MeetingPermanentlyDeleted:
@@ -328,7 +324,7 @@ namespace ZoomNet.Json
 						.Select(key => (FieldName: key, OldValue: oldWebinarValues[key], NewValue: (object)null))
 						.ToArray();
 
-					// Fields that are not present in the old values, but are present in the new  values. Presumably because they were added.
+					// Fields that are not present in the old values, but are present in the new values. Presumably because they were added.
 					var webinarFieldsValueWasAdded = newWebinarValues.Keys
 						.Where(key => !oldWebinarValues.ContainsKey(key))
 						.Select(key => (FieldName: key, OldValue: (object)null, NewValue: newWebinarValues[key]))
@@ -336,10 +332,6 @@ namespace ZoomNet.Json
 
 					// Combine the three arrays into a single array of modified fields.
 					webinarUpdatedEvent.ModifiedFields = webinarFieldsValueWasModified.Concat(webinarFieldsValueWasCleared).Concat(webinarFieldsValueWasAdded).ToArray();
-
-					webinarUpdatedEvent.WebinarFields = newWebinarValues
-						.Select(kvp => (FieldName: kvp.Key, Value: kvp.Value))
-						.ToArray();
 
 					return webinarUpdatedEvent;
 				case Models.Webhooks.EventType.WebinarPermanentlyDeleted:

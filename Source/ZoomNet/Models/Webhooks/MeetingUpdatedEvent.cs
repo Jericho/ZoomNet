@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace ZoomNet.Models.Webhooks
 {
 	/// <summary>This event is triggered when a meeting is updated.</summary>
-	public class MeetingUpdatedEvent : Event
+	public class MeetingUpdatedEvent : MeetingInfoEvent
 	{
 		/// <summary>Gets or sets the email address of the user who updated the meeting.</summary>
 		[JsonPropertyName("operator")]
@@ -23,9 +23,5 @@ namespace ZoomNet.Models.Webhooks
 
 		/// <summary>Gets or sets the fields that have been modified.</summary>
 		public (string FieldName, object OldValue, object NewValue)[] ModifiedFields { get; set; }
-
-		/// <summary>Gets or sets the fields about the meeting.</summary>
-		/// <remarks>Typically, this array will contain fields such as Id, Uuid, etc.</remarks>
-		public (string FieldName, object Value)[] MeetingFields { get; set; }
 	}
 }
