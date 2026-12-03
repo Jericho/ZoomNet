@@ -28,6 +28,9 @@ namespace ZoomNet.Json
 				case JsonTokenType.String:
 					return reader.GetDateTime();
 
+				case JsonTokenType.Number:
+					return reader.GetInt64().FromUnixTime(Internal.UnixTimePrecision.Milliseconds);
+
 				default:
 					throw new JsonException($"Unable to convert {reader.TokenType.ToString()} to DateTime");
 			}

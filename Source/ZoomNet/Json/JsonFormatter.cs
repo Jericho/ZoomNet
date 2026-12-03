@@ -171,7 +171,7 @@ namespace ZoomNet.Json
 				// For example:
 				//   - a few unit tests use a custom JSON with a node called 'this_is_a_test' which is intentionally not mapped to a class member
 				//   - some sample JSON files include an 'occurrences' node for non-reccurring webinars
-				UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
+				UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
 			};
 
 			DefaultSerializationContext = new ZoomNetJsonSerializerContext(DefaultSerializerOptions);
