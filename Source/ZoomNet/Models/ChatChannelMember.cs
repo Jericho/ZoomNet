@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace ZoomNet.Models
 {
 	/// <summary>Member in a channel.</summary>
-	public class ChatChannelMember
+	public class ChatChannelMember : ChatChannelMemberBasicInfo
 	{
 		/// <summary>Gets or sets a valid email address.</summary>
 		[JsonPropertyName("email")]
@@ -13,13 +13,17 @@ namespace ZoomNet.Models
 		[JsonPropertyName("first_name")]
 		public string FirstName { get; set; }
 
-		/// <summary>Gets or sets the member id.</summary>
-		[JsonPropertyName("id")]
-		public string Id { get; set; }
+		/// <summary>Gets or sets a value indicating whether the member is external.</summary>
+		[JsonPropertyName("is_external")]
+		public bool IsExternal { get; set; }
 
 		/// <summary>Gets or sets the last name.</summary>
 		[JsonPropertyName("last_name")]
 		public string LastName { get; set; }
+
+		/// <summary>Gets or sets the member's display name.</summary>
+		[JsonPropertyName("name")]
+		public string DisplayName { get; set; }
 
 		/// <summary>Gets or sets the role.</summary>
 		[JsonPropertyName("role")]
