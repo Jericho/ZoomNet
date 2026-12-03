@@ -5,10 +5,17 @@ namespace ZoomNet.Models
 	/// <summary>'Mention' in a chat message.</summary>
 	public class ChatMention
 	{
-		/// <summary>Gets or sets the contact being mentioned.</summary>
-		/// <remarks>Will be empty if <see cref="Type"/> is <see cref="ChatMentionType.All"/>.</remarks>
+		/// <summary>Gets or sets the user ID of the contact being mentioned.</summary>
+		/// <remarks>
+		/// Will be empty if <see cref="Type"/> is <see cref="ChatMentionType.All"/>.
+		/// Also empty if the contact does not belong to the same account as the current user.
+		/// </remarks>
 		[JsonPropertyName("at_contact")]
-		public string Contact { get; set; }
+		public string ContactUserId { get; set; }
+
+		/// <summary>Gets or sets the member ID of the contact being mentioned.</summary>
+		[JsonPropertyName("at_contact_member_id")]
+		public string ContactMemberId { get; set; }
 
 		/// <summary>Gets or sets the type of mention.</summary>
 		[JsonPropertyName("at_type")]
