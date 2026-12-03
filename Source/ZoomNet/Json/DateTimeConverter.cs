@@ -23,7 +23,7 @@ namespace ZoomNet.Json
 				// https://devforum.zoom.us/t/webhook-documentation-shows-unusual-date-time-format/147462
 				case JsonTokenType.String when reader.GetString().StartsWith("GMT", StringComparison.OrdinalIgnoreCase):
 					var dateTimeString = reader.GetString().Remove(0, 3);
-					return DateTime.ParseExact(dateTimeString, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
+					return DateTime.ParseExact(dateTimeString, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal);
 
 				case JsonTokenType.String:
 					return reader.GetDateTime();
