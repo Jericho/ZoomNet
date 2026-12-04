@@ -7,7 +7,7 @@ namespace ZoomNet.Models
 	public enum ParticipantDevice
 	{
 		/// <summary>Unknown.</summary>
-		[EnumMember(Value = "Unknown")]
+		[MultipleValuesEnumMember(DefaultValue = "Unknown", OtherValues = new[] { "" })]
 		Unknown,
 
 		/// <summary>The participant joined via PSTN.</summary>
