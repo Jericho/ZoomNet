@@ -1,4 +1,3 @@
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 using ZoomNet.Models;
@@ -9,7 +8,7 @@ namespace ZoomNet.Resources
 	/// Allows you to manage meetings that occured in the past.
 	/// </summary>
 	/// <remarks>
-	/// See <a href="https://marketplace.zoom.us/docs/api-reference/zoom-api/meetings/meetings">Zoom documentation</a> for more information.
+	/// See <a href="https://developers.zoom.us/docs/api/meetings/#tag/meetings">Zoom documentation</a> for more information.
 	/// </remarks>
 	public interface IPastMeetings
 	{
@@ -55,19 +54,5 @@ namespace ZoomNet.Resources
 		/// An array of <see cref="PollResult" />.
 		/// </returns>
 		Task<PollResult[]> GetPollResultsAsync(long meetingId, CancellationToken cancellationToken = default);
-
-		/// <summary>
-		/// Get a list of files sent via in-meeting chat during a meeting.
-		/// </summary>
-		/// <remarks>
-		/// The in-meeting files are deleted after 24 hours of the meeting completion time.
-		/// </remarks>
-		/// <param name="meetingId">The meeting identifier.</param>
-		/// <param name="cancellationToken">The cancellation token.</param>
-		/// <returns>
-		/// An array of <see cref="MeetingFile" />.
-		/// </returns>
-		[Obsolete("This method has been deprecated and is no longer supported due to GCM encryption updates for security purposes")]
-		Task<MeetingFile[]> GetFilesAsync(long meetingId, CancellationToken cancellationToken = default);
 	}
 }
