@@ -28,7 +28,7 @@ namespace ZoomNet.UnitTests.Json
 			var result = converter.Read(ref jsonReader, objectType, options);
 
 			// Assert
-			result.ShouldBeEmpty();
+			result.ShouldBe(ParticipantDevice.Unknown);
 		}
 
 		[Fact]
@@ -58,10 +58,7 @@ namespace ZoomNet.UnitTests.Json
 		public void Write_single()
 		{
 			// Arrange
-			var value = new[]
-			{
-				ParticipantDevice.Windows
-			};
+			var value = ParticipantDevice.Windows;
 			var ms = new MemoryStream();
 			var jsonWriter = new Utf8JsonWriter(ms);
 			var options = new JsonSerializerOptions();
@@ -78,33 +75,6 @@ namespace ZoomNet.UnitTests.Json
 
 			// Assert
 			result.ShouldBe("\"Windows\"");
-		}
-
-		[Fact]
-		public void Write_multiple()
-		{
-			// Arrange
-			var value = new[]
-			{
-				ParticipantDevice.Unknown,
-				ParticipantDevice.Phone
-			};
-			var ms = new MemoryStream();
-			var jsonWriter = new Utf8JsonWriter(ms);
-			var options = new JsonSerializerOptions();
-
-			var converter = new ParticipantDeviceConverter();
-
-			// Act
-			converter.Write(jsonWriter, value, options);
-			jsonWriter.Flush();
-
-			ms.Position = 0;
-			var sr = new StreamReader(ms);
-			var result = sr.ReadToEnd();
-
-			// Assert
-			result.ShouldBe("\"Unknown \\u002B Phone\"");
 		}
 
 		[Theory]
@@ -138,17 +108,14 @@ namespace ZoomNet.UnitTests.Json
 			var result = converter.Read(ref jsonReader, objectType, JsonFormatter.DefaultDeserializerOptions);
 
 			// Assert
-			result.ShouldNotBeNull();
-			result.ShouldBeOfType<ParticipantDevice[]>();
-			result.Length.ShouldBe(1);
-			result[0].ShouldBe(expectedValue);
+			result.ShouldBe(expectedValue);
 		}
 
 		[Fact]
 		public void Read_multiple()
 		{
 			// Arrange
-			var json = "\"Unknown + Phone\"";
+			var json = "\"Windows + Phone\"";
 
 			var jsonUtf8 = (ReadOnlySpan<byte>)Encoding.UTF8.GetBytes(json);
 			var jsonReader = new Utf8JsonReader(jsonUtf8);
@@ -161,11 +128,7 @@ namespace ZoomNet.UnitTests.Json
 			var result = converter.Read(ref jsonReader, objectType, JsonFormatter.DefaultDeserializerOptions);
 
 			// Assert
-			result.ShouldNotBeNull();
-			result.ShouldBeOfType<ParticipantDevice[]>();
-			result.Length.ShouldBe(2);
-			result[0].ShouldBe(ParticipantDevice.Unknown);
-			result[1].ShouldBe(ParticipantDevice.Phone);
+			result.ShouldBe(ParticipantDevice.Windows);
 		}
 	}
 }
