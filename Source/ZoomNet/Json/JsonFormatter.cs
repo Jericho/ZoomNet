@@ -167,9 +167,11 @@ namespace ZoomNet.Json
 
 				// For debugging purposes, change the following to 'Disallow' and run the unit tests.
 				// It will highlight JSON nodes from the sample JSON files in Endpoint.resx that are not mapped to a class member.
-				// Please note that there will also be a few false-positives.
-				// For instance, a few unit tests use a JSON with a node called 'this_is_a_test' which is intentionally not mapped to a class member .
-				UnmappedMemberHandling = JsonUnmappedMemberHandling.Skip,
+				// Please note that there will also be a few false-positives that can be ignored.
+				// For example:
+				//   - a few unit tests use a custom JSON with a node called 'this_is_a_test' which is intentionally not mapped to a class member
+				//   - some sample JSON files include an 'occurrences' node for non-reccurring webinars
+				UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
 			};
 
 			DefaultSerializationContext = new ZoomNetJsonSerializerContext(DefaultSerializerOptions);

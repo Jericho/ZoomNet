@@ -20,14 +20,14 @@ namespace ZoomNet.Resources
 		/// <param name="pagingToken">The paging token.</param>
 		/// <param name="cancellationToken">The cancellation token.</param>
 		/// <returns>
-		/// An array of <see cref="Contact">contacts</see>.
+		/// An array of <see cref="ContactInfo">contacts</see>.
 		/// </returns>
 		/// <remarks>
 		/// There's a note in the Zoom API documentation that say: "This API only supports user-managed OAuth app."
 		/// When invoking this method and using any other type of app, such as a Server-to-server oauth app for example,
 		/// the Zoom api returns the following message: Invalid access token, does not contain scopes:[team_chat:read:list_contacts].
 		/// </remarks>
-		Task<PaginatedResponseWithToken<Contact>> GetAllAsync(ContactType type = ContactType.Internal, int recordsPerPage = 30, string pagingToken = null, CancellationToken cancellationToken = default);
+		Task<PaginatedResponseWithToken<ContactBasicInfo>> GetAllAsync(ContactType type = ContactType.Internal, int recordsPerPage = 30, string pagingToken = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Search contacts.
@@ -38,7 +38,7 @@ namespace ZoomNet.Resources
 		/// <param name="pagingToken">The paging token.</param>
 		/// <param name="cancellationToken">The cancellation token.</param>
 		/// <returns>
-		/// An array of <see cref="Contact">contacts</see>.
+		/// An array of <see cref="ContactInfo">contacts</see>.
 		/// </returns>
 		Task<PaginatedResponseWithToken<Contact>> SearchAsync(string keyword, bool queryPresenceStatus = true, int recordsPerPage = 1, string pagingToken = null, CancellationToken cancellationToken = default);
 
@@ -49,13 +49,13 @@ namespace ZoomNet.Resources
 		/// <param name="queryPresenceStatus">Indicate whether you want the status of a contact to be included in the response.</param>
 		/// <param name="cancellationToken">The cancellation token.</param>
 		/// <returns>
-		/// The <see cref="Contact"/>.
+		/// The <see cref="ContactInfo"/>.
 		/// </returns>
 		/// <remarks>
 		/// There's a note in the Zoom API documentation that say: "This API only supports user-managed OAuth app."
 		/// When invoking this method and using any other type of app, such as a Server-to-server oauth app for example,
 		/// the Zoom api returns the following message: Invalid access token, does not contain scopes:[team_chat:read:contact].
 		/// </remarks>
-		Task<Contact> GetAsync(string contactId, bool queryPresenceStatus = true, CancellationToken cancellationToken = default);
+		Task<ContactInfo> GetAsync(string contactId, bool queryPresenceStatus = true, CancellationToken cancellationToken = default);
 	}
 }

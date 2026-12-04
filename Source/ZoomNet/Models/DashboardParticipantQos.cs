@@ -39,6 +39,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("audio_output")]
 		public PacketQualityOfServiceMetrics AudioOutput { get; set; }
 
+		/// <summary>Gets or sets the CPU pressure level.</summary>
+		[JsonPropertyName("cpu_pressure_level")]
+		public CpuPressure CpuPressure { get; set; }
+
 		/// <summary>Gets or sets the CPU usage data.</summary>
 		[JsonPropertyName("cpu_usage")]
 		public CpuUsage CpuUsage { get; set; }
@@ -49,11 +53,11 @@ namespace ZoomNet.Models
 
 		/// <summary>Gets or sets the value of metrics on video being sent from a Cloud Room Connector used by the participant to join the meeting.</summary>
 		[JsonPropertyName("video_device_from_crc")]
-		public PacketQualityOfServiceMetrics VideoDeviceFromCrc { get; set; }
+		public VideoQualityOfServiceMetrics VideoDeviceFromCrc { get; set; }
 
 		/// <summary>Gets or sets the value of metrics on video received by a participant who joined the meeting via a Cloud Room Connector.</summary>
 		[JsonPropertyName("video_device_to_crc")]
-		public PacketQualityOfServiceMetrics VideoDeviceToCrc { get; set; }
+		public VideoQualityOfServiceMetrics VideoDeviceToCrc { get; set; }
 
 		/// <summary>Gets or sets video input data.</summary>
 		[JsonPropertyName("video_input")]
@@ -62,5 +66,49 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets video output data.</summary>
 		[JsonPropertyName("video_output")]
 		public VideoQualityOfServiceMetrics VideoOutput { get; set; }
+
+		/// <summary>Gets or sets the metrics for screen sharing by a participant who joined the meeting via the web client.</summary>
+		[JsonPropertyName("as_device_from_rwg")]
+		public VideoQualityOfServiceMetrics ScreensharingFromWeb { get; set; }
+
+		/// <summary>Gets or sets output metrics for screen sharing received by a participant who joined the meeting via the web client.</summary>
+		[JsonPropertyName("as_device_to_rwg")]
+		public VideoQualityOfServiceMetrics ScreensharingToWeb { get; set; }
+
+		/// <summary>Gets or sets the metrics for audio sent by a participant who joined the meeting via the web client.</summary>
+		[JsonPropertyName("audio_device_from_rwg")]
+		public PacketQualityOfServiceMetrics AudioDeviceFromWeb { get; set; }
+
+		/// <summary>Gets or sets the metrics for audio received by a participant who joined the meeting via web client.</summary>
+		[JsonPropertyName("audio_device_to_rwg")]
+		public PacketQualityOfServiceMetrics AudioDeviceToWeb { get; set; }
+
+		/// <summary>Gets or sets the metrics for video input being sent by a participant who joined the meeting via the web client.</summary>
+		[JsonPropertyName("video_device_from_rwg")]
+		public VideoQualityOfServiceMetrics VideoDeviceFromWeb { get; set; }
+
+		/// <summary>Gets or sets the metrics for video output being sent by a participant who joined the meeting via the web client.</summary>
+		[JsonPropertyName("video_device_to_rwg")]
+		public VideoQualityOfServiceMetrics VideoDeviceToWeb { get; set; }
+
+		/// <summary>Gets or sets the QoS metrics for the wireless network's RSSI sent by a participant who joined the meeting through a wireless network.</summary>
+		[JsonPropertyName("wifi_rssi")]
+		public WifiQualityOfServiceMetrics WifiSignalStrength { get; set; }
+
+		/// <summary>Gets or sets the metrics for audio socket breaks for a participant who joined the meeting.</summary>
+		[JsonPropertyName("audio_socket_break")]
+		public SocketBreakQualityOfServiceMetrics AudioSocketBreak { get; set; }
+
+		/// <summary>Gets or sets the metrics for video socket breaks for a participant who joined the meeting.</summary>
+		[JsonPropertyName("video_socket_break")]
+		public SocketBreakQualityOfServiceMetrics VideoSocketBreak { get; set; }
+
+		/// <summary>Gets or sets the metrics for screen sharing socket breaks for a participant who joined the meeting.</summary>
+		[JsonPropertyName("as_socket_break")]
+		public SocketBreakQualityOfServiceMetrics ScreenshareSocketBreak { get; set; }
+
+		/// <summary>Gets or sets the metric for command socket breaks for a participant who joined the meeting.</summary>
+		[JsonPropertyName("command_socket_break")]
+		public SocketBreakQualityOfServiceMetrics CommandSocketBreak { get; set; }
 	}
 }

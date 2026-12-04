@@ -15,7 +15,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 	{
 		#region private fields
 
-		private const string CallId = "6998252113337041462";
+		private const string CallId = "066bd0dee0066150033";
 		private const string PhoneNumberA = "+12092592844";
 		private const string PhoneNumberB = "+12058945456";
 		private const string CallElementId = "20231008-48c1dfd4-91ce-4df5-8495-7c9e33d10869";
@@ -24,6 +24,17 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private const string RecordingId = "c71b360f6e774e3aa101453117b7e1a7";
 		private const string ChannelId = "5c01a45b-53a8-4773-b244-beb670c13357";
 		private const string SipId = "VeSbXj3yttX-ghGskIP_ew..d90446d0@10002222.zoomdev.us";
+		private const string smsAccountId = "2TP-coFVSnmyvYZogk8gAg";
+		private const string callerMediaCallId = "6986878782238080581";
+		private const string callerAccountId = "TQTvjT52Tmi_wrhASNNOEw";
+		private const string callerFlowCallId = "6997939173429971528";
+		private static readonly DateTime callLogDeleteTimestamp = new DateTime(2024, 7, 24, 5, 43, 43, DateTimeKind.Utc);
+		private static readonly DateTime executeTimestamp = new DateTime(2024, 10, 9, 8, 10, 11, 128, DateTimeKind.Utc);
+		private static readonly DateTime callLogRemovedTimestamp = new DateTime(2021, 4, 23, 5, 21, 21, 301, DateTimeKind.Utc);
+		private static readonly DateTime callerMediaDate = new DateTime(2021, 7, 20, 5, 38, 4, DateTimeKind.Utc);
+		private static readonly DateTime callLogTimestamp = new DateTime(2021, 6, 9, 5, 55, 32, 807, DateTimeKind.Utc);
+		private static readonly DateTime smsEventTimestamp = new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc);
+		private static readonly DateTime voicemailDeletedTimestamp = new DateTime(2021, 4, 23, 5, 23, 56, 400, DateTimeKind.Utc);
 
 		private static readonly DateTime answeredTimestamp = new DateTime(2021, 8, 19, 21, 12, 38, DateTimeKind.Utc);
 		private static readonly DateTime ringingStartedTimestamp = new DateTime(2021, 8, 19, 21, 12, 28, DateTimeKind.Utc);
@@ -38,13 +49,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeAnsweredEvent>(WebhooksResource.phone_callee_answered);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeAnswered);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeAnswered, new DateTime(2021, 8, 19, 21, 12, 50, 749, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "6998252113337041462");
 
 			parsedEvent.AnsweredOn.ShouldBe(answeredTimestamp);
 			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
 
 			VerifyVoipParty(parsedEvent.CallInfo.Caller, extensionNumber: null, extensionType: null);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, extensionId: null, extensionType: null);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, extensionId: null, extensionType: null, connectionType: PhoneCallConnectionType.Voip);
 			VerifyForwardedBy(parsedEvent.ForwardedBy);
 			VerifyRedirectForwardedBy(parsedEvent.RedirectForwardedBy);
 		}
@@ -54,14 +65,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeEndedEvent>(WebhooksResource.phone_callee_ended);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeEnded);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeEnded, new DateTime(2021, 8, 19, 21, 12, 56, 754, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "6998252113337041462");
 
 			parsedEvent.AnsweredOn.ShouldBe(answeredTimestamp);
 			parsedEvent.EndedOn.ShouldBe(callEndedTimestamp);
 			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
 
 			VerifyVoipParty(parsedEvent.CallInfo.Caller, extensionNumber: null, extensionType: null);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, connectionType: PhoneCallConnectionType.Voip);
 			VerifyForwardedBy(parsedEvent.ForwardedBy);
 			VerifyRedirectForwardedBy(parsedEvent.RedirectForwardedBy);
 		}
@@ -71,12 +82,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeHoldEvent>(WebhooksResource.phone_callee_hold);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeHold);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeHold, new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc), "2TP-coFVSnmyvYZogk8gAg", "6986878782238080581");
 
-			parsedEvent.HoldStartedOn.ShouldBe(timestamp);
+			parsedEvent.HoldStartedOn.ShouldBe(new DateTime(2021, 7, 20, 5, 38, 4, DateTimeKind.Utc));
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -84,13 +95,28 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeMeetingInvitingEvent>(WebhooksResource.phone_callee_meeting_inviting);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMeetingInviting);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMeetingInviting, new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc), "2TP-coFVSnmyvYZogk8gAg", "6986878782238080581");
 
-			parsedEvent.EscalatedAt.ShouldBe(timestamp);
+			parsedEvent.EscalatedAt.ShouldBe(new DateTime(2021, 7, 20, 5, 38, 4, DateTimeKind.Utc));
 			parsedEvent.MeetingId.ShouldBe("987654321");
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			var caller = parsedEvent.CallInfo.Caller;
+			caller.ShouldNotBeNull();
+			caller.ExtensionType.ShouldBe(PhoneCallExtensionType.User);
+			caller.ExtensionNumber.ShouldBe(555011);
+			caller.PhoneNumber.ShouldBe("555011");
+			caller.ConnectionType.ShouldBe(PhoneCallConnectionType.Voip);
+
+			var callee = parsedEvent.CallInfo.Callee;
+			callee.ShouldNotBeNull();
+			callee.ExtensionId.ShouldBe("52OdSKGSSS-EOyJwQncFvA");
+			callee.ExtensionType.ShouldBe(PhoneCallExtensionType.User);
+			callee.UserId.ShouldBe("kRQpbWO5TV6E7wxEYOKFWw");
+			callee.Timezone.ShouldBe(TimeZones.Asia_Shanghai);
+			callee.ExtensionNumber.ShouldBe(555010);
+			callee.PhoneNumber.ShouldBe("555010");
+			callee.DeviceId.ShouldBe("f7aLLSmqRpiWP0U3U6CaNA");
+			callee.ConnectionType.ShouldBe(PhoneCallConnectionType.Voip);
 		}
 
 		[Fact]
@@ -98,14 +124,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeMissedEvent>(WebhooksResource.phone_callee_missed);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMissed);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMissed, new DateTime(2021, 8, 19, 21, 15, 55, 259, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "6998252731812285292");
 
-			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
-			parsedEvent.EndedOn.ShouldBe(callEndedTimestamp);
-			parsedEvent.HandupResult.ShouldBe("No Answer");
+			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 19, 21, 15, 29, DateTimeKind.Utc));
+			parsedEvent.EndedOn.ShouldBe(new DateTime(2021, 8, 19, 21, 15, 42, DateTimeKind.Utc));
+			parsedEvent.HandupResult.ShouldBeNull();
 
 			VerifyVoipParty(parsedEvent.CallInfo.Caller, extensionNumber: null, extensionType: null);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, extensionType: PhoneCallExtensionType.CallQueue, connectionType: PhoneCallConnectionType.Voip);
 			VerifyForwardedBy(parsedEvent.ForwardedBy);
 			VerifyRedirectForwardedBy(parsedEvent.RedirectForwardedBy);
 		}
@@ -115,12 +141,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeMuteEvent>(WebhooksResource.phone_callee_mute);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMute);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeMute, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.MutedOn.ShouldBe(timestamp);
+			parsedEvent.MutedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -128,14 +154,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeParkedEvent>(WebhooksResource.phone_callee_parked);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeParked);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeParked, new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc), "2TP-coFVSnmyvYZogk8gAg", "6986878782238080581");
 
-			parsedEvent.ParkedOn.ShouldBe(timestamp);
+			parsedEvent.ParkedOn.ShouldBe(new DateTime(2021, 7, 20, 5, 38, 4, DateTimeKind.Utc));
 			parsedEvent.ParkCode.ShouldBe("*869");
 			parsedEvent.ParkFailureReason.ShouldBe("Park successfully.");
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, phoneNumber: "810003", connectionType: PhoneCallConnectionType.PstnOnNet);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -143,14 +169,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeRejectedEvent>(WebhooksResource.phone_callee_rejected);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeRejected);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeRejected, new DateTime(2021, 8, 20, 0, 52, 35, 266, DateTimeKind.Utc), callerAccountId, "6998308781135528785");
 
-			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
-			parsedEvent.EndedOn.ShouldBe(callEndedTimestamp);
+			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 20, 0, 52, 20, DateTimeKind.Utc));
+			parsedEvent.EndedOn.ShouldBe(new DateTime(2021, 8, 20, 0, 52, 22, DateTimeKind.Utc));
 			parsedEvent.HandupResult.ShouldBeNull();
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller, deviceType: "Windows_Client(5.7.5.939)");
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: "Windows_Client(5.7.5.939)");
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, deviceType: "Windows_Client(5.7.5.939)", extensionNumber: 1045, phoneNumber: "1045");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: "Windows_Client(5.7.5.939)", connectionType: PhoneCallConnectionType.Voip, phoneNumber: "1002");
 		}
 
 		[Fact]
@@ -158,12 +184,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeRingingEvent>(WebhooksResource.phone_callee_ringing);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeRinging);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeRinging, new DateTime(2021, 8, 19, 21, 12, 41, 742, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "6998252113337041462");
 
 			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
 
 			VerifyVoipParty(parsedEvent.CallInfo.Caller, extensionNumber: null, extensionType: null);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, extensionId: null);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, extensionId: null, connectionType: PhoneCallConnectionType.Voip);
 			VerifyForwardedBy(parsedEvent.ForwardedBy);
 			VerifyRedirectForwardedBy(parsedEvent.RedirectForwardedBy);
 		}
@@ -173,12 +199,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeUnholdEvent>(WebhooksResource.phone_callee_unhold);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeUnhold);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeUnhold, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.HoldEndedOn.ShouldBe(timestamp);
+			parsedEvent.HoldEndedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -186,12 +212,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeUnmuteEvent>(WebhooksResource.phone_callee_unmute);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeUnmute);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeUnmute, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.UnmutedOn.ShouldBe(timestamp);
+			parsedEvent.UnmutedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Caller);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Caller, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Callee, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -199,13 +225,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerConnectedEvent>(WebhooksResource.phone_caller_connected);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerConnected);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerConnected, new DateTime(2021, 8, 19, 0, 58, 32, 775, DateTimeKind.Utc), callerAccountId, callerFlowCallId);
 
-			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
-			parsedEvent.ConnectedOn.ShouldBe(answeredTimestamp);
+			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 58, 2, DateTimeKind.Utc));
+			parsedEvent.ConnectedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 58, 20, DateTimeKind.Utc));
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionType: null);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionNumber: 12092592844, extensionType: null);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, connectionType: PhoneCallConnectionType.Voip);
 		}
 
 		[Fact]
@@ -213,15 +239,15 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerEndedEvent>(WebhooksResource.phone_caller_ended);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerEnded);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerEnded, new DateTime(2021, 8, 19, 0, 59, 24, 287, DateTimeKind.Utc), callerAccountId, callerFlowCallId);
 
-			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
-			parsedEvent.AnsweredOn.ShouldBe(answeredTimestamp);
-			parsedEvent.EndedOn.ShouldBe(callEndedTimestamp);
+			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 58, 2, DateTimeKind.Utc));
+			parsedEvent.AnsweredOn.ShouldBeNull();
+			parsedEvent.EndedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 59, 11, DateTimeKind.Utc));
 			parsedEvent.HandupResult.ShouldBeNull();
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionNumber: 12092592844);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, connectionType: PhoneCallConnectionType.Voip);
 		}
 
 		[Fact]
@@ -229,12 +255,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerHoldEvent>(WebhooksResource.phone_caller_hold);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerHold);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerHold, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.HoldStartedOn.ShouldBe(timestamp);
+			parsedEvent.HoldStartedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -242,13 +268,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerMeetingInvitingEvent>(WebhooksResource.phone_caller_meeting_inviting);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerMeetingInviting);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerMeetingInviting, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.EscalatedAt.ShouldBe(timestamp);
+			parsedEvent.EscalatedAt.ShouldBe(callerMediaDate);
 			parsedEvent.MeetingId.ShouldBe("987654321");
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionNumber: 555011, phoneNumber: "555011");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "555010", extensionNumber: 555010, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -256,12 +282,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerMuteEvent>(WebhooksResource.phone_caller_mute);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerMute);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerMute, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.MutedOn.ShouldBe(timestamp);
+			parsedEvent.MutedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -269,12 +295,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerRingingEvent>(WebhooksResource.phone_caller_ringing);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerRinging);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerRinging, new DateTime(2021, 8, 19, 0, 58, 32, 756, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "6997939173429971528");
 
-			parsedEvent.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
+			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 58, 2, DateTimeKind.Utc));
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionNumber: 12092592844, connectionType: PhoneCallConnectionType.PstnOffNet);
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, connectionType: PhoneCallConnectionType.Voip);
 		}
 
 		[Fact]
@@ -282,12 +308,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerUnholdEvent>(WebhooksResource.phone_caller_unhold);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerUnhold);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerUnhold, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.HoldEndedOn.ShouldBe(timestamp);
+			parsedEvent.HoldEndedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -295,12 +321,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerUnmuteEvent>(WebhooksResource.phone_caller_unmute);
 
-			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerUnmute);
+			VerifyPhoneCallFlowEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerUnmute, smsEventTimestamp, smsAccountId, callerMediaCallId);
 
-			parsedEvent.UnmutedOn.ShouldBe(timestamp);
+			parsedEvent.UnmutedOn.ShouldBe(callerMediaDate);
 
-			VerifyVoipParty(parsedEvent.CallInfo.Callee);
-			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null);
+			VerifyVoipParty(parsedEvent.CallInfo.Callee, phoneNumber: "810003");
+			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, deviceType: null, connectionType: PhoneCallConnectionType.Voip, phoneNumber: "810005", extensionNumber: 810005, userId: "kRQpbWO5TV6E7wxEYOKFWw", timezone: TimeZones.Asia_Shanghai);
 		}
 
 		[Fact]
@@ -308,11 +334,11 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallElementDeletedEvent>(WebhooksResource.phone_call_element_deleted);
 
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallElementDeleted);
+			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallElementDeleted, callLogDeleteTimestamp, "Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.DeleteAll.ShouldBeFalse();
 			parsedEvent.MoveToTrash.ShouldBeTrue();
-			parsedEvent.ExecuteTime.ShouldBe(timestamp);
+			parsedEvent.ExecuteTime.ShouldBe(executeTimestamp);
 
 			parsedEvent.CallElementIds.ShouldNotBeNull();
 			parsedEvent.CallElementIds.ShouldHaveSingleItem();
@@ -322,43 +348,19 @@ namespace ZoomNet.UnitTests.WebhookParser
 		[Fact]
 		public void PhoneCallHistoryDeleted()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCallHistoryDeletedEvent>(WebhooksResource.phone_call_history_deleted);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallHistoryDeleted);
-
-			parsedEvent.DeleteAll.ShouldBeFalse();
-			parsedEvent.MoveToTrash.ShouldBeTrue();
-			parsedEvent.ExecuteTime.ShouldBe(timestamp);
-
-			parsedEvent.CallLogIds.ShouldNotBeNull();
-			parsedEvent.CallLogIds.ShouldHaveSingleItem();
-			parsedEvent.CallLogIds[0].ShouldBe("20240724-9a0887ca-da53-4c62-b32a-563789ef264e");
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCallHistoryDeletedEvent>(WebhooksResource.phone_call_history_deleted));
 		}
 
 		[Fact]
 		public void PhoneCallLogDeleted()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCallLogDeletedEvent>(WebhooksResource.phone_call_log_deleted);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallLogDeleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-			parsedEvent.CallLogs[0].Id.ShouldBe("9a0887ca-da53-4c62-b32a-563789ef264e");
-			parsedEvent.CallLogs[0].CallId.ShouldBe(CallId);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCallLogDeletedEvent>(WebhooksResource.phone_call_log_deleted));
 		}
 
 		[Fact]
 		public void PhoneCallLogPermanentlyDeletedEvent()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCallLogPermanentlyDeletedEvent>(WebhooksResource.phone_call_log_permanently_deleted);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallLogPermanentlyDeleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-			parsedEvent.CallLogs[0].Id.ShouldBe("9a0887ca-da53-4c62-b32a-563789ef264e");
-			parsedEvent.CallLogs[0].CallId.ShouldBe(CallId);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCallLogPermanentlyDeletedEvent>(WebhooksResource.phone_call_log_permanently_deleted));
 		}
 
 		[Fact]
@@ -366,7 +368,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCalleeCallElementCompletedEvent>(WebhooksResource.phone_callee_call_element_completed);
 
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeCallElementCompleted);
+			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeCallElementCompleted, callLogTimestamp, callerAccountId, "IqoQmDRqS-aIoXqV_FZ88w");
 
 			parsedEvent.CallElements.ShouldNotBeNull();
 			parsedEvent.CallElements.ShouldHaveSingleItem();
@@ -379,7 +381,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneCallerCallElementCompletedEvent>(WebhooksResource.phone_caller_call_element_completed);
 
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerCallElementCompleted);
+			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerCallElementCompleted, new DateTime(2021, 6, 9, 5, 55, 32, 807, DateTimeKind.Utc), "TQTvjT52Tmi_wrhASNNOEw", "IqoQmDRqS-aIoXqV_FZ88w");
 
 			parsedEvent.CallElements.ShouldNotBeNull();
 			parsedEvent.CallElements.ShouldHaveSingleItem();
@@ -390,53 +392,25 @@ namespace ZoomNet.UnitTests.WebhookParser
 		[Fact]
 		public void PhoneCalleeCallHistoryCompleted()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCalleeCallHistoryCompletedEvent>(WebhooksResource.phone_callee_call_history_completed);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeCallHistoryCompleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-
-			VerifyCallElement(parsedEvent.CallLogs[0], callElementId: null, callHistoryUuid: null);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCalleeCallHistoryCompletedEvent>(WebhooksResource.phone_callee_call_history_completed));
 		}
 
 		[Fact]
 		public void PhoneCallerCallHistoryCompleted()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCallerCallHistoryCompletedEvent>(WebhooksResource.phone_caller_call_history_completed);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerCallHistoryCompleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-
-			VerifyCallElement(parsedEvent.CallLogs[0], callElementId: null, callHistoryUuid: null);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCallerCallHistoryCompletedEvent>(WebhooksResource.phone_caller_call_history_completed));
 		}
 
 		[Fact]
 		public void PhoneCalleeCallLogCompleted()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCalleeCallLogCompletedEvent>(WebhooksResource.phone_callee_call_log_completed);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCalleeCallLogCompleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-
-			VerifyUserCallLog(parsedEvent.CallLogs[0]);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCalleeCallLogCompletedEvent>(WebhooksResource.phone_callee_call_log_completed));
 		}
 
 		[Fact]
 		public void PhoneCallerCallLogCompletd()
 		{
-			var parsedEvent = ParseWebhookEvent<PhoneCallerCallLogCompletedEvent>(WebhooksResource.phone_caller_call_log_completed);
-
-			VerifyPhoneCallLogOperationEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneCallerCallLogCompleted);
-
-			parsedEvent.CallLogs.ShouldNotBeNull();
-			parsedEvent.CallLogs.ShouldHaveSingleItem();
-
-			VerifyUserCallLog(parsedEvent.CallLogs[0]);
+			Should.Throw<NotSupportedException>(() => ParseWebhookEvent<PhoneCallerCallLogCompletedEvent>(WebhooksResource.phone_caller_call_log_completed));
 		}
 
 		[Fact]
@@ -462,7 +436,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Recordings.ShouldNotBeNull();
 			parsedEvent.Recordings.ShouldHaveSingleItem();
 
-			VerifyPhoneCallRecording(parsedEvent.Recordings[0]);
+			VerifyPhoneCallRecording(parsedEvent.Recordings[0], userId: "w0RChiauQeqRlv5fgxYULQ");
 		}
 
 		[Fact]
@@ -470,13 +444,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneRecordingDeletedEvent>(WebhooksResource.phone_recording_deleted);
 
-			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingDeleted);
+			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingDeleted, new DateTime(2021, 4, 23, 5, 21, 21, 301, DateTimeKind.Utc), "Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.Recordings.ShouldNotBeNull();
 			parsedEvent.Recordings.ShouldHaveSingleItem();
 
-			parsedEvent.Recordings[0].Id.ShouldBe(RecordingId);
-			parsedEvent.Recordings[0].CallId.ShouldBe(CallId);
+			parsedEvent.Recordings[0].Id.ShouldBe("9a0887ca-da53-4c62-b32a-563789ef264e");
+			parsedEvent.Recordings[0].CallId.ShouldBe("6954218111457544837");
 		}
 
 		[Fact]
@@ -484,7 +458,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneRecordingFailedEvent>(WebhooksResource.phone_recording_failed);
 
-			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingFailed);
+			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingFailed, accountId: "TAjiGweoTLeK72SaeocBZg");
 
 			VerifyPhoneCallRecordingSimple(parsedEvent.Recording);
 
@@ -511,13 +485,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneRecordingPermanentlyDeletedEvent>(WebhooksResource.phone_recording_permanently_deleted);
 
-			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingPermanentlyDeleted);
+			VerifyRecordingEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneRecordingPermanentlyDeleted, new DateTime(2021, 4, 23, 5, 21, 21, 301, DateTimeKind.Utc), "Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.Recordings.ShouldNotBeNull();
 			parsedEvent.Recordings.ShouldHaveSingleItem();
 
-			parsedEvent.Recordings[0].Id.ShouldBe(RecordingId);
-			parsedEvent.Recordings[0].CallId.ShouldBe(CallId);
+			parsedEvent.Recordings[0].Id.ShouldBe("9a0887ca-da53-4c62-b32a-563789ef264e");
+			parsedEvent.Recordings[0].CallId.ShouldBe("6954218111457544837");
 		}
 
 		[Fact]
@@ -580,7 +554,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsCampaignNumberOptInEvent>(WebhooksResource.phone_sms_campaign_number_opt_in);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsCampaignNumberOptIn);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsCampaignNumberOptIn, smsEventTimestamp, smsAccountId);
 
 			VerifySmsCampaignOptStatuses(parsedEvent.SmsCampaignNumbers);
 		}
@@ -590,7 +564,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsCampaignNumberOptOutEvent>(WebhooksResource.phone_sms_campaign_number_opt_out);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsCampaignNumberOptOut);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsCampaignNumberOptOut, smsEventTimestamp, smsAccountId);
 
 			VerifySmsCampaignOptStatuses(parsedEvent.SmsCampaignNumbers);
 		}
@@ -600,7 +574,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsEtiquetteBlockEvent>(WebhooksResource.phone_sms_etiquette_block);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsEtiquetteBlock);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsEtiquetteBlock, smsEventTimestamp, smsAccountId);
 
 			VerifySmsEtiquettePolicy(parsedEvent.Policy, "Company's SSN blocking policy");
 		}
@@ -610,7 +584,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsEtiquetteWarnEvent>(WebhooksResource.phone_sms_etiquette_warn);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsEtiquetteWarn);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsEtiquetteWarn, smsEventTimestamp, smsAccountId);
 
 			VerifySmsEtiquettePolicy(parsedEvent.Policy, "Company's SSN warning policy");
 		}
@@ -620,9 +594,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsReceivedEvent>(WebhooksResource.phone_sms_received);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsReceived);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsReceived, smsEventTimestamp, smsAccountId);
 
-			VerifySmsMessage(parsedEvent.Message, ownerTeamId: "milmMfm3SYCwkraYIriNiQ", ownerSenderUserId: null, failureReason: null);
+			VerifySmsMessage(parsedEvent.Message, ownerTeamId: "milmMfm3SYCwkraYIriNiQ", ownerSenderUserId: null, failureReason: null, recipientId: "RMITfuhuuxyzyuyyi3Kfg", recipientDisplayName: "Tomcat");
 		}
 
 		[Fact]
@@ -630,7 +604,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsSentEvent>(WebhooksResource.phone_sms_sent);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsSent);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsSent, smsEventTimestamp, smsAccountId);
 
 			VerifySmsMessage(parsedEvent.Message, isMessageOwner: null);
 		}
@@ -640,9 +614,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneSmsSentFailedEvent>(WebhooksResource.phone_sms_sent_failed);
 
-			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsSentFailed);
+			VerifyPhoneSmsEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneSmsSentFailed, smsEventTimestamp, smsAccountId);
 
-			VerifySmsMessage(parsedEvent.Message);
+			VerifySmsMessage(parsedEvent.Message, ownerSenderUserId: null, partiesHaveDetails: false);
 		}
 
 		[Fact]
@@ -650,7 +624,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneVoicemailDeletedEvent>(WebhooksResource.phone_voicemail_deleted);
 
-			VerifyPhoneVoicemailEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneVoicemailDeleted);
+			VerifyPhoneVoicemailEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneVoicemailDeleted, voicemailDeletedTimestamp, "Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.Voicemails.ShouldNotBeNull();
 			parsedEvent.Voicemails.ShouldHaveSingleItem();
@@ -662,7 +636,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneVoicemailPermanentlyDeletedEvent>(WebhooksResource.phone_voicemail_permanently_deleted);
 
-			VerifyPhoneVoicemailEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneVoicemailPermanentlyDeleted);
+			VerifyPhoneVoicemailEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneVoicemailPermanentlyDeleted, voicemailDeletedTimestamp, "Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.Voicemails.ShouldNotBeNull();
 			parsedEvent.Voicemails.ShouldHaveSingleItem();
@@ -685,8 +659,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneVoicemailReceivedForAccessMemberEvent>(WebhooksResource.phone_voicemail_received_for_access_member);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneVoicemailReceivedForAccessMember);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 8, 19, 0, 16, 22, 327, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("97IYU62bTpSY66_pir2PgA");
 
 			VerifyVoicemail(parsedEvent.Voicemail, callerUserId: null);
 
@@ -709,9 +683,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneBlindTransferInitiatedEvent>(WebhooksResource.phone_blind_transfer_initiated);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneBlindTransferInitiated);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneBlindTransferInitiated, smsEventTimestamp, smsAccountId);
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: "+12055432724", transferAccountCode: null, callId: callerMediaCallId, ownerName: "usersubsetting0001", infoTimestamp: callerMediaDate);
 		}
 
 		[Fact]
@@ -719,9 +693,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneTransferCallToVoicemailInitiatedEvent>(WebhooksResource.phone_transfer_call_to_voicemail_initiated);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneTransferCallToVoicemailInitiated);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneTransferCallToVoicemailInitiated, smsEventTimestamp, smsAccountId);
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: "+12055432724", transferAccountCode: null, callId: callerMediaCallId, ownerName: "usersubsetting0001", infoTimestamp: callerMediaDate);
 		}
 
 		[Fact]
@@ -729,9 +703,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneTransferRecipientUpdatedEvent>(WebhooksResource.phone_transfer_recipient_updated);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneTransferRecipientUpdated);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneTransferRecipientUpdated, new DateTime(2024, 4, 8, 6, 45, 22, 775, DateTimeKind.Utc), smsAccountId);
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: null, transferAccountCode: null);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: null, transferAccountCode: null, callId: callerMediaCallId, ownerName: "Tom Jones", infoTimestamp: new DateTime(2024, 4, 8, 14, 45, 22, DateTimeKind.Utc), ownerExtensionNumber: 1001019);
 
 			VerifyCallTransferRecipient(parsedEvent.Recipient);
 		}
@@ -741,9 +715,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneWarmTransferCancelledEvent>(WebhooksResource.phone_warm_transfer_cancelled);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferCancelled);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferCancelled, new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc), "2TP-coFVSnmyvYZogk8gAg");
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: null, transferAccountCode: null, callId: "6986878782238080581", ownerName: "usersubsetting0001", infoTimestamp: new DateTime(2021, 7, 20, 5, 38, 4, DateTimeKind.Utc));
 		}
 
 		[Fact]
@@ -751,9 +725,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneWarmTransferCompletedEvent>(WebhooksResource.phone_warm_transfer_completed);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferCompleted);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferCompleted, smsEventTimestamp, smsAccountId);
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: "+12055432724", transferAccountCode: null, callId: callerMediaCallId, ownerName: "usersubsetting0001", infoTimestamp: callerMediaDate);
 		}
 
 		[Fact]
@@ -761,9 +735,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			var parsedEvent = ParseWebhookEvent<PhoneWarmTransferInitiatedEvent>(WebhooksResource.phone_warm_transfer_initiated);
 
-			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferInitiated);
+			VerifyPhoneCallTransferEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhoneWarmTransferInitiated, smsEventTimestamp, smsAccountId);
 
-			VerifyCallTransferInfo(parsedEvent.CallTransfer);
+			VerifyCallTransferInfo(parsedEvent.CallTransfer, transferPhoneNumber: "+12055432724", transferAccountCode: null, callId: callerMediaCallId, ownerName: "usersubsetting0001", infoTimestamp: callerMediaDate);
 
 			parsedEvent.TransferCallId.ShouldBe("6986878782238080584");
 		}
@@ -774,8 +748,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneAiCallSummaryChangedEvent>(WebhooksResource.phone_ai_call_summary_changed);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneAiCallSummaryChanged);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2024, 8, 23, 23, 25, 15, 40, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("89gnHJQ9SdSmFpI9wmh6fQ");
 
 			VerifyAiCallSummary(parsedEvent.CallSummary);
 		}
@@ -786,17 +760,17 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneConferenceStartedEvent>(WebhooksResource.phone_conference_started);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneConferenceStarted);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 7, 20, 5, 38, 6, 127, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("2TP-coFVSnmyvYZogk8gAg");
 
 			parsedEvent.ConferenceCall.ShouldNotBeNull();
 			parsedEvent.ConferenceCall.Id.ShouldBe("2074969d-621f-41d3-890c-8a44a03fa3e0");
-			parsedEvent.ConferenceCall.CallId.ShouldBe(CallId);
-			parsedEvent.ConferenceCall.StartedOn.ShouldBe(timestamp);
+			parsedEvent.ConferenceCall.CallId.ShouldBe(callerMediaCallId);
+			parsedEvent.ConferenceCall.StartedOn.ShouldBe(callerMediaDate);
 			parsedEvent.ConferenceCall.EnableMultiplePartyConference.ShouldBeTrue();
 			parsedEvent.ConferenceCall.FailureReason.ShouldBeEmpty();
 
-			VerifyCallOwnerInfo(parsedEvent.ConferenceCall.Owner);
+			VerifyCallOwnerInfo(parsedEvent.ConferenceCall.Owner, "usersubsetting0001");
 		}
 
 		[Fact]
@@ -805,8 +779,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneDeviceRegistrationEvent>(WebhooksResource.phone_device_registration);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneDeviceRegistration);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 6, 30, 6, 31, 20, 324, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("TQTvjT52Tmi_wrhASNNOEw");
 
 			parsedEvent.Device.ShouldNotBeNull();
 			parsedEvent.Device.Id.ShouldBe("JOZmuJ30Spyrw-v9vUzIrA");
@@ -820,8 +794,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneEmergencyAlertEvent>(WebhooksResource.phone_emergency_alert);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneEmergencyAlert);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 8, 20, 0, 52, 5, 562, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe(callerAccountId);
 
 			VerifyEmergencyCallAlert(parsedEvent.Alert);
 		}
@@ -832,8 +806,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneGenericDeviceProvisionEvent>(WebhooksResource.phone_generic_device_provision);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneGenericDeviceProvision);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 6, 30, 6, 31, 20, 324, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe(callerAccountId);
 
 			VerifyPhoneDevice(parsedEvent.Device);
 		}
@@ -845,7 +819,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyPeeringNumberUpdatedEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhonePeeringNumberCallerIdNameUpdated);
 
-			VerifyWebhookPeeringNumberUpdate(parsedEvent.PeeringNumber);
+			VerifyWebhookPeeringNumberUpdate(parsedEvent.PeeringNumber, phoneNumber: "18008001000");
 		}
 
 		[Fact]
@@ -855,7 +829,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyPeeringNumberUpdatedEvent(parsedEvent, ZoomNet.Models.Webhooks.EventType.PhonePeeringNumberEmergencyAddressUpdated);
 
-			VerifyWebhookPeeringNumberUpdate(parsedEvent.PeeringNumber, callerIdName: null);
+			VerifyWebhookPeeringNumberUpdate(parsedEvent.PeeringNumber, callerIdName: null, phoneNumber: "18008001000");
 		}
 
 		[Fact]
@@ -864,12 +838,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneAccountSettingsUpdatedEvent>(WebhooksResource.phone_account_settings_updated);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneAccountSettingsUpdated);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 7, 14, 2, 44, 51, 572, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.OldSettings.ShouldNotBeNull();
 			parsedEvent.OldSettings.Id.ShouldBe("eUblMKLnTMKX0pVvNAlA0Q");
 			parsedEvent.OldSettings.Settings.ShouldNotBeNull();
+			VerifyCallLiveTranscriptionSettings(parsedEvent.OldSettings.Settings.CallLiveTranscription, false, "tB-zbQ_WTIeYHFT7A9hPvw", "congrats.mp3");
 
 			parsedEvent.NewSettings.ShouldNotBeNull();
 			parsedEvent.NewSettings.Id.ShouldBe("eUblMKLnTMKX0pVvNAlA0Q");
@@ -877,49 +852,11 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var accountSettings = parsedEvent.NewSettings.Settings;
 			accountSettings.ShouldNotBeNull();
 
-			VerifyAdHocCallRecordingSettings(accountSettings.AdHocCallRecording);
-			VerifyAdvancedEncryptionSettings(accountSettings.AdvancedEncryption);
-			VerifyAllowedCallLocationsSettings(accountSettings.AllowedCallLocations);
-			VerifySettingGroupBase(accountSettings.AudioIntercom);
-			VerifySettingGroupBase(accountSettings.AutoCallFromThirdPartyApps);
-			VerifyAutoCallRecordingSettings(accountSettings.AutoCallRecording);
-			VerifyAutoDeleteDataSetings(accountSettings.AutoDeleteDataAfterRetentionDuration);
-			VerifySettingGroupBase(accountSettings.BlockCallsAsThreat);
-			VerifySettingGroupBase(accountSettings.BlockCallsWithoutCallerId);
-			VerifyBlockExternalCallsSettings(accountSettings.BlockExternalCalls);
-			VerifySettingGroupBase(accountSettings.BlockInboundCallsAndMessaging);
-			VerifyCallForwardingSettings(accountSettings.CallHandlingForwardingToOtherUsers);
-			VerifyCallLiveTranscriptionSettings(accountSettings.CallLiveTranscription);
-			VerifyCallOverflowSettings(accountSettings.CallOverflow);
-			VerifyCallParkSettings(accountSettings.CallPark);
-			VerifyCallQueueOptOutReasonSettings(accountSettings.CallQueueOptOutReason);
-			VerifyCallTransferringSettings(accountSettings.CallTransferring);
-			VerifySettingGroupBase(accountSettings.CheckVoicemailsOverPhone);
-			VerifySettingGroupBase(accountSettings.Delegation);
-			VerifyDisplayCallFeedbackSurveySettings(accountSettings.DisplayCallFeedbackSurvey);
-			VerifySettingGroupBase(accountSettings.EndToEndEncryption);
-			VerifySettingGroupBase(accountSettings.ElevateToMeeting);
-			VerifySettingGroupBase(accountSettings.ExternalCallingOnZoomRoomCommonArea);
-			VerifySettingGroupBase(accountSettings.HandOffToRoom);
-			VerifySettingGroupBase(accountSettings.InternationalCalling);
-			VerifySettingGroupBase(accountSettings.LocalSurvivabilityMode);
-			VerifySettingGroupBase(accountSettings.MobileSwitchToCarrier);
-			VerifySettingGroupBase(accountSettings.OutboundCalling);
-			VerifyOutboundSmsSettings(accountSettings.OutboundSms);
-			VerifyOverrideDefaultPortSettings(accountSettings.OverrideDefaultPort);
-			VerifySettingGroupBase(accountSettings.PeerToPeerMedia);
-			VerifyPersonalAudioLibrarySettings(accountSettings.PersonalAudioLibrary);
-			VerifyRestrictedCallHoursSettings(accountSettings.RestrictedCallHours);
-			VerifySelectOutboundCallerIdSettings(accountSettings.SelectOutboundCallerId);
-			VerifySettingGroupBase(accountSettings.SharedVoicemailNotificationByEmail);
-			VerifySmsSettings(accountSettings.Sms);
-			VerifySmsEtiquetteToolSettings(accountSettings.SmsEtiquetteTool);
-			VerifyVoicemailSettings(accountSettings.Voicemail);
-			VerifyVoicemailNotificationByEmailSettings(accountSettings.VoicemailNotificationByEmail);
-			VerifySettingGroupBase(accountSettings.VoicemailTranscription);
-			VerifyZoomPhoneOnDesktopSettings(accountSettings.ZoomPhoneOnDesktop);
-			VerifyZoomPhoneOnMobileSettings(accountSettings.ZoomPhoneOnMobile);
-			VerifyZoomPhoneOnPwaSettings(accountSettings.ZoomPhoneOnPwa);
+			// The sample only contains the call live transcription settings
+			VerifyCallLiveTranscriptionSettings(accountSettings.CallLiveTranscription, false, "_rG7uKlJRAWn-013nTD1bA", "hello1.mp3");
+			accountSettings.AdHocCallRecording.ShouldBeNull();
+			accountSettings.CallOverflow.ShouldBeNull();
+			accountSettings.Voicemail.ShouldBeNull();
 		}
 
 		[Fact]
@@ -928,12 +865,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var parsedEvent = ParseWebhookEvent<PhoneGroupSettingsUpdatedEvent>(WebhooksResource.phone_group_settings_updated);
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.PhoneGroupSettingsUpdated);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 4, 23, 5, 21, 21, 301, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("Mt6sv4u0TAyPkwgsL2lxiA");
 
 			parsedEvent.OldSettings.ShouldNotBeNull();
 			parsedEvent.OldSettings.GroupId.ShouldBe("IfRqsMZSSzGBKm2AFJ7r3Q");
 			parsedEvent.OldSettings.Settings.ShouldNotBeNull();
+			VerifyCallLiveTranscriptionSettings(parsedEvent.OldSettings.Settings.CallLiveTranscription, true, "P_1FYBsGTE28ACkVNAc5t", "welcome.mp3");
 
 			parsedEvent.NewSettings.ShouldNotBeNull();
 			parsedEvent.NewSettings.GroupId.ShouldBe("IfRqsMZSSzGBKm2AFJ7r3Q");
@@ -941,44 +879,11 @@ namespace ZoomNet.UnitTests.WebhookParser
 			var groupSettings = parsedEvent.NewSettings.Settings;
 			groupSettings.ShouldNotBeNull();
 
-			VerifyAdHocCallRecordingSettings(groupSettings.AdHocCallRecording, AdministratorLevel.Site);
-			VerifyAdvancedEncryptionSettings(groupSettings.AdvancedEncryption, AdministratorLevel.UserGroup);
-			VerifyAllowEmergencyCallsSettings(groupSettings.AllowEmergencyCalls);
-			VerifyAllowedCallLocationsSettings(groupSettings.AllowedCallLocations, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.AudioIntercom, AdministratorLevel.UserGroup);
-			VerifyAutoCallRecordingSettings(groupSettings.AutoCallRecording, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.BlockCallsWithoutCallerId, AdministratorLevel.UserGroup);
-			VerifyBlockExternalCallsSettings(groupSettings.BlockExternalCalls, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.BlockInboundCallsAndMessaging, AdministratorLevel.UserGroup);
-			VerifyCallForwardingSettings(groupSettings.CallHandlingForwardingToOtherUsers, AdministratorLevel.UserGroup);
-			VerifyCallLiveTranscriptionSettings(groupSettings.CallLiveTranscription, AdministratorLevel.UserGroup);
-			VerifyCallOverflowSettings(groupSettings.CallOverflow, AdministratorLevel.UserGroup);
-			VerifyCallParkSettings(groupSettings.CallPark, AdministratorLevel.UserGroup);
-			VerifyCallTransferringSettings(groupSettings.CallTransferring, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.CheckVoicemailsOverPhone, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.Delegation, AdministratorLevel.UserGroup);
-			VerifyDisplayCallFeedbackSurveySettings(groupSettings.DisplayCallFeedbackSurvey, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.EndToEndEncryption, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.ElevateToMeeting, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.HandOffToRoom, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.InternationalCalling, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.LocalSurvivabilityMode, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.MobileSwitchToCarrier, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.OutboundCalling, AdministratorLevel.UserGroup);
-			VerifyOutboundSmsSettings(groupSettings.OutboundSms, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.PeerToPeerMedia, AdministratorLevel.UserGroup);
-			VerifyPersonalAudioLibrarySettings(groupSettings.PersonalAudioLibrary, AdministratorLevel.UserGroup);
-			VerifyRestrictedCallHoursSettings(groupSettings.RestrictedCallHours, AdministratorLevel.UserGroup);
-			VerifySelectOutboundCallerIdSettings(groupSettings.SelectOutboundCallerId, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.SharedVoicemailNotificationByEmail, AdministratorLevel.UserGroup);
-			VerifySmsSettings(groupSettings.Sms, AdministratorLevel.UserGroup);
-			VerifySmsEtiquetteToolSettings(groupSettings.SmsEtiquetteTool, AdministratorLevel.UserGroup);
-			VerifyVoicemailSettings(groupSettings.Voicemail, AdministratorLevel.UserGroup);
-			VerifyVoicemailNotificationByEmailSettings(groupSettings.VoicemailNotificationByEmail, AdministratorLevel.UserGroup);
-			VerifySettingGroupBase(groupSettings.VoicemailTranscription, AdministratorLevel.UserGroup);
-			VerifyZoomPhoneOnDesktopSettings(groupSettings.ZoomPhoneOnDesktop, AdministratorLevel.Site);
-			VerifyZoomPhoneOnMobileSettings(groupSettings.ZoomPhoneOnMobile, AdministratorLevel.UserGroup);
-			VerifyZoomPhoneOnPwaSettings(groupSettings.ZoomPhoneOnPwa, AdministratorLevel.UserGroup);
+			// The sample only contains the call live transcription settings
+			VerifyCallLiveTranscriptionSettings(groupSettings.CallLiveTranscription, true, "N_1FYBsGTE28ACkVN__EiA", "hello1.mp3");
+			groupSettings.AdHocCallRecording.ShouldBeNull();
+			groupSettings.CallOverflow.ShouldBeNull();
+			groupSettings.Voicemail.ShouldBeNull();
 		}
 
 		[Fact]
@@ -1008,14 +913,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="PhoneCallFlowEvent"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallFlowEvent(PhoneCallFlowEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
+		private static void VerifyPhoneCallFlowEvent(PhoneCallFlowEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType, DateTime? timestamp = null, string accountId = AccountId, string callId = CallId)
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(timestamp ?? eventTimestamp);
+			parsedEvent.AccountId.ShouldBe(accountId);
 
 			parsedEvent.CallInfo.ShouldNotBeNull();
-			parsedEvent.CallInfo.CallId.ShouldBe(CallId);
+			parsedEvent.CallInfo.CallId.ShouldBe(callId);
 		}
 
 		/// <summary>
@@ -1025,11 +930,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 			PhoneCallParty partyInfo,
 			long? extensionNumber = 810003,
 			PhoneCallExtensionType? extensionType = PhoneCallExtensionType.User,
-			string deviceType = null)
+			string deviceType = null,
+			PhoneCallConnectionType connectionType = PhoneCallConnectionType.Voip,
+			string phoneNumber = PhoneNumberA)
 		{
 			partyInfo.ShouldNotBeNull();
-			partyInfo.PhoneNumber.ShouldBe(PhoneNumberA);
-			partyInfo.ConnectionType.ShouldBe(PhoneCallConnectionType.Voip);
+			partyInfo.PhoneNumber.ShouldBe(phoneNumber);
+			partyInfo.ConnectionType.ShouldBe(connectionType);
 			partyInfo.ExtensionNumber.ShouldBe(extensionNumber);
 			partyInfo.ExtensionType.ShouldBe(extensionType);
 			partyInfo.DeviceType.ShouldBe(deviceType);
@@ -1042,18 +949,23 @@ namespace ZoomNet.UnitTests.WebhookParser
 			PhoneCallParty partyInfo,
 			string extensionId = "52OdSKGSSS-EOyJwQncFvA",
 			PhoneCallExtensionType? extensionType = PhoneCallExtensionType.User,
-			string deviceType = "MAC_Client(5.7.5.1123)")
+			string deviceType = "MAC_Client(5.7.5.1123)",
+			PhoneCallConnectionType connectionType = PhoneCallConnectionType.PstnOffNet,
+			string phoneNumber = PhoneNumberB,
+			long extensionNumber = 1002,
+			string userId = "DnEopNmXQEGU2uvvzjgojw",
+			TimeZones timezone = TimeZones.America_Los_Angeles)
 		{
 			partyInfo.ShouldNotBeNull();
-			partyInfo.PhoneNumber.ShouldBe(PhoneNumberB);
+			partyInfo.PhoneNumber.ShouldBe(phoneNumber);
 			partyInfo.ExtensionId.ShouldBe(extensionId);
 			partyInfo.ExtensionType.ShouldBe(extensionType);
-			partyInfo.ExtensionNumber.ShouldBe(1002);
-			partyInfo.UserId.ShouldBe("DnEopNmXQEGU2uvvzjgojw");
-			partyInfo.Timezone.ShouldBe(TimeZones.America_Los_Angeles);
+			partyInfo.ExtensionNumber.ShouldBe(extensionNumber);
+			partyInfo.UserId.ShouldBe(userId);
+			partyInfo.Timezone.ShouldBe(timezone);
 			partyInfo.DeviceType.ShouldBe(deviceType);
 			partyInfo.DeviceId.ShouldBe("f7aLLSmqRpiWP0U3U6CaNA");
-			partyInfo.ConnectionType.ShouldBe(PhoneCallConnectionType.PstnOffNet);
+			partyInfo.ConnectionType.ShouldBe(connectionType);
 		}
 
 		/// <summary>
@@ -1082,12 +994,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="PhoneCallLogOperationEvent"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallLogOperationEvent(PhoneCallLogOperationEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
+		private static void VerifyPhoneCallLogOperationEvent(PhoneCallLogOperationEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType, DateTime? timestamp = null, string accountId = AccountId, string userId = "DYHrdpjrS3uaOf7dPkkg8w")
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
-			parsedEvent.UserId.ShouldBe("DYHrdpjrS3uaOf7dPkkg8w");
+			parsedEvent.Timestamp.ShouldBe(timestamp ?? eventTimestamp);
+			parsedEvent.AccountId.ShouldBe(accountId);
+			parsedEvent.UserId.ShouldBe(userId);
 		}
 
 		/// <summary>
@@ -1105,7 +1017,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.CallHistoryUuid.ShouldBe(callHistoryUuid);
 			callElement.Id.ShouldBe(id);
 			callElement.CallPathId.ShouldBe(callPathId);
-			callElement.CallId.ShouldBe(CallId);
+			callElement.CallId.ShouldBe("7018317023722949162");
 			callElement.GroupId.ShouldBe("_sj190JDFasa19321_adA7");
 			callElement.ConnectType.ShouldBe(CallElementConnectType.Internal);
 			callElement.CallType.ShouldBe(CallElementCallType.General);
@@ -1115,9 +1027,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			callElement.CallerExtensionId.ShouldBe("ATu63--9TjudZetpf4UuQg");
 			callElement.CallerName.ShouldBe("Caller name");
-			callElement.CallerEmail.ShouldBe("caller@abc.com");
+			callElement.CallerEmail.ShouldBe("test@abc.com");
 			callElement.CallerEmployeeId.ShouldBe("102911");
-			callElement.CallerDidNumber.ShouldBe(PhoneNumberA);
+			callElement.CallerDidNumber.ShouldBe("+12059300920");
 			callElement.CallerExtensionNumber.ShouldBe("101229");
 			callElement.CallerExtensionType.ShouldBe(CallElementExtensionType.User);
 			callElement.CallerNumberType.ShouldBe(CallElementNumberType.ExternalPstn);
@@ -1130,26 +1042,26 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.CallerDepartment.ShouldBe("web-api1");
 			callElement.CallerCostCenter.ShouldBe("cost-center1");
 
-			callElement.CalleeExtensionId.ShouldBe("52OdSKGSSS-EOyJwQncFvA");
+			callElement.CalleeExtensionId.ShouldBe("ATu63--9TjudZetpf4UuQg");
 			callElement.CalleeName.ShouldBe("Callee name");
-			callElement.CalleeEmail.ShouldBe("callee@abc.com");
+			callElement.CalleeEmail.ShouldBe("test@abc.com");
 			callElement.CalleeEmployeeId.ShouldBe("102912");
-			callElement.CalleeDidNumber.ShouldBe(PhoneNumberB);
-			callElement.CalleeExtensionNumber.ShouldBe("2345");
-			callElement.CalleeExtensionType.ShouldBe(CallElementExtensionType.ExternalContact);
-			callElement.CalleeNumberType.ShouldBe(CallElementNumberType.ZoomPstn);
+			callElement.CalleeDidNumber.ShouldBe("+12059300920");
+			callElement.CalleeExtensionNumber.ShouldBe("101229");
+			callElement.CalleeExtensionType.ShouldBe(CallElementExtensionType.User);
+			callElement.CalleeNumberType.ShouldBe(CallElementNumberType.ExternalPstn);
 			callElement.CalleeDevicePrivateIp.ShouldBe("10.0.0.2");
 			callElement.CalleeDevicePublicIp.ShouldBe("135.0.0.2");
-			callElement.CalleeDeviceType.ShouldBe("MAC_Client(6.0.2.33404)");
+			callElement.CalleeDeviceType.ShouldBe("MAC_Client(6.0.2.33403)");
 			callElement.CalleeCountryCode.ShouldBe("1");
 			callElement.CalleeCountryIsoCode.ShouldBe(Country.United_States_of_America);
-			callElement.CalleeSiteId.ShouldBe(SiteId);
-			callElement.CalleeDepartment.ShouldBe("web-api2");
-			callElement.CalleeCostCenter.ShouldBe("cost-center2");
+			callElement.CalleeSiteId.ShouldBe("BpCTBMRARBefUrprildVqw");
+			callElement.CalleeDepartment.ShouldBe("web-api1");
+			callElement.CalleeCostCenter.ShouldBe("cost-center1");
 
-			callElement.StartTime.ShouldBe(ringingStartedTimestamp);
-			callElement.AnswerTime.ShouldBe(answeredTimestamp);
-			callElement.EndTime.ShouldBe(callEndedTimestamp);
+			callElement.StartTime.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4, DateTimeKind.Utc));
+			callElement.AnswerTime.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4, DateTimeKind.Utc));
+			callElement.EndTime.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 15, DateTimeKind.Utc));
 
 			callElement.EventType.ShouldBe(CallElementEventType.Outgoing);
 			callElement.Result.ShouldBe(CallElementResult.Answered);
@@ -1157,7 +1069,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			callElement.OperatorExtensionNumber.ShouldBe("3456");
 			callElement.OperatorExtensionId.ShouldBe("NN9rA4fZSsScB2YiCqw7Ig");
-			callElement.OperatorExtensionType.ShouldBe(CallElementExtensionType.AutoReceptionist);
+			callElement.OperatorExtensionType.ShouldBe(CallElementExtensionType.User);
 			callElement.OperatorName.ShouldBe("operator name");
 
 			callElement.RecordingId.ShouldBe(RecordingId);
@@ -1166,7 +1078,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			callElement.TalkTime.ShouldBe(31);
 			callElement.HoldTime.ShouldBe(20);
-			callElement.WaitTime.ShouldBe(10);
+			callElement.WaitTime.ShouldBe(20);
 		}
 
 		/// <summary>
@@ -1241,47 +1153,47 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify some of the <see cref="PhoneCallRecording"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallRecordingSimple(PhoneCallRecording recording)
+		private static void VerifyPhoneCallRecordingSimple(PhoneCallRecording recording, string userId = "z8yCxjabcdEFGHfp8uQ")
 		{
 			recording.ShouldNotBeNull();
-			recording.Id.ShouldBe(RecordingId);
-			recording.UserId.ShouldBe("z8yCxjabcdEFGHfp8uQ");
+			recording.Id.ShouldBe("abcD3ojfdbjfg");
+			recording.UserId.ShouldBe(userId);
 			recording.CallerNumber.ShouldBe("1026");
-			recording.CallerAccountCode.ShouldBe("123");
+			recording.CallerAccountCode.ShouldBeNull();
 			recording.CalleeNumber.ShouldBe("1045");
-			recording.CalleeAccountCode.ShouldBe("456");
+			recording.CalleeAccountCode.ShouldBeNull();
 			recording.Direction.ShouldBe(CallLogDirection.Outbound);
-			recording.StartDateTime.ShouldBe(answeredTimestamp);
+			recording.StartDateTime.ShouldBe(new DateTime(2021, 6, 9, 6, 9, 24, DateTimeKind.Utc));
 			recording.Type.ShouldBe(PhoneCallRecordingType.OnDemand);
-			recording.CallId.ShouldBe(CallId);
+			recording.CallId.ShouldBe("6971672158469969953");
 		}
 
 		/// <summary>
 		/// Verify <see cref="PhoneCallRecording"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallRecording(PhoneCallRecording recording, bool transcriptRecording = false)
+		private static void VerifyPhoneCallRecording(PhoneCallRecording recording, bool transcriptRecording = false, string userId = "z8yCxjabcdEFGHfp8uQ")
 		{
-			VerifyPhoneCallRecordingSimple(recording);
+			VerifyPhoneCallRecordingSimple(recording, userId);
 
 			recording.CallLogId.ShouldBe("a297ae04-a875-4cfd-85ab-4adcead91edb");
 
 			recording.CallerNumberType.ShouldBe(PhoneCallNumberType.Internal);
 			recording.CallerName.ShouldBe("Caller Name");
 
-			recording.CalleeNumberType.ShouldBe(PhoneCallNumberType.External);
+			recording.CalleeNumberType.ShouldBe(PhoneCallNumberType.Internal);
 			recording.CalleeName.ShouldBe("Callee Name");
 
 			recording.Duration.ShouldBe(43);
-			recording.EndDateTime.ShouldBe(callEndedTimestamp);
+			recording.EndDateTime.ShouldBe(new DateTime(2021, 6, 9, 6, 10, 7, DateTimeKind.Utc));
 
 			// There are some differences in available properties depending on audio recording or transcript.
 			if (!transcriptRecording)
 			{
-				recording.CallElementId.ShouldBe(CallElementId);
-				recording.CallHistoryId.ShouldBe(CallHistoryId);
+				recording.CallElementId.ShouldBe("20210609-a297ae04-a875-4cfd-85ab-4adcead91edb");
+				recording.CallHistoryId.ShouldBe("20210609-a297ae04-a875-4cfd-85ab-4adcead91edb");
 
-				recording.CallerDidNumber.ShouldBe(PhoneNumberA);
-				recording.CalleeDidNumber.ShouldBe(PhoneNumberB);
+				recording.CallerDidNumber.ShouldBe("+12055967465");
+				recording.CalleeDidNumber.ShouldBe("+15104381494");
 
 				recording.DownloadUrl.ShouldBe("https://some.url.com");
 				recording.TranscriptDownloadUrl.ShouldBeNull();
@@ -1298,18 +1210,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 				recording.DownloadUrl.ShouldBeNull();
 			}
 
-			recording.CallReceiver.ShouldNotBeNull();
-			recording.CallReceiver.ExtensionNumber.ShouldBe("900");
-			recording.CallReceiver.Name.ShouldBe("Accepted by");
-
-			recording.CallInitiator.ShouldNotBeNull();
-			recording.CallInitiator.ExtensionNumber.ShouldBe("800");
-			recording.CallInitiator.Name.ShouldBe("Outgoing by");
+			recording.CallReceiver.ShouldBeNull();
+			recording.CallInitiator.ShouldBeNull();
 
 			VerifyPhoneCallRecordingOwner(recording.Owner, hasAccessPermission: !transcriptRecording ? true : (bool?)null);
 
 			recording.Site.ShouldNotBeNull();
-			recording.Site.Id.ShouldBe(SiteId);
+			recording.Site.Id.ShouldBe("qORJkxNDTA25_VfJ3GK9KA");
 		}
 
 		/// <summary>
@@ -1318,9 +1225,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifyPhoneCallRecordingOwner(PhoneCallRecordingOwner owner, bool? hasAccessPermission = null)
 		{
 			owner.ShouldNotBeNull();
-			owner.Id.ShouldBe(OwnerId);
+			owner.Id.ShouldBe("z8yCxjabcdEFGHfp8uQ");
 			owner.Type.ShouldBe(PhoneCallRecordingOwnerType.User);
-			owner.Name.ShouldBe("Owner name");
+			owner.Name.ShouldBe("usersubsetting0001");
 			owner.ExtensionNumber.ShouldBe(6666);
 			owner.HasAccessPermission.ShouldBe(hasAccessPermission);
 		}
@@ -1328,11 +1235,11 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="PhoneSmsEvent"/> properties.
 		/// </summary>
-		private static void VerifyPhoneSmsEvent(PhoneSmsEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
+		private static void VerifyPhoneSmsEvent(PhoneSmsEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType, DateTime? timestamp = null, string accountId = AccountId)
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(timestamp ?? eventTimestamp);
+			parsedEvent.AccountId.ShouldBe(accountId);
 		}
 
 		/// <summary>
@@ -1341,11 +1248,11 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifySmsCampaignOptStatuses(WebhookSmsCampaignOptStatuses optStatuses)
 		{
 			optStatuses.ShouldNotBeNull();
-			optStatuses.Timestamp.ShouldBe(timestamp);
+			optStatuses.Timestamp.ShouldBe(new DateTime(2021, 7, 19, 18, 43, 43, DateTimeKind.Utc));
 			optStatuses.PhoneNumbers.ShouldNotBeNull();
 			optStatuses.PhoneNumbers.ShouldHaveSingleItem();
-			optStatuses.PhoneNumbers[0].ConsumerPhoneNumber.ShouldBe(PhoneNumberA);
-			optStatuses.PhoneNumbers[0].ZoomPhoneUserNumber.ShouldBe(PhoneNumberB);
+			optStatuses.PhoneNumbers[0].ConsumerPhoneNumber.ShouldBe("+15043449240");
+			optStatuses.PhoneNumbers[0].ZoomPhoneUserNumber.ShouldBe("+12094436304");
 		}
 
 		/// <summary>
@@ -1354,8 +1261,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifySmsEtiquettePolicy(WebhookSmsEtiquettePolicy policy, string policyName)
 		{
 			policy.ShouldNotBeNull();
-			policy.Timestamp.ShouldBe(timestamp);
-			policy.Email.ShouldBe(UserEmail);
+			policy.Timestamp.ShouldBe(new DateTime(2025, 3, 15, 18, 43, 43, DateTimeKind.Utc));
+			policy.Email.ShouldBe("user.email@company.com");
 			policy.Message.ShouldBe("this is my SSN 123-45-6789");
 			policy.PolicyName.ShouldBe(policyName);
 		}
@@ -1368,12 +1275,15 @@ namespace ZoomNet.UnitTests.WebhookParser
 			string ownerTeamId = null,
 			string ownerSenderUserId = "JduDVJJXTS6VGXiJiro7ZQ",
 			bool? isMessageOwner = true,
-			string failureReason = "1101-phone message error send")
+			string failureReason = "1101-phone message error send",
+			string recipientId = "RMIThhijkxyzyuyyi3Kfg",
+			string recipientDisplayName = "Tom",
+			bool partiesHaveDetails = true)
 		{
 			message.ShouldNotBeNull();
 			message.MessageId.ShouldBe("72abd192-97ee-4ddb-b498-85048f4c34d7");
 			message.Type.ShouldBe(SmsMessageType.Sms);
-			message.CreatedOn.ShouldBe(timestamp);
+			message.CreatedOn.ShouldBe(new DateTime(2021, 7, 19, 18, 43, 43, DateTimeKind.Utc));
 			message.Message.ShouldBe("ttt");
 			message.SessionId.ShouldBe("e5e9b8417c1f2da2cd3006f3d9d4641a");
 			message.FailureReason.ShouldBe(failureReason);
@@ -1395,34 +1305,38 @@ namespace ZoomNet.UnitTests.WebhookParser
 			message.Sender.ShouldNotBeNull();
 			message.Sender.Id.ShouldBe("RMIGplfpSLauTMDMTi3Kfg");
 			message.Sender.PhoneNumber.ShouldBe("12132822256");
-			message.Sender.Type.ShouldBe(SmsParticipantOwnerType.User);
-			message.Sender.DisplayName.ShouldBe("Jackson");
+			message.Sender.Type.ShouldBe(partiesHaveDetails ? SmsParticipantOwnerType.User : (SmsParticipantOwnerType?)null);
+			message.Sender.DisplayName.ShouldBe(partiesHaveDetails ? "Jackson" : null);
 
 			message.Recipients.ShouldNotBeNull();
 			message.Recipients.ShouldHaveSingleItem();
-			message.Recipients[0].Id.ShouldBe("RMITfuhuuxyzyuyyi3Kfg");
+			message.Recipients[0].Id.ShouldBe(partiesHaveDetails ? recipientId : null);
 			message.Recipients[0].PhoneNumber.ShouldBe("12132792348");
-			message.Recipients[0].Type.ShouldBe(SmsParticipantOwnerType.User);
-			message.Recipients[0].DisplayName.ShouldBe("Tom");
+			message.Recipients[0].Type.ShouldBe(partiesHaveDetails ? SmsParticipantOwnerType.User : (SmsParticipantOwnerType?)null);
+			message.Recipients[0].DisplayName.ShouldBe(partiesHaveDetails ? recipientDisplayName : null);
 			message.Recipients[0].IsMessageOwner.ShouldBe(isMessageOwner);
 
 			message.PhoneNumbersOptStatuses.ShouldNotBeNull();
-			message.PhoneNumbersOptStatuses.ShouldHaveSingleItem();
+			message.PhoneNumbersOptStatuses.Length.ShouldBe(2);
 			message.PhoneNumbersOptStatuses[0].ConsumerPhoneNumber.ShouldBe("+120970XXXXX");
 			message.PhoneNumbersOptStatuses[0].ZoomPhoneUserNumber.ShouldBe("+120971XXXXX");
-			message.PhoneNumbersOptStatuses[0].OptStatus.ShouldBe(SmsOptStatus.Pending);
-			message.PhoneNumbersOptStatuses[0].OptInStatus.ShouldBe(SmsOptInStatus.NewSession);
-			message.PhoneNumbersOptStatuses[0].OptInMessage.ShouldBe("Text START to receive text messages from ZOOM.");
+			message.PhoneNumbersOptStatuses[0].OptStatus.ShouldBe(SmsOptStatus.OptIn);
+			message.PhoneNumbersOptStatuses[0].OptInStatus.ShouldBe(SmsOptInStatus.Default);
+			message.PhoneNumbersOptStatuses[1].ConsumerPhoneNumber.ShouldBe("+120970XXXXX");
+			message.PhoneNumbersOptStatuses[1].ZoomPhoneUserNumber.ShouldBe("+120971XXXXX");
+			message.PhoneNumbersOptStatuses[1].OptStatus.ShouldBe(SmsOptStatus.Pending);
+			message.PhoneNumbersOptStatuses[1].OptInStatus.ShouldBe(SmsOptInStatus.NewSession);
+			message.PhoneNumbersOptStatuses[1].OptInMessage.ShouldBe("Text START to receive text messages from ZOOM. Message frequency may vary. Message and Data Rates may apply. To end messaging from us, reply with STOP. Reply with HELP for more information.");
 		}
 
 		/// <summary>
 		/// Verify <see cref="PhoneVoicemailEvent"/> properties.
 		/// </summary>
-		private static void VerifyPhoneVoicemailEvent(PhoneVoicemailEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
+		private static void VerifyPhoneVoicemailEvent(PhoneVoicemailEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType, DateTime? timestamp = null, string accountId = "97IYU62bTpSY66_pir2PgA")
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(timestamp ?? new DateTime(2021, 8, 19, 0, 16, 22, 327, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe(accountId);
 		}
 
 		/// <summary>
@@ -1432,22 +1346,22 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			voicemail.ShouldNotBeNull();
 			voicemail.Id.ShouldBe("70ea156dc8414742839569c1556c3314");
-			voicemail.CallId.ShouldBe(CallId);
+			voicemail.CallId.ShouldBe("666888666865648555");
 			voicemail.CallLogId.ShouldBe("55fd0af0-beb0-433a-be97-388de5e99ab4");
-			voicemail.CallElementId.ShouldBe(CallElementId);
-			voicemail.CallHistoryId.ShouldBe(CallHistoryId);
-			voicemail.CreatedOn.ShouldBe(timestamp);
+			voicemail.CallElementId.ShouldBe("20210609-a297ae04-a875-4cfd-85ab-4adcead91edb");
+			voicemail.CallHistoryId.ShouldBe("20210609-a297ae04-a875-4cfd-85ab-4adcead91edb");
+			voicemail.CreatedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 16, 22, DateTimeKind.Utc));
 
 			// There are some differences in available properties depending on voicemail or its transcript.
 			if (!voicemailTranscript)
 			{
-				voicemail.DownloadUrl.ShouldBe("https://example.com");
+				voicemail.DownloadUrl.ShouldBe("https://example.com/v2/phone/voice_mails/download/6q6cLeR8Q4WCdWGmGxCLEw");
 				voicemail.Transcription.ShouldBeNull();
 
 				voicemail.Duration.ShouldBe(3);
 
-				voicemail.CalleeDidNumber.ShouldBe(PhoneNumberA);
-				voicemail.CallerDidNumber.ShouldBe(PhoneNumberB);
+				voicemail.CalleeDidNumber.ShouldBe("+15104381494");
+				voicemail.CallerDidNumber.ShouldBe("+12055967465");
 			}
 			else
 			{
@@ -1463,28 +1377,28 @@ namespace ZoomNet.UnitTests.WebhookParser
 			}
 
 			voicemail.CalleeId.ShouldBe("s6njoqZLT6aPvUQ0JyydeQ");
-			voicemail.CalleeExtensionType.ShouldBe(PhoneCallExtensionType.User);
-			voicemail.CalleeName.ShouldBe("Jill Chill");
+			voicemail.CalleeExtensionType.ShouldBe(PhoneCallExtensionType.CallQueue);
+			voicemail.CalleeName.ShouldBe("Chris's_CQ01_2_members");
 			voicemail.CalleeNumber.ShouldBe("58011");
 			voicemail.CalleeNumberType.ShouldBe(PhoneCallNumberType.Internal);
-			voicemail.CalleeAccountCode.ShouldBe("123");
-			voicemail.CalleeUserId.ShouldBe("s6njoqZLT6aPvUQ0JyydeQ");
+			voicemail.CalleeAccountCode.ShouldBeNull();
+			voicemail.CalleeUserId.ShouldBeNull();
 
 			voicemail.CallerName.ShouldBe("Rascoe Thomas");
-			voicemail.CallerNumber.ShouldBe("12058945456");
+			voicemail.CallerNumber.ShouldBe("12059014629");
 			voicemail.CallerNumberType.ShouldBe(PhoneCallNumberType.External);
-			voicemail.CallerAccountCode.ShouldBe("456");
+			voicemail.CallerAccountCode.ShouldBeNull();
 			voicemail.CallerUserId.ShouldBe(callerUserId);
 		}
 
 		/// <summary>
 		/// Verify <see cref="PhoneCallTransferEvent"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallTransferEvent(PhoneCallTransferEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
+		private static void VerifyPhoneCallTransferEvent(PhoneCallTransferEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType, DateTime? timestamp = null, string accountId = AccountId)
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(timestamp ?? eventTimestamp);
+			parsedEvent.AccountId.ShouldBe(accountId);
 		}
 
 		/// <summary>
@@ -1493,28 +1407,32 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifyCallTransferInfo(
 			WebhookCallTransferInfo info,
 			string transferPhoneNumber = PhoneNumberA,
-			string transferAccountCode = "123")
+			string transferAccountCode = "123",
+			string callId = CallId,
+			string ownerName = "Jill Chill",
+			DateTime? infoTimestamp = null,
+			int ownerExtensionNumber = 6666)
 		{
 			info.ShouldNotBeNull();
-			info.CallId.ShouldBe(CallId);
-			info.Timestamp.ShouldBe(timestamp);
+			info.CallId.ShouldBe(callId);
+			info.Timestamp.ShouldBe(infoTimestamp ?? timestamp);
 			info.TransferPhoneNumber.ShouldBe(transferPhoneNumber);
 			info.TransferAccountCode.ShouldBe(transferAccountCode);
 			info.FailureReason.ShouldBe(string.Empty);
 
-			VerifyCallOwnerInfo(info.Owner);
+			VerifyCallOwnerInfo(info.Owner, ownerName, ownerExtensionNumber);
 		}
 
 		/// <summary>
 		/// Verify <see cref="CallLogOwnerInfo"/> properties.
 		/// </summary>
-		private static void VerifyCallOwnerInfo(CallLogOwnerInfo info)
+		private static void VerifyCallOwnerInfo(CallLogOwnerInfo info, string name = "Jill Chill", int extensionNumber = 6666)
 		{
 			info.ShouldNotBeNull();
 			info.Type.ShouldBe(CallLogOwnerType.User);
 			info.Id.ShouldBe("z8yCxjabcdEFGHfp8uQ");
-			info.Name.ShouldBe("Jill Chill");
-			info.ExtensionNumber.ShouldBe(6666);
+			info.Name.ShouldBe(name);
+			info.ExtensionNumber.ShouldBe(extensionNumber);
 		}
 
 		/// <summary>
@@ -1524,7 +1442,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			info.ShouldNotBeNull();
 			info.ExtensionNumber.ShouldBe(1001020);
-			info.PhoneNumber.ShouldBe(PhoneNumberB);
+			info.PhoneNumber.ShouldBe("+12192818492");
 			info.Name.ShouldBe("Jane Smith");
 		}
 
@@ -1538,7 +1456,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			summary.CallId.ShouldBe(CallId);
 			summary.UserId.ShouldBe("FvB3CRfOQUuhF1IOB176Tg");
 			summary.CreatedOn.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4));
-			summary.ModifiedOn.ShouldBe(new DateTime(2023, 10, 8, 16, 13, 5));
+			summary.ModifiedOn.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4, DateTimeKind.Utc));
 			summary.IsModified.ShouldBeTrue();
 			summary.IsDeleted.ShouldBeFalse();
 
@@ -1553,10 +1471,10 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifyEmergencyCallAlert(EmergencyCallAlert alert)
 		{
 			alert.ShouldNotBeNull();
-			alert.CallId.ShouldBe(CallId);
+			alert.CallId.ShouldBe("6998308626516675500");
 			alert.Router.ShouldBe(EmergencyCallSource.Zoom);
 			alert.DeliverTo.ShouldBe(EmergencyCallDestination.SafetyTeam);
-			alert.RingingStartedOn.ShouldBe(ringingStartedTimestamp);
+			alert.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 20, 0, 51, 52, DateTimeKind.Utc));
 
 			alert.Callee.ShouldNotBeNull();
 			alert.Callee.PhoneNumber.ShouldBe("933");
@@ -1568,7 +1486,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			alert.Caller.DisplayName.ShouldBe("pbxta api");
 			alert.Caller.SiteId.ShouldBe(SiteId);
 			alert.Caller.SiteName.ShouldBe("Main Site");
-			alert.Caller.PhoneNumber.ShouldBe("+12192818492");
+			alert.Caller.PhoneNumber.ShouldBeNull();
 			alert.Caller.Timezone.ShouldBe(TimeZones.America_Los_Angeles);
 
 			alert.Location.ShouldNotBeNull();
@@ -1582,7 +1500,13 @@ namespace ZoomNet.UnitTests.WebhookParser
 			alert.Location.IpAddress.ShouldHaveSingleItem();
 			alert.Location.IpAddress[0].ShouldBe("192.0.2.1,192.0.2.2");
 
-			VerifyEmergencyAddress(alert.EmergencyAddress);
+			alert.EmergencyAddress.ShouldNotBeNull();
+			alert.EmergencyAddress.AddressLine1.ShouldBeNull();
+			alert.EmergencyAddress.AddressLine2.ShouldBeNull();
+			alert.EmergencyAddress.City.ShouldBeNull();
+			alert.EmergencyAddress.Country.ShouldBeNull();
+			alert.EmergencyAddress.StateCode.ShouldBeNull();
+			alert.EmergencyAddress.Zip.ShouldBeNull();
 		}
 
 		/// <summary>
@@ -1592,8 +1516,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 		{
 			address.ShouldNotBeNull();
 			address.AddressLine1.ShouldBe("55 ALMADEN BLVD");
-			address.AddressLine2.ShouldBe("8 Floor");
-			address.City.ShouldBe("San Jose");
+			address.AddressLine2.ShouldBe("13F");
+			address.City.ShouldBe("SAN JOSE");
 			address.Country.ShouldBe("US");
 			address.StateCode.ShouldBe("CA");
 			address.Zip.ShouldBe("95113");
@@ -1607,7 +1531,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			device.ShouldNotBeNull();
 			device.Id.ShouldBe("JOZmuJ30Spyrw-v9vUzIrA");
 			device.DisplayName.ShouldBe("test_cap");
-			device.Type.ShouldBe("Other");
+			device.Type.ShouldBe("Other ");
 			device.MacAddress.ShouldBe("012345678912");
 
 			device.Site.ShouldNotBeNull();
@@ -1631,10 +1555,10 @@ namespace ZoomNet.UnitTests.WebhookParser
 			SharedLine sharedLine = sipAccount.SharedLine;
 
 			sharedLine.ShouldNotBeNull();
-			sharedLine.Alias.ShouldBe("Example line");
-			sharedLine.OutboundCallerId.ShouldBe(PhoneNumberB);
+			sharedLine.Alias.ShouldBeNull();
+			sharedLine.OutboundCallerId.ShouldBe("+12055433429");
 			sharedLine.LineSubscription.ShouldNotBeNull();
-			sharedLine.LineSubscription.PhoneNumber.ShouldBe(PhoneNumberA);
+			sharedLine.LineSubscription.PhoneNumber.ShouldBe("+12055433429");
 			sharedLine.LineSubscription.ExtensionNumber.ShouldBe(1040);
 			sharedLine.LineSubscription.DisplayName.ShouldBe("test_cap");
 		}
@@ -1645,20 +1569,20 @@ namespace ZoomNet.UnitTests.WebhookParser
 		private static void VerifyPeeringNumberUpdatedEvent(PeeringNumberUpdatedEvent parsedEvent, ZoomNet.Models.Webhooks.EventType eventType)
 		{
 			parsedEvent.EventType.ShouldBe(eventType);
-			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
-			parsedEvent.AccountId.ShouldBe(AccountId);
+			parsedEvent.Timestamp.ShouldBe(new DateTime(2021, 4, 23, 5, 23, 56, 400, DateTimeKind.Utc));
+			parsedEvent.AccountId.ShouldBe("Mt6sv4u0TAyPkwgsL2lxiA");
 		}
 
 		/// <summary>
 		/// Verify <see cref="WebhookPeeringNumberUpdate"/> properties.
 		/// </summary>
-		private static void VerifyWebhookPeeringNumberUpdate(WebhookPeeringNumberUpdate info, string callerIdName = "name")
+		private static void VerifyWebhookPeeringNumberUpdate(WebhookPeeringNumberUpdate info, string callerIdName = "name", string phoneNumber = "+18008001000")
 		{
 			info.ShouldNotBeNull();
 			info.CarrierCode.ShouldBe(3457);
 			info.PhoneNumbers.ShouldNotBeNull();
 			info.PhoneNumbers.ShouldHaveSingleItem();
-			info.PhoneNumbers[0].ShouldBe("+18008001000");
+			info.PhoneNumbers[0].ShouldBe(phoneNumber);
 
 			if (!string.IsNullOrEmpty(callerIdName))
 			{
@@ -1824,22 +1748,24 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="CallLiveTranscriptionSettings"/> properties.
 		/// </summary>
-		private static void VerifyCallLiveTranscriptionSettings(CallLiveTranscriptionSettings settings, AdministratorLevel level = AdministratorLevel.Account)
+		private static void VerifyCallLiveTranscriptionSettings(CallLiveTranscriptionSettings settings, bool promptEnabled, string audioId, string audioName)
 		{
-			VerifySettingGroupBase(settings, level);
+			settings.ShouldNotBeNull();
+			settings.Enabled.ShouldBeTrue();
+			settings.Locked.ShouldBe(false);
 
-			VerifyTranscriptionStartPrompt(settings.TranscriptionStartPrompt);
+			VerifyTranscriptionStartPrompt(settings.TranscriptionStartPrompt, promptEnabled, audioId, audioName);
 		}
 
 		/// <summary>
 		/// Verify <see cref="TranscriptionStartPrompt"/> properties.
 		/// </summary>
-		private static void VerifyTranscriptionStartPrompt(TranscriptionStartPrompt prompt)
+		private static void VerifyTranscriptionStartPrompt(TranscriptionStartPrompt prompt, bool enabled, string audioId, string audioName)
 		{
 			prompt.ShouldNotBeNull();
-			prompt.Enabled.ShouldBeTrue();
-			prompt.AudioId.ShouldBe("yCT14TwySDGVUypVlKNEyA");
-			prompt.AudioName.ShouldBe("example.mp3");
+			prompt.Enabled.ShouldBe(enabled);
+			prompt.AudioId.ShouldBe(audioId);
+			prompt.AudioName.ShouldBe(audioName);
 		}
 
 		/// <summary>

@@ -17,5 +17,13 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the URL to join the webinar.</summary>
 		[JsonPropertyName("join_url")]
 		public string JoinUrl { get; set; }
+
+		/// <summary>Gets or sets a value indicating whether the webinar is simulive.</summary>
+		[JsonPropertyName("is_simulive")]
+		public bool IsSimulive { get; set; }
+
+		/// <summary>Gets or sets a value indicating whether the webinar is an events webinar.</summary>
+		[JsonPropertyName("is_events_webinar")]
+		public bool IsEventsWebinar { get; set; }
 	}
 }

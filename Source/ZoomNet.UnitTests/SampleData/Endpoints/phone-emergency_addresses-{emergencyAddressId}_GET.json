@@ -5,7 +5,7 @@
   "country": "US",
   "id": "Qza2T_KATwCeUfTkzGsOmQ",
   "is_default": true,
-  "level": 1,
+  "level": 0,
   "owner": {
     "extension_number": 101002,
     "id": "y9th648XRfSL9S61p1TsBw",
@@ -17,5 +17,6 @@
   },
   "state_code": "CA",
   "status": 1,
-  "zip": "95113"
+  "zip": "95113",
+  "business_name": "Zoom San Jose Office"
 }

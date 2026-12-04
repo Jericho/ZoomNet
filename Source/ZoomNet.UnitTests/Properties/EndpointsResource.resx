@@ -3994,4 +3994,142 @@
   <data name="aiservices-translator-translate_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\SampleData\Endpoints\aiservices-translator-translate_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="zoomchat-chat_sessions-{chat_session_id}-tabs_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\zoomchat-chat_sessions-{chat_session_id}-tabs_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contacts-user-{user_id}-personal_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contacts-user-{user_id}-personal_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="phone-emergency_number_pools-phone_numbers_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\phone-emergency_number_pools-phone_numbers_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="workspaces-{workspaceId}-settings_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\workspaces-{workspaceId}-settings_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-comments_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-comments_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-comments_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-comments_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-comments-{commentId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-comments-{commentId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-comments-{commentId}_PATCH" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-comments-{commentId}_PATCH.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-analytics-dataset-historical-agent_load_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-analytics-dataset-historical-agent_load_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="qm-cases_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\qm-cases_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="qm-cases-{qmCaseId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\qm-cases-{qmCaseId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="groups-{groupId}-settings-meeting_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\groups-{groupId}-settings-meeting_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="groups-{groupId}-settings-webinar_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\groups-{groupId}-settings-webinar_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="users-{userId}-settings-meeting_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\users-{userId}-settings-meeting_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="users-{userId}-settings-webinar_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\users-{userId}-settings-webinar_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="accounts-{accountId}-settings-meeting_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\accounts-{accountId}-settings-meeting_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="accounts-{accountId}-settings-webinar_waiting_room_branding_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\accounts-{accountId}-settings-webinar_waiting_room_branding_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-assets-vocabularies_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-assets-vocabularies_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-assets-vocabularies_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-assets-vocabularies_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-assets-vocabularies-{vocabularyId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-assets-vocabularies-{vocabularyId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-decisions-decide_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-decisions-decide_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-speech-summarization-summarize_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-speech-summarization-summarize_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="scheduler-managed_schedules_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\scheduler-managed_schedules_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="visitor-deliveries_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\visitor-deliveries_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-data_tables-{tableId}-forms_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-data_tables-{tableId}-forms_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="docs-files-{fileId}-data_tables-{tableId}-forms_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\docs-files-{fileId}-data_tables-{tableId}-forms_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-users-{userId}-number_groups_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-users-{userId}-number_groups_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tag_groups_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tag_groups_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tag_groups_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tag_groups_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tag_groups-{tagGroupId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tag_groups-{tagGroupId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tags_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tags_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tags_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tags_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="contact_center-tags-{tagId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\contact_center-tags-{tagId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="virtual_agent-report-usage-aggregate_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\virtual_agent-report-usage-aggregate_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="virtual_agent-report-usage-details_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\virtual_agent-report-usage-details_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="aiservices-clinical_notes-generate_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\aiservices-clinical_notes-generate_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-categories_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-categories_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-library-collections_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-library-collections_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-library-collections_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-library-collections_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-library-collections-{collectionId}_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-library-collections-{collectionId}_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-library-collections-{collectionId}-items_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-library-collections-{collectionId}-items_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-library-items_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-library-items_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="video_management-tags_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\video_management-tags_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="marketplace-app-{appId}-event_certificates_GET" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\marketplace-app-{appId}-event_certificates_GET.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="marketplace-app-{appId}-event_certificates_POST" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\marketplace-app-{appId}-event_certificates_POST.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="marketplace-app-{appId}-event_certificates_PATCH" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Endpoints\marketplace-app-{appId}-event_certificates_PATCH.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
 </root>

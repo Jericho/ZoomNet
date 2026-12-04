@@ -11,7 +11,7 @@ namespace ZoomNet.UnitTests.Json
 {
 	public class EventConverterTests
 	{
-		// This sample JSON was copied from Zoom's documentation: https://developers.zoom.us/docs/api/events/#tag/events/get/zoom_events/events/{eventId}
+		// This sample JSON was copied from Zoom's documentation: https://developers.zoom.us/docs/api/events/#tag/events/get/zoom_events/events/tag/events/get/zoom_events/events/{eventId}
 		private const string SAMPLE_EVENT_JSON = @"
   ""event_id"": ""234kj2h34kljgh23lkhj3"",
   ""name"": ""OpenAPI Conference Name"",
@@ -24,7 +24,7 @@ namespace ZoomNet.UnitTests.Json
     ""monthly_days"": 1,
     ""monthly_week_day"": 1,
     ""end_times"": 1,
-    ""end_date_time"": ""2025-09-17T16:23:40.184Z"",
+    ""end_date_time"": ""2026-12-01T18:31:41.046Z"",
     ""monthly_week"": -1,
     ""duration"": 1
   },
@@ -56,6 +56,15 @@ namespace ZoomNet.UnitTests.Json
     ""US""
   ],
   ""attendance_type"": ""hybrid"",
+  ""physical_location"": ""801 Mt Vernon Pl NW, Washington, DC 20001"",
+  ""venue"": {
+    ""name"": ""Washington Convention Center"",
+    ""street_address"": ""801 Allen Y. Lew Place NW"",
+    ""city"": ""Ashburn"",
+    ""postal_code"": ""23112"",
+    ""state"": ""VA"",
+    ""country"": ""US""
+  },
   ""tagline"": ""Unlocking Innovation: Join Us for the Day of Insipiration and Insight!""";
 
 		private const string SIMPLE_EVENT_JSON = "{\"event_type\": \"SIMPLE_EVENT\"," + SAMPLE_EVENT_JSON + "}";

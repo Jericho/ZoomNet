@@ -335,7 +335,8 @@
     "ai_quick_reply": false,
     "ai_sentence_completion": false,
     "ai_quick_schedule": false,
-    "survey_poll": true
+    "survey_poll": true,
+    "default_public_channel_type": true
   },
   "email_notification": {
     "alternative_host_reminder": true,
@@ -551,6 +552,7 @@
     "show_zoom_room_feature": true
   },
   "ai": {
+    "ai_model_type": "ZMO",
     "screen_share_ocr": true,
     "meeting_chat_messages": true,
     "full_display_names_in_ai_assets": true,
@@ -692,7 +694,8 @@
       "whether_include_full_text_in_email": "include_full_text_in_email",
       "restrict_share_to_outside_of_organization": true,
       "restrict_summary_share": "external_users",
-      "who_will_receive_summary": "alt_host"
+      "who_will_receive_summary": "alt_host",
+      "support_participants_receive_summary": true
     },
     "meeting_summary_template": {
       "enable": true,
@@ -846,7 +849,8 @@
         "move_participants_to_waiting_room_when_host_dropped": true,
         "allow_participants_to_reply_to_host": true
       }
-    }
+    },
+    "enforce_fips_mode": false
   },
   "in_session": {
     "custom_data_center_regions": false,

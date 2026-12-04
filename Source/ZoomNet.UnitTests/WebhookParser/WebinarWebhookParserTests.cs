@@ -23,7 +23,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
 			parsedEvent.AccountId.ShouldBe(AccountId);
 
-			VerifyWebinarInfo(parsedEvent.Webinar);
+			VerifyWebinarInfo(parsedEvent.Webinar, type: (WebinarType)2);
 
 			parsedEvent.Issues.ShouldNotBeNull();
 			parsedEvent.Issues.ShouldBe(new[] { "Unstable audio quality" });
@@ -59,8 +59,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.WebinarId.ShouldBe(MeetingId);
 			parsedEvent.WebinarUuid.ShouldBe(MeetingUuid);
 
-			VerifyChatMessageFile(parsedEvent.File, null, "https://file.zoomdev.us/file/hsdAXySKRe2KgS-0YNeSXg");
-			VerifyWebhookChatMessage(parsedEvent.Message, null, null);
+			VerifyChatMessageFile(parsedEvent.File, null, "https://file.zoomdev.us/file/hsdAXySKRe2KgS-0YNeSXg/attach/format/plain?decryptType=1&filename=example.jpg&jwt=eyJhbGciOiJIUzI1NiJ9.eyJkaWciOiI3Yzg5YzBhYjIzYmZmMjdjNzE3NTQ4YzdjMTc0Njk3MWYzYjNmNjFjMzU5OTliNjE1ZjdjMWJmMzc5YTJiZThlIiwiYXVkIjoiZmlsZSIsImlzcyI6ImNyb3NzZmlsZSIsImV4cCI6MTY0ODI2NDY5N30.2fQxw3F1cEhvFJmnE2zPOdkHnPeZUktv_P0M--e-Tg8&mode=play");
+			VerifyWebhookChatMessage(parsedEvent.Message, null, null, new DateTime(2022, 1, 10, 2, 20, 10, DateTimeKind.Utc));
 			VerifyChatMessageSender(parsedEvent.Sender);
 			VerifyChatMessageRecipient(parsedEvent.Recipient);
 		}
@@ -84,9 +84,10 @@ namespace ZoomNet.UnitTests.WebhookParser
 				{
 					"MS17RDk0QTY3QUQtQkFGQy04QTJFLTI2RUEtNkYxQjRBRTU1MTk5fQ==",
 					"MS17NDQ0OEU5MjMtM0JFOS1CMDA1LTQ0NDAtQjdGOTU0Rjk5MTkyfQ=="
-				});
+				},
+				new DateTime(2022, 1, 10, 2, 20, 10, DateTimeKind.Utc));
 			VerifyChatMessageSender(parsedEvent.Sender);
-			VerifyChatMessageRecipient(parsedEvent.Recipient);
+			VerifyChatMessageRecipient(parsedEvent.Recipient, string.Empty, ChatMessagePartyType.Everyone);
 		}
 
 		[Fact]
@@ -101,7 +102,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Operator.ShouldBe(OperatorEmail);
 			parsedEvent.OperatorId.ShouldBe(OperatorId);
 
-			VerifyMeetingInfo(parsedEvent.Meeting);
+			VerifyMeetingInfo(parsedEvent.Meeting, 9876543210, "My Webinar Converted", 45);
 		}
 
 		[Fact]
@@ -156,7 +157,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
 			parsedEvent.AccountId.ShouldBe(AccountId);
 
-			VerifyWebinarInfo(parsedEvent.Webinar);
+			VerifyWebinarInfo(parsedEvent.Webinar, type: WebinarType.Regular);
 
 			parsedEvent.EndTime.ShouldBe(new DateTime(2021, 7, 13, 23, 0, 51, DateTimeKind.Utc));
 			parsedEvent.PracticeSession.ShouldBe(true);
@@ -169,9 +170,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.WebinarParticipantBind);
 
-			VerifyWebinarParticipantEvent(parsedEvent);
+			VerifyWebinarParticipantEvent(parsedEvent, topic: "My Meeting", type: (WebinarType)8);
 
-			VerifyWebhookParticipant(parsedEvent.Participant, customerKey: null, email: null, participantUserId: null);
+			VerifyWebhookParticipant(parsedEvent.Participant, customerKey: null, email: null, participantUserId: null, displayName: "Jill Chill");
 
 			parsedEvent.BindUserId.ShouldBe("16778240");
 			parsedEvent.BindParticipantUuid.ShouldBe("B8E2844F-F162-4808-A997-F267BCE8B0BB");
@@ -197,7 +198,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Participant.DisplayName.ShouldBe("jchill");
 
 			parsedEvent.Feedback.ShouldNotBeNull();
-			parsedEvent.Feedback.Satisfied.ShouldBeFalse();
+			parsedEvent.Feedback.Satisfied.ShouldBeTrue();
 			parsedEvent.Feedback.Comments.ShouldBe("good enough");
 			parsedEvent.Feedback.Details.ShouldNotBeNull();
 			parsedEvent.Feedback.Details.Length.ShouldBe(1);
@@ -214,7 +215,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyWebinarParticipantEvent(parsedEvent);
 
-			VerifyWebhookParticipant(parsedEvent.Participant);
+			VerifyWebhookParticipant(parsedEvent.Participant, displayName: "Jill Chill", participantUserId: "rstuvwxyza789-cde");
 
 			parsedEvent.JoinedOn.ShouldBe(timestamp);
 		}
@@ -228,7 +229,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyWebinarParticipantEvent(parsedEvent);
 
-			VerifyWebhookParticipant(parsedEvent.Participant);
+			VerifyWebhookParticipant(parsedEvent.Participant, displayName: "Jill Chill", participantUserId: "rstuvwxyza789-cde");
 
 			parsedEvent.LeftOn.ShouldBe(new DateTime(2021, 7, 13, 22, 50, 51, DateTimeKind.Utc));
 			parsedEvent.LeaveReason.ShouldBe("Jill Chill left the webinar.<br>Reason: Host ended the webinar.");
@@ -243,7 +244,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyWebinarParticipantEvent(parsedEvent);
 
-			VerifyWebhookParticipant(parsedEvent.Participant, customerKey: null, phoneNumber: null);
+			VerifyWebhookParticipant(parsedEvent.Participant, displayName: "JillChill", phoneNumber: null, userId: null, participantUuid: null, participantUserId: "rstuvwxyza789-cde");
 
 			parsedEvent.ChangedOn.ShouldBe(timestamp);
 			parsedEvent.NewRole.ShouldBe(ParticipantRole.CoHost);
@@ -262,7 +263,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.OperatorId.ShouldBe(OperatorId);
 			parsedEvent.Operation.ShouldBe("single");
 
-			VerifyRecurringWebinar(parsedEvent.Webinar);
+			VerifyRecurringWebinar(parsedEvent.Webinar, occurrenceId: "1677637740000", occurrenceStartTime: new DateTime(2023, 3, 1, 2, 29, 0, DateTimeKind.Utc));
 		}
 
 		[Fact]
@@ -277,7 +278,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.OperatorId.ShouldBe(OperatorId);
 			parsedEvent.Operation.ShouldBe("single");
 
-			VerifyRecurringWebinar(parsedEvent.Webinar);
+			VerifyRecurringWebinar(parsedEvent.Webinar, occurrenceId: "1677637740000", occurrenceStartTime: new DateTime(2023, 3, 1, 2, 29, 0, DateTimeKind.Utc));
 		}
 
 		[Fact]
@@ -321,12 +322,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			VerifyWebinarRegistrationEvent(parsedEvent);
 
-			VerifyRegistrantExtended(parsedEvent.Registrant);
+			VerifyRegistrantExtended(parsedEvent.Registrant, joinUrl: "https://example.com");
 
-			parsedEvent.Registrant.Comments.ShouldBe("Looking forward to the webinar");
+			parsedEvent.Registrant.Comments.ShouldBe("Looking forward to the Webinar");
 			parsedEvent.Registrant.CustomQuestions.ShouldNotBeNull();
 			parsedEvent.Registrant.CustomQuestions.Length.ShouldBe(1);
-			parsedEvent.Registrant.CustomQuestions[0].Key.ShouldBe("What do you hope to learn from this webinar?");
+			parsedEvent.Registrant.CustomQuestions[0].Key.ShouldBe("What do you hope to learn from this Webinar?");
 			parsedEvent.Registrant.CustomQuestions[0].Value.ShouldBe("Look forward to learning how you come up with new recipes and what other services you offer.");
 		}
 
@@ -352,7 +353,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.WebinarSharingStarted);
 
-			VerifyWebinarSharingEvent(parsedEvent);
+			VerifyWebinarSharingEvent(parsedEvent, userId: "iFxeBPYun6SAiWUzBcEkX");
 		}
 
 		[Fact]
@@ -362,7 +363,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 
 			parsedEvent.EventType.ShouldBe(ZoomNet.Models.Webhooks.EventType.WebinarSharingEnded);
 
-			VerifyWebinarSharingEvent(parsedEvent);
+			VerifyWebinarSharingEvent(parsedEvent, userId: null, sharingDate: new DateTime(2021, 7, 13, 21, 56, 0, DateTimeKind.Utc));
 		}
 
 		[Fact]
@@ -389,17 +390,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Operation.ShouldBe("single");
 			parsedEvent.UpdatedOn.ShouldBe(1617628463664.FromUnixTime(Internal.UnixTimePrecision.Milliseconds));
 
-			parsedEvent.ModifiedFields.ShouldNotBeNull();
-			parsedEvent.ModifiedFields.Length.ShouldBe(12);
-			parsedEvent.ModifiedFields[0].FieldName.ShouldBe("topic");
-			parsedEvent.ModifiedFields[0].OldValue.ShouldBe("ZoomNet Unit Testing: scheduled webinar");
-			parsedEvent.ModifiedFields[0].NewValue.ShouldBe("ZoomNet Unit Testing: UPDATED scheduled webinar");
-			parsedEvent.ModifiedFields[1].FieldName.ShouldBe("settings");
-
-			parsedEvent.WebinarFields.ShouldNotBeNull();
-			parsedEvent.WebinarFields.Length.ShouldBe(13);
-			parsedEvent.WebinarFields[0].FieldName.ShouldBe("id");
-			parsedEvent.WebinarFields[0].Value.ShouldBe(MeetingId);
+			VerifyWebinarInfo(parsedEvent.Webinar);
 		}
 
 		#endregion
@@ -409,12 +400,12 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="WebinarParticipantEvent"/> properties.
 		/// </summary>
-		private static void VerifyWebinarParticipantEvent(WebinarParticipantEvent parsedEvent)
+		private static void VerifyWebinarParticipantEvent(WebinarParticipantEvent parsedEvent, string topic = "My Webinar", WebinarType type = WebinarType.RecurringFixedTime)
 		{
 			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
 			parsedEvent.AccountId.ShouldBe(AccountId);
 
-			VerifyWebinarInfo(parsedEvent.Webinar);
+			VerifyWebinarInfo(parsedEvent.Webinar, topic, type);
 		}
 
 		/// <summary>
@@ -433,14 +424,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="WebinarInfo"/> properties.
 		/// </summary>
-		private static void VerifyWebinarInfo(WebinarInfo info)
+		private static void VerifyWebinarInfo(WebinarInfo info, string topic = "My Webinar", WebinarType type = WebinarType.RecurringFixedTime)
 		{
 			info.ShouldNotBeNull();
 			info.Id.ShouldBe(MeetingId);
 			info.Uuid.ShouldBe(MeetingUuid);
 			info.HostId.ShouldBe(HostId);
-			info.Topic.ShouldBe("My Webinar");
-			info.Type.ShouldBe(WebinarType.Regular);
+			info.Topic.ShouldBe(topic);
+			info.Type.ShouldBe(type);
 			info.StartTime.ShouldBe(timestamp);
 			info.Timezone.ShouldBe(TimeZones.America_Los_Angeles);
 			info.Duration.ShouldBe(60);
@@ -454,7 +445,9 @@ namespace ZoomNet.UnitTests.WebhookParser
 			string joinUrl = null,
 			string password = null,
 			int? occurrenceDuration = null,
-			string occurrenceStatus = null)
+			string occurrenceStatus = null,
+			string occurrenceId = "ABCDE12345",
+			DateTime? occurrenceStartTime = null)
 		{
 			info.ShouldNotBeNull();
 			info.ShouldBeOfType<RecurringWebinar>();
@@ -470,7 +463,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedWebinar.JoinUrl.ShouldBe(joinUrl);
 			parsedWebinar.Password.ShouldBe(password);
 
-			VerifyMeetingOccurrences(parsedWebinar.Occurrences, occurrenceDuration, occurrenceStatus);
+			VerifyMeetingOccurrences(parsedWebinar.Occurrences, occurrenceDuration, occurrenceStatus, occurrenceId, occurrenceStartTime);
 		}
 
 		/// <summary>
@@ -487,20 +480,20 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="WebinarSharingEvent"/> properties.
 		/// </summary>
-		private static void VerifyWebinarSharingEvent(WebinarSharingEvent parsedEvent)
+		private static void VerifyWebinarSharingEvent(WebinarSharingEvent parsedEvent, string userId = "ABCDE12345", DateTime? sharingDate = null)
 		{
 			parsedEvent.Timestamp.ShouldBe(eventTimestamp);
 			parsedEvent.AccountId.ShouldBe(AccountId);
 
 			parsedEvent.Participant.ShouldNotBeNull();
-			parsedEvent.Participant.DisplayName.ShouldBe("Jill Chill");
+			parsedEvent.Participant.DisplayName.ShouldBe("JillChill");
 			parsedEvent.Participant.Email.ShouldBeNullOrEmpty();
-			parsedEvent.Participant.ParticipantId.ShouldBe("iFxeBPYun6SAiWUzBcEkX");
-			parsedEvent.Participant.UserId.ShouldBe("ABCDE12345");
+			parsedEvent.Participant.ParticipantId.ShouldBe("ABCDE12345");
+			parsedEvent.Participant.UserId.ShouldBe(userId);
 
 			VerifyWebinarInfo(parsedEvent.Webinar);
 
-			VerifyScreenshareDetails(parsedEvent.ScreenshareDetails);
+			VerifyScreenshareDetails(parsedEvent.ScreenshareDetails, sharingDate ?? new DateTime(2021, 7, 13, 21, 55, 52, DateTimeKind.Utc));
 		}
 
 		#endregion

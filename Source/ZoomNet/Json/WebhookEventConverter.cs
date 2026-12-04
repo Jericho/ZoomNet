@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using ZoomNet.Models;
@@ -15,10 +16,12 @@ namespace ZoomNet.Json
 	internal class WebHookEventConverter : ZoomNetJsonConverter<Models.Webhooks.Event>
 	{
 		private readonly bool _throwWhenUnknownEventType;
+		private readonly bool _throwWhenDeprecatedEventType;
 
-		public WebHookEventConverter(bool throwWhenUnknownEventType = true)
+		public WebHookEventConverter(bool throwWhenUnknownEventType = true, bool throwWhenDeprecatedEventType = false)
 		{
 			_throwWhenUnknownEventType = throwWhenUnknownEventType;
+			_throwWhenDeprecatedEventType = throwWhenDeprecatedEventType;
 		}
 
 		public override Models.Webhooks.Event Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -38,6 +41,11 @@ namespace ZoomNet.Json
 				}
 
 				eventType = Models.Webhooks.EventType.Unknown;
+			}
+
+			if (_throwWhenDeprecatedEventType && IsDeprecated(eventType))
+			{
+				throw new NotSupportedException($"The event type '{eventType.ToEnumString()}' is deprecated and no longer supported.");
 			}
 
 			var webHookEvent = ParsePayloadToWebhookEvent(rootElement, eventType, options);
@@ -96,7 +104,7 @@ namespace ZoomNet.Json
 						.Select(key => (FieldName: key, OldValue: oldMeetingValues[key], NewValue: (object)null))
 						.ToArray();
 
-					// Fields that are not present in the old values, but are present in the new  values. Presumably because they were added.
+					// Fields that are not present in the old values, but are present in the new values. Presumably because they were added.
 					var meetingFieldsValueWasAdded = newMeetingValues.Keys
 						.Where(key => !oldMeetingValues.ContainsKey(key))
 						.Select(key => (FieldName: key, OldValue: (object)null, NewValue: newMeetingValues[key]))
@@ -104,10 +112,6 @@ namespace ZoomNet.Json
 
 					// Combine the three arrays into a single array of modified fields.
 					meetingUpdatedEvent.ModifiedFields = meetingFieldsValueWasModified.Concat(meetingFieldsValueWasCleared).Concat(meetingFieldsValueWasAdded).ToArray();
-
-					meetingUpdatedEvent.MeetingFields = newMeetingValues
-						.Select(kvp => (FieldName: kvp.Key, Value: kvp.Value))
-						.ToArray();
 
 					return meetingUpdatedEvent;
 				case Models.Webhooks.EventType.MeetingPermanentlyDeleted:
@@ -187,7 +191,7 @@ namespace ZoomNet.Json
 					return meetingParticipantFeedbackEvent;
 				case Models.Webhooks.EventType.MeetingParticipantJoined:
 					var meetingParticipantJoinedEvent = payloadJsonProperty.ToObject<MeetingParticipantJoinedEvent>(options);
-					meetingParticipantJoinedEvent.JoinedOn = payloadJsonProperty.GetPropertyValue<DateTime>("object/participant/join_time");
+					meetingParticipantJoinedEvent.JoinedOn = ParseParticipantDateTime(payloadJsonProperty);
 					meetingParticipantJoinedEvent.Participant = ParseParticipantProperty<WebhookParticipant>(payloadJsonProperty);
 					return meetingParticipantJoinedEvent;
 				case Models.Webhooks.EventType.MeetingParticipantSentToWaitingRoom:
@@ -320,7 +324,7 @@ namespace ZoomNet.Json
 						.Select(key => (FieldName: key, OldValue: oldWebinarValues[key], NewValue: (object)null))
 						.ToArray();
 
-					// Fields that are not present in the old values, but are present in the new  values. Presumably because they were added.
+					// Fields that are not present in the old values, but are present in the new values. Presumably because they were added.
 					var webinarFieldsValueWasAdded = newWebinarValues.Keys
 						.Where(key => !oldWebinarValues.ContainsKey(key))
 						.Select(key => (FieldName: key, OldValue: (object)null, NewValue: newWebinarValues[key]))
@@ -328,10 +332,6 @@ namespace ZoomNet.Json
 
 					// Combine the three arrays into a single array of modified fields.
 					webinarUpdatedEvent.ModifiedFields = webinarFieldsValueWasModified.Concat(webinarFieldsValueWasCleared).Concat(webinarFieldsValueWasAdded).ToArray();
-
-					webinarUpdatedEvent.WebinarFields = newWebinarValues
-						.Select(kvp => (FieldName: kvp.Key, Value: kvp.Value))
-						.ToArray();
 
 					return webinarUpdatedEvent;
 				case Models.Webhooks.EventType.WebinarPermanentlyDeleted:
@@ -425,7 +425,7 @@ namespace ZoomNet.Json
 				case Models.Webhooks.EventType.MeetingParticipantJoinedBreakoutRoom:
 					var meetingParticipantJoinedBreakoutRoomEvent = payloadJsonProperty.ToObject<MeetingParticipantJoinedBreakoutRoomEvent>(options);
 					meetingParticipantJoinedBreakoutRoomEvent.Participant = ParseParticipantProperty<BreakoutRoomParticipantInfo>(payloadJsonProperty);
-					meetingParticipantJoinedBreakoutRoomEvent.JoinTime = payloadJsonProperty.GetPropertyValue<DateTime>("object/participant/join_time");
+					meetingParticipantJoinedBreakoutRoomEvent.JoinTime = ParseParticipantDateTime(payloadJsonProperty);
 					return meetingParticipantJoinedBreakoutRoomEvent;
 				case Models.Webhooks.EventType.MeetingParticipantLeftBreakoutRoom:
 					var meetingParticipantLeftBreakoutRoomEvent = payloadJsonProperty.ToObject<MeetingParticipantLeftBreakoutRoomEvent>(options);
@@ -937,7 +937,10 @@ namespace ZoomNet.Json
 		private static RecordingProgressEvent ParseRecordingProgressTimestamps(JsonElement payloadJsonProperty, RecordingProgressEvent parsedEvent)
 		{
 			parsedEvent.StartTime = payloadJsonProperty.GetPropertyValue<DateTime>("object/recording_file/recording_start");
-			parsedEvent.EndTime = payloadJsonProperty.GetPropertyValue<DateTime?>("object/recording_file/recording_end", null);
+
+			// The sample data contains an empty string when the recording hasn't ended yet
+			var recordingEnd = payloadJsonProperty.GetPropertyValue<string>("object/recording_file/recording_end", null);
+			parsedEvent.EndTime = string.IsNullOrEmpty(recordingEnd) ? null : DateTime.Parse(recordingEnd, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal);
 
 			return parsedEvent;
 		}
@@ -949,7 +952,14 @@ namespace ZoomNet.Json
 
 		private static DateTime ParseTimestampFromUnixMilliseconds(JsonElement payloadJsonProperty)
 		{
-			return payloadJsonProperty.GetPropertyValue<long>("time_stamp").FromUnixTime(UnixTimePrecision.Milliseconds);
+			var timeStamp = payloadJsonProperty.GetProperty("time_stamp");
+
+			// The timestamp is a string in some samples and a number in others
+			var milliseconds = timeStamp.ValueKind == JsonValueKind.String
+				? long.Parse(timeStamp.GetString(), CultureInfo.InvariantCulture)
+				: timeStamp.GetInt64();
+
+			return milliseconds.FromUnixTime(UnixTimePrecision.Milliseconds);
 		}
 
 		private static DateTime ParseRingingStartTime(JsonElement payloadJsonProperty)
@@ -990,6 +1000,21 @@ namespace ZoomNet.Json
 		private static T[] ParseRecordings<T>(JsonElement payloadJsonProperty)
 		{
 			return payloadJsonProperty.GetPropertyValue<T[]>("object/recordings");
+		}
+
+		private static bool IsDeprecated(Models.Webhooks.EventType eventType)
+		{
+			return eventType switch
+			{
+				Models.Webhooks.EventType.PhoneCallHistoryDeleted => true,
+				Models.Webhooks.EventType.PhoneCallLogDeleted => true,
+				Models.Webhooks.EventType.PhoneCallLogPermanentlyDeleted => true,
+				Models.Webhooks.EventType.PhoneCalleeCallHistoryCompleted => true,
+				Models.Webhooks.EventType.PhoneCalleeCallLogCompleted => true,
+				Models.Webhooks.EventType.PhoneCallerCallHistoryCompleted => true,
+				Models.Webhooks.EventType.PhoneCallerCallLogCompleted => true,
+				_ => false,
+			};
 		}
 	}
 }

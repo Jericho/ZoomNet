@@ -40,5 +40,13 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the settings for TSP.</summary>
 		[JsonPropertyName("tsp")]
 		public TspUserSettings Tsp { get; set; }
+
+		/// <summary>Gets or sets the settings for whiteboard.</summary>
+		[JsonPropertyName("whiteboard")]
+		public WhiteboardUserSettings Whiteboard { get; set; }
+
+		/// <summary>Gets or sets the settings for general settings.</summary>
+		[JsonPropertyName("general_settings")]
+		public GeneralUserSettings GeneralSettings { get; set; }
 	}
 }

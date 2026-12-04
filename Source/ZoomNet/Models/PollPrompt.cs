@@ -10,7 +10,7 @@ namespace ZoomNet.Models
 		public string Question { get; set; }
 
 		/// <summary>Gets or sets the correct answers.</summary>
-		[JsonPropertyName("prompt_right_answer")]
+		[JsonPropertyName("prompt_right_answers")]
 		public string[] CorrectAnswers { get; set; }
 	}
 }

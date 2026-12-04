@@ -11,7 +11,7 @@ namespace ZoomNet.Models
 
 		/// <summary>Gets or sets the plan's total number of pending licenses.</summary>
 		[JsonPropertyName("pending")]
-		public int PendingLicensesCount { get; set; }
+		public int? PendingLicensesCount { get; set; }
 
 		/// <summary>Gets or sets the plan's type.</summary>
 		[JsonPropertyName("type")]
