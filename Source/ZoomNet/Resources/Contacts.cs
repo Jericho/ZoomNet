@@ -21,7 +21,7 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc />
-		public Task<PaginatedResponseWithToken<Contact>> GetAllAsync(ContactType type = ContactType.Internal, int recordsPerPage = 30, string pagingToken = null, CancellationToken cancellationToken = default)
+		public Task<PaginatedResponseWithToken<ContactBasicInfo>> GetAllAsync(ContactType type = ContactType.Internal, int recordsPerPage = 30, string pagingToken = null, CancellationToken cancellationToken = default)
 		{
 			Utils.ValidateRecordPerPage(recordsPerPage, max: 50);
 
@@ -31,7 +31,7 @@ namespace ZoomNet.Resources
 				.WithArgument("page_size", recordsPerPage)
 				.WithArgument("next_page_token", pagingToken)
 				.WithCancellationToken(cancellationToken)
-				.AsPaginatedResponseWithToken<Contact>("contacts");
+				.AsPaginatedResponseWithToken<ContactBasicInfo>("contacts");
 		}
 
 		/// <inheritdoc />
@@ -50,14 +50,14 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc />
-		public Task<Contact> GetAsync(string contactId, bool queryPresenceStatus = true, CancellationToken cancellationToken = default)
+		public Task<ContactInfo> GetAsync(string contactId, bool queryPresenceStatus = true, CancellationToken cancellationToken = default)
 		{
 			return _client
 				.GetAsync($"chat/users/me/contacts/{contactId}")
 				.WithArgument("contactid", contactId)
 				.WithArgument("query_presence_status", queryPresenceStatus)
 				.WithCancellationToken(cancellationToken)
-				.AsObject<Contact>();
+				.AsObject<ContactInfo>();
 		}
 	}
 }

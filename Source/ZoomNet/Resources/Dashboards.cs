@@ -1,5 +1,6 @@
 using Pathoschild.Http.Client;
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using ZoomNet.Models;
@@ -48,18 +49,32 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc/>
-		public Task<PaginatedResponseWithToken<DashboardMeetingParticipant>> GetMeetingParticipantsAsync(string meetingId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default)
+		public async Task<PaginatedResponseWithToken<DashboardMeetingParticipant>> GetMeetingParticipantsAsync(string meetingId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default)
 		{
 			Utils.ValidateRecordPerPage(recordsPerPage);
 
-			return _client
+			var response = await _client
 				.GetAsync($"metrics/meetings/{Utils.EncodeUUID(meetingId)}/participants")
 				.WithArgument("include_fields", "registrant_id")
 				.WithArgument("type", type.ToEnumString())
 				.WithArgument("page_size", recordsPerPage)
 				.WithArgument("next_page_token", pageToken)
 				.WithCancellationToken(cancellationToken)
-				.AsPaginatedResponseWithToken<DashboardMeetingParticipant>("participants");
+				.AsResponse()
+				.ConfigureAwait(false);
+
+			var paginatedParticipants = await response.AsPaginatedResponseWithToken<DashboardMeetingParticipant>("participants").ConfigureAwait(false);
+
+			var meetingNumberValue = await response.AsObject<string>("meeting_number").ConfigureAwait(false);
+			if (long.TryParse(meetingNumberValue, out var meetingNumber) && meetingNumber > 0)
+			{
+				foreach (var participant in paginatedParticipants.Records.Where(p => !p.MeetingNumber.HasValue))
+				{
+					participant.MeetingNumber = meetingNumber;
+				}
+			}
+
+			return paginatedParticipants;
 		}
 
 		/// <inheritdoc/>
@@ -73,17 +88,31 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc/>
-		public Task<PaginatedResponseWithToken<DashboardMeetingParticipantQos>> GetAllMeetingParticipantsQosAsync(string meetingId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 1, string pageToken = null, CancellationToken cancellationToken = default)
+		public async Task<PaginatedResponseWithToken<DashboardMeetingParticipantQos>> GetAllMeetingParticipantsQosAsync(string meetingId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 1, string pageToken = null, CancellationToken cancellationToken = default)
 		{
-			Utils.ValidateRecordPerPage(recordsPerPage, max: 10);
+			Utils.ValidateRecordPerPage(recordsPerPage);
 
-			return _client
+			var response = await _client
 				.GetAsync($"metrics/meetings/{Utils.EncodeUUID(meetingId)}/participants/qos")
 				.WithArgument("type", type.ToEnumString())
 				.WithArgument("page_size", recordsPerPage)
 				.WithArgument("next_page_token", pageToken)
 				.WithCancellationToken(cancellationToken)
-				.AsPaginatedResponseWithToken<DashboardMeetingParticipantQos>("participants");
+				.AsResponse()
+				.ConfigureAwait(false);
+
+			var paginatedParticipants = await response.AsPaginatedResponseWithToken<DashboardMeetingParticipantQos>("participants").ConfigureAwait(false);
+
+			var meetingNumberValue = await response.AsObject<string>("meeting_number").ConfigureAwait(false);
+			if (long.TryParse(meetingNumberValue, out var meetingNumber) && meetingNumber > 0)
+			{
+				foreach (var participant in paginatedParticipants.Records.Where(p => !p.MeetingNumber.HasValue))
+				{
+					participant.MeetingNumber = meetingNumber;
+				}
+			}
+
+			return paginatedParticipants;
 		}
 
 		/// <inheritdoc/>
@@ -127,17 +156,31 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc/>
-		public Task<PaginatedResponseWithToken<DashboardParticipant>> GetWebinarParticipantsAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default)
+		public async Task<PaginatedResponseWithToken<DashboardMeetingParticipant>> GetWebinarParticipantsAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default)
 		{
 			Utils.ValidateRecordPerPage(recordsPerPage);
 
-			return _client
+			var response = await _client
 				.GetAsync($"metrics/webinars/{Utils.EncodeUUID(webinarId)}/participants")
 				.WithArgument("type", type.ToEnumString())
 				.WithArgument("page_size", recordsPerPage)
 				.WithArgument("next_page_token", pageToken)
 				.WithCancellationToken(cancellationToken)
-				.AsPaginatedResponseWithToken<DashboardParticipant>("participants");
+				.AsResponse()
+				.ConfigureAwait(false);
+
+			var paginatedParticipants = await response.AsPaginatedResponseWithToken<DashboardMeetingParticipant>("participants").ConfigureAwait(false);
+
+			var webinarNumberValue = await response.AsObject<string>("webinar_number").ConfigureAwait(false);
+			if (long.TryParse(webinarNumberValue, out var webinarNumber) && webinarNumber > 0)
+			{
+				foreach (var participant in paginatedParticipants.Records.Where(p => !p.WebinarNumber.HasValue))
+				{
+					participant.WebinarNumber = webinarNumber;
+				}
+			}
+
+			return paginatedParticipants;
 		}
 
 		/// <inheritdoc/>
@@ -151,17 +194,31 @@ namespace ZoomNet.Resources
 		}
 
 		/// <inheritdoc/>
-		public Task<PaginatedResponseWithToken<DashboardMeetingParticipantQos>> GetAllWebinarParticipantQosAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 1, string pageToken = null, CancellationToken cancellationToken = default)
+		public async Task<PaginatedResponseWithToken<DashboardMeetingParticipantQos>> GetAllWebinarParticipantQosAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 1, string pageToken = null, CancellationToken cancellationToken = default)
 		{
 			Utils.ValidateRecordPerPage(recordsPerPage, max: 10);
 
-			return _client
+			var response = await _client
 			  .GetAsync($"metrics/webinars/{Utils.EncodeUUID(webinarId)}/participants/qos")
-			  .WithArgument("type", type.ToEnumString())
-			  .WithArgument("page_size", recordsPerPage)
-			  .WithArgument("next_page_token", pageToken)
-			  .WithCancellationToken(cancellationToken)
-			  .AsPaginatedResponseWithToken<DashboardMeetingParticipantQos>("participants");
+				.WithArgument("type", type.ToEnumString())
+				.WithArgument("page_size", recordsPerPage)
+				.WithArgument("next_page_token", pageToken)
+				.WithCancellationToken(cancellationToken)
+				.AsResponse()
+				.ConfigureAwait(false);
+
+			var paginatedParticipants = await response.AsPaginatedResponseWithToken<DashboardMeetingParticipantQos>("participants").ConfigureAwait(false);
+
+			var webinarNumberValue = await response.AsObject<string>("webinar_number").ConfigureAwait(false);
+			if (long.TryParse(webinarNumberValue, out var webinarNumber) && webinarNumber > 0)
+			{
+				foreach (var participant in paginatedParticipants.Records.Where(p => !p.WebinarNumber.HasValue))
+				{
+					participant.WebinarNumber = webinarNumber;
+				}
+			}
+
+			return paginatedParticipants;
 		}
 
 		/// <inheritdoc/>
