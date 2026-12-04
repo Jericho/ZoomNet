@@ -8,23 +8,8 @@ namespace ZoomNet.Models
 	public class DashboardMeetingMetricsPaginationObject
 	{
 		/// <summary>Gets or sets the start date for the report.</summary>
+		[JsonPropertyName("from")]
 		public string From { get; set; }
-
-		/// <summary>Gets or sets the end date for the report.</summary>
-		public string To { get; set; }
-
-		/// <summary>Gets or sets the number of items returned on this page.</summary>
-		[JsonPropertyName("page_count")]
-		public int PageCount { get; set; }
-
-		/// <summary>Gets or sets the number of records returned within a single API call.</summary>
-		[JsonIgnore]
-		[Obsolete("Use RecordsPerPage instead.")]
-		public int PageSize
-		{
-			get => RecordsPerPage;
-			set => RecordsPerPage = value;
-		}
 
 		/// <summary>Gets or sets the metrics for the meetings.</summary>
 		[JsonPropertyName("meetings")]
@@ -36,8 +21,25 @@ namespace ZoomNet.Models
 		public string NextPageToken { get; set; }
 
 		/// <summary>Gets or sets the number of records returned within a single API call.</summary>
+		[JsonIgnore]
+		[Obsolete("Use RecordsPerPage instead.")]
+		public int PageSize
+		{
+			get => RecordsPerPage;
+			set => RecordsPerPage = value;
+		}
+
+		/// <summary>Gets or sets the number of items returned on this page.</summary>
+		[JsonPropertyName("page_count")]
+		public int PageCount { get; set; }
+
+		/// <summary>Gets or sets the number of records returned within a single API call.</summary>
 		[JsonPropertyName("page_size")]
 		public int RecordsPerPage { get; set; }
+
+		/// <summary>Gets or sets the end date for the report.</summary>
+		[JsonPropertyName("to")]
+		public string To { get; set; }
 
 		/// <summary>Gets or sets the number of all records available across pages.</summary>
 		[JsonPropertyName("total_records")]
