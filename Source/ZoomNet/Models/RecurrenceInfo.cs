@@ -15,7 +15,7 @@ namespace ZoomNet.Models
 		public int? EndTimes { get; set; }
 
 		/// <summary>Gets or sets the day of the month for the meeting to be scheduled. The value range is from 1 to 31.</summary>
-		[JsonPropertyName("monthly_day")]
+		[JsonPropertyName("monthly_days")] // Don't be fooled by the plural name. The value is indeed a single integer value.
 		public int? MonthlyDay { get; set; }
 
 		/// <summary>Gets or sets the week for which the meeting should recur each month.</summary>
