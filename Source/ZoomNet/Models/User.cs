@@ -15,14 +15,14 @@ namespace ZoomNet.Models
 		[JsonPropertyName("account_number")]
 		public long AccountNumber { get; set; }
 
+		/// <summary>Gets or sets the cluster.</summary>
+		[JsonPropertyName("cluster")]
+		public string Cluster { get; set; }
+
 		/// <summary>Gets or sets the CMS ID.</summary>
 		/// <remarks>Only enabled for Kaltura integration.</remarks>
 		[JsonPropertyName("cms_user_id")]
 		public string CmsUserId { get; set; }
-
-		/// <summary>Gets or sets the cluster.</summary>
-		[JsonPropertyName("cluster")]
-		public string Cluster { get; set; }
 
 		/// <summary>Gets or sets the company.</summary>
 		[JsonPropertyName("company")]
@@ -31,6 +31,17 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the cost center.</summary>
 		[JsonPropertyName("cost_center")]
 		public string CostCenter { get; set; }
+
+		/// <summary>Sets the date and time when the user was created.</summary>
+		[JsonPropertyName("created_at")]
+#if NET5_0_OR_GREATER
+		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
+#endif
+		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
+		public DateTime DeprecatedCreatedOn
+		{
+			set { if (CreatedOn == DateTime.MinValue) CreatedOn = value; }
+		}
 
 		/// <summary>Gets or sets the custom attributes.</summary>
 		[JsonPropertyName("custom_attributes")]
@@ -44,15 +55,15 @@ namespace ZoomNet.Models
 		[JsonPropertyName("display_name")]
 		public string DisplayName { get; set; }
 
-		/// <summary>Gets or sets the divisions the user belongs to.</summary>
-		[JsonPropertyName("divisions")]
-		public Division[] Divisions { get; set; }
-
 		/// <summary>Gets or sets the ids of the division the user belongs to.</summary>
 		/// <remarks>Only a single division is supported.</remarks>
 		[JsonPropertyName("division_ids")]
 		[Obsolete("Replaced by Divisions")]
 		public string[] DivisionIds { get; set; }
+
+		/// <summary>Gets or sets the divisions the user belongs to.</summary>
+		[JsonPropertyName("divisions")]
+		public Division[] Divisions { get; set; }
 
 		/// <summary>Gets or sets a valid email address.</summary>
 		[JsonPropertyName("email")]
@@ -190,17 +201,6 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the date and time when the user was created.</summary>
 		[JsonPropertyName("user_created_at")]
 		public DateTime CreatedOn { get; set; } = DateTime.MinValue; // Important to set a known default value so that DeprecatedCreatedOn does not overwrite a deserialized value.
-
-		/// <summary>Sets the date and time when the user was created.</summary>
-		[JsonPropertyName("created_at")]
-#if NET5_0_OR_GREATER
-		[JsonIgnore(Condition = JsonIgnoreCondition.WhenWriting)]
-#endif
-		[DebuggerBrowsable(DebuggerBrowsableState.Never)]
-		public DateTime DeprecatedCreatedOn
-		{
-			set { if (CreatedOn == DateTime.MinValue) CreatedOn = value; }
-		}
 
 		/// <summary>Gets or sets the personal meeting room URL, if the user has one.</summary>
 		[JsonPropertyName("vanity_url")]
