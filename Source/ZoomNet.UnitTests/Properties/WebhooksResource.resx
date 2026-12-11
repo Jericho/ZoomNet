@@ -1978,4 +1978,7 @@
   <data name="contact_center_notification_sent" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\SampleData\Webhooks\contact_center.notification_sent.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
+  <data name="workspace_check_in_reminder" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\SampleData\Webhooks\workspace.check_in_reminder.json;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
 </root>
