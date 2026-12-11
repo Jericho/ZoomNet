@@ -9460,16 +9460,16 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;operator&quot;: &quot;admin@example.com&quot;,
         ///    &quot;operator_id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
         ///    &quot;time_stamp&quot;: &quot;1628705277325&quot;,
-        ///    &quot;object&quot;: {
+        ///    &quot;old_object&quot;: {
         ///      &quot;uuid&quot;: &quot;4444AAAiAAAAAiAiAiiAii==&quot;,
         ///      &quot;id&quot;: 1234567890,
         ///      &quot;topic&quot;: &quot;My Old Personal Recording&quot;,
         ///      &quot;type&quot;: 4,
         ///      &quot;host_id&quot;: &quot;I6zp-pPbTl22Z29H786Ixg&quot;
         ///    },
-        ///    &quot;recording_file&quot;: {
+        ///    &quot;object&quot;: {
         ///      &quot;uuid&quot;: &quot;4444AAAiAAAAAiAiAiiAii==&quot;,
-        ///      &quot;id&quot;: 1 [rest of string was truncated]&quot;;.
+        ///      &quot;id&quot;: 12345 [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string recording_renamed {
             get {
@@ -13559,6 +13559,28 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string whiteboard_sharing_updated {
             get {
                 return ResourceManager.GetString("whiteboard_sharing_updated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;event&quot;: &quot;workspace.checked_in_reminder&quot;,
+        ///  &quot;event_ts&quot;: 290112312321,
+        ///  &quot;payload&quot;: {
+        ///    &quot;account_id&quot;: &quot;G3NQs8u1Qni4Pc-qBPgsxg&quot;,
+        ///    &quot;object&quot;: {
+        ///      &quot;reservation_id&quot;: &quot;fqtckjhjhee89ruidvc2h6lc4g&quot;,
+        ///      &quot;workspace_id&quot;: &quot;qwNQb8u1Qbi3Pc-qBPgshy&quot;,
+        ///      &quot;location_id&quot;: &quot;asd324234njasd-qBPgshy&quot;,
+        ///      &quot;topic&quot;: &quot;Reserve Zoom Room-01&quot;,
+        ///      &quot;start_time&quot;: &quot;2022-01-19T02:10:00Z&quot;,
+        ///      &quot;end_time&quot;: &quot;2022-01-19T03:55:00Z&quot;,
+        ///      &quot;check_in_user&quot;: &quot;admin@example.com&quot;,
+        ///      &quot;check_in_user_id&quot;: &quot;I7zp- [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string workspace_check_in_reminder {
+            get {
+                return ResourceManager.GetString("workspace_check_in_reminder", resourceCulture);
             }
         }
         
