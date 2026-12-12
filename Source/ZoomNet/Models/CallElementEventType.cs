@@ -45,9 +45,13 @@ namespace ZoomNet.Models
 		[EnumMember(Value = "overflow")]
 		Overflow,
 
-		/// <summary>Direct call transfer.</summary>
-		[EnumMember(Value = "direct_transfer")]
-		DirectTransfer,
+		/// <summary>Incoming direct call transfer.</summary>
+		[EnumMember(Value = "direct_transfer_incoming ")]
+		DirectTransferIncoming,
+
+		/// <summary>Outgoing direct call transfer.</summary>
+		[EnumMember(Value = "direct_transfer_outgoing ")]
+		DirectTransferOutgoing,
 
 		/// <summary>Call barging (joining active call).</summary>
 		[EnumMember(Value = "barge")]
