@@ -44,7 +44,15 @@ namespace ZoomNet.IntegrationTests.Tests
 			var hubs = await client.Events.GetAllHubsAsync(UserRoleType.Host, cancellationToken).ConfigureAwait(false);
 			await log.WriteLineAsync($"There are {hubs.Length} hubs").ConfigureAwait(false);
 
-			var hub = hubs.First(h => h.IsActive);
+			var activeHubs = hubs.Where(h => h.IsActive);
+
+			if (!activeHubs.Any())
+			{
+				await log.WriteLineAsync("There are no active hubs. Skipping the rest of the test").ConfigureAwait(false);
+				return;
+			}
+
+			var hub = activeHubs.First();
 
 			// UPLOAD A FILE TO THE HUB
 			var (fileToUploadStream, fileToUploadName) = Utils.GetRandomImage();
