@@ -63,7 +63,7 @@ namespace ZoomNet.Models
 		Overflowed,
 
 		/// <summary>No Answer.</summary>
-		[EnumMember(Value = "no_answer")]
+		[MultipleValuesEnumMember(DefaultValue = "no_answer", OtherValues = new[] { "No Answer" })]
 		NoAnswer,
 
 		/// <summary>Invalid Key.</summary>
