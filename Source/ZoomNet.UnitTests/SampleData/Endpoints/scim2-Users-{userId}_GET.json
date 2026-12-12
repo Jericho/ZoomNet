@@ -122,6 +122,8 @@
     "zoomMateSubscription": "2025 Subscription",
     "zoomAdvancedDataProtectionSubscription": "2025 Subscription",
     "wvHqAgentSubscription": "2025 Subscription",
-    "wvHqAgent": "wv_hq_agent"
+    "wvHqAgent": "wv_hq_agent",
+    "onyx": "onyx_hosted_byollm",
+    "onyxSubscription": "2025 Subscription"
   }
 }
