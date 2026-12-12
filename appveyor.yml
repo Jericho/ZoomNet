@@ -44,7 +44,7 @@ cache:
 # Environment configuration
 image:
   - Ubuntu2204
-  - Visual Studio 2022
+  - Visual Studio 2026
 
 #  Skip builds for doc changes
 skip_commits:
