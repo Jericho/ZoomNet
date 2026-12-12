@@ -133,6 +133,32 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;
+        ///}.
+        /// </summary>
+        internal static string accounts__accountId__settings_meeting_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("accounts-{accountId}-settings-meeting_waiting_room_branding_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;options&quot;: {
         ///    &quot;host_email_notification&quot;: true,
         ///    &quot;close_registration&quot;: true,
@@ -174,6 +200,32 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string accounts__accountId__settings_virtual_backgrounds_POST {
             get {
                 return ResourceManager.GetString("accounts-{accountId}-settings-virtual_backgrounds_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;,
+        ///  &quot;default_vi [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string accounts__accountId__settings_webinar_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("accounts-{accountId}-settings-webinar_waiting_room_branding_POST", resourceCulture);
             }
         }
         
@@ -235,6 +287,110 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string aic_users__userId__conversation_archive_GET {
             get {
                 return ResourceManager.GetString("aic-users-{userId}-conversation_archive_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;vocabulary_id&quot;: &quot;acct_vocab_abc123&quot;,
+        ///  &quot;language&quot;: &quot;en-US&quot;,
+        ///  &quot;phrases&quot;: [
+        ///    &quot;Acme&quot;
+        ///  ],
+        ///  &quot;name&quot;: &quot;vocabulary name&quot;
+        ///}.
+        /// </summary>
+        internal static string aiservices_assets_vocabularies__vocabularyId__GET {
+            get {
+                return ResourceManager.GetString("aiservices-assets-vocabularies-{vocabularyId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;vocabularies&quot;: [
+        ///    {
+        ///      &quot;vocabulary_id&quot;: &quot;acct_vocab_abc123&quot;,
+        ///      &quot;language&quot;: &quot;en-US&quot;,
+        ///      &quot;name&quot;: &quot;vocabulary name&quot;
+        ///    }
+        ///  ],
+        ///  &quot;next_page_token&quot;: &quot;eyJqb2JfaWQiOiJqb2JfZGVmNDU2In0&quot;
+        ///}.
+        /// </summary>
+        internal static string aiservices_assets_vocabularies_GET {
+            get {
+                return ResourceManager.GetString("aiservices-assets-vocabularies_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;vocabulary_id&quot;: &quot;acct_vocab_abc123&quot;,
+        ///  &quot;language&quot;: &quot;en-US&quot;,
+        ///  &quot;phrases&quot;: [
+        ///    &quot;Acme&quot;
+        ///  ],
+        ///  &quot;name&quot;: &quot;vocabulary name&quot;
+        ///}.
+        /// </summary>
+        internal static string aiservices_assets_vocabularies_POST {
+            get {
+                return ResourceManager.GetString("aiservices-assets-vocabularies_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;request_id&quot;: &quot;request_123&quot;,
+        ///  &quot;transcript&quot;: {
+        ///    &quot;text_display&quot;: &quot;Synthetic consultation transcript.&quot;,
+        ///    &quot;segments&quot;: [
+        ///      {
+        ///        &quot;id&quot;: &quot;segment_1&quot;,
+        ///        &quot;start&quot;: 0,
+        ///        &quot;end&quot;: 1,
+        ///        &quot;channel&quot;: 0,
+        ///        &quot;speaker&quot;: &quot;Speaker 1&quot;,
+        ///        &quot;text&quot;: &quot;Synthetic consultation.&quot;,
+        ///        &quot;words&quot;: [
+        ///          {
+        ///            &quot;word&quot;: &quot;Synthetic&quot;,
+        ///            &quot;start&quot;: 0,
+        ///            &quot;end&quot;: 0.5,
+        ///            &quot;is_profanity_mark&quot;: false
+        ///          }
+        ///        ],
+        ///        &quot;language&quot;: &quot; [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string aiservices_clinical_notes_generate_POST {
+            get {
+                return ResourceManager.GetString("aiservices-clinical_notes-generate_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;answers&quot;: [
+        ///    {
+        ///      &quot;type&quot;: &quot;predicate&quot;,
+        ///      &quot;name&quot;: &quot;damaged&quot;,
+        ///      &quot;probability&quot;: 0.9964802288772219
+        ///    }
+        ///  ],
+        ///  &quot;model&quot;: &quot;zoom-decisions&quot;,
+        ///  &quot;request_id&quot;: &quot;req_test_case_predicate&quot;,
+        ///  &quot;usage&quot;: {
+        ///    &quot;input_units&quot;: 96,
+        ///    &quot;output_units&quot;: 1,
+        ///    &quot;unit_type&quot;: &quot;tokens&quot;,
+        ///    &quot;details&quot;: {}
+        ///  }
+        ///}.
+        /// </summary>
+        internal static string aiservices_decisions_decide_POST {
+            get {
+                return ResourceManager.GetString("aiservices-decisions-decide_POST", resourceCulture);
             }
         }
         
@@ -367,12 +523,22 @@ namespace ZoomNet.UnitTests.Properties {
         ///      }
         ///    ]
         ///  },
-        ///  &quot;model&quot;: &quot;zoom-asr-en-v1&quot;
-        ///}.
+        ///  &quot;model&quot;: &quot;zoom-asr-en-v1&quot;,
+        ///  &quot;outputs&quot;: {
+        ///    &quot;text [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string aiservices_scribe_transcribe_POST {
             get {
                 return ResourceManager.GetString("aiservices-scribe-transcribe_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {}.
+        /// </summary>
+        internal static string aiservices_speech_summarization_summarize_POST {
+            get {
+                return ResourceManager.GetString("aiservices-speech-summarization-summarize_POST", resourceCulture);
             }
         }
         
@@ -2417,15 +2583,15 @@ namespace ZoomNet.UnitTests.Properties {
         ///   Looks up a localized string similar to {
         ///  &quot;meeting_id&quot;: &quot;I3pHE/RnRbmm\u002Bex2g07sxw==&quot;,
         ///  &quot;meeting_number&quot;: 97763643885,
+        ///  &quot;business_type&quot;: &quot;meeting&quot;,
+        ///  &quot;visit_id&quot;: &quot;aDYlohsHRtCd4ii1uC2\u002BhA==&quot;,
         ///  &quot;note_id&quot;: &quot;ArfRXokSTiGTCSYFVtxNa&quot;,
         ///  &quot;note_owner_user_id&quot;: &quot;dqV7XEpnS5G3rGsvqylmjQ&quot;,
         ///  &quot;note_start_time&quot;: &quot;2025-05-15T03:01:08.608Z&quot;,
         ///  &quot;note_end_time&quot;: &quot;2025-05-15T03:25:59.608Z&quot;,
         ///  &quot;note_created_time&quot;: &quot;2025-05-15T03:26:08.608Z&quot;,
         ///  &quot;note_last_modified_time&quot;: &quot;2025-05-15T03:26:08.608Z&quot;,
-        ///  &quot;note_last_modified_user_id&quot;: &quot;dqV7XEpnS5G3rGsvqylmjQ&quot;,
-        ///  &quot;note_title&quot;: &quot;lingbo test.cn\u0027s Zoom Meeting - Version A&quot;,
-        ///  [rest of string was truncated]&quot;;.
+        ///  &quot;note_last_modified_user_id&quot;: &quot;dqV7XEpnS5G3rGs [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string clinical_notes_notes__noteId__GET {
             get {
@@ -2443,11 +2609,11 @@ namespace ZoomNet.UnitTests.Properties {
         ///    {
         ///      &quot;meeting_id&quot;: &quot;I3pHE/RnRbmm\u002Bex2g07sxw==&quot;,
         ///      &quot;meeting_number&quot;: 97763643885,
+        ///      &quot;business_type&quot;: &quot;meeting&quot;,
+        ///      &quot;visit_id&quot;: &quot;aDYlohsHRtCd4ii1uC2\u002BhA==&quot;,
         ///      &quot;note_id&quot;: &quot;ArfRXokSTiGTCSYFVtxNa&quot;,
         ///      &quot;note_owner_user_id&quot;: &quot;dqV7XEpnS5G3rGsvqylmjQ&quot;,
-        ///      &quot;note_start_time&quot;: &quot;2025-05-15T03:01:08.608Z&quot;,
-        ///      &quot;note_end_time&quot;: &quot;2025-05-15T03:25:59.608Z&quot;,
-        ///      &quot;note_created_time&quot;: &quot;2025- [rest of string was truncated]&quot;;.
+        ///      &quot;note_start_time&quot;: &quot;2025-05-15T03:01:08.608Z&quot;, [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string clinical_notes_notes_GET {
             get {
@@ -2818,14 +2984,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///  ],
         ///  &quot;account_name&quot;: &quot;ABC Pvt Ltd.&quot;,
         ///  &quot;account_type&quot;: &quot;Customer&quot;,
+        ///  &quot;partner_level&quot;: &quot;Platinum&quot;,
         ///  &quot;created_on_date&quot;: &quot;2022-10-18&quot;,
         ///  &quot;employee_count&quot;: &quot;51-250&quot;,
         ///  &quot;website&quot;: &quot;www.example.com&quot;,
         ///  &quot;currency&quot;: &quot;US&quot;,
         ///  &quot;partner_type&quot;: &quot;Subreseller&quot;,
         ///  &quot;contacts&quot;: [
-        ///    {
-        ///      &quot;contact_crm_number&quot;: [rest of string was truncated]&quot;;.
+        ///   [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string commerce_accounts__accountKey__GET {
             get {
@@ -2846,14 +3012,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///        3842618277
         ///      ],
         ///      &quot;account_type&quot;: &quot;Customer&quot;,
-        ///      &quot;partner_type&quot;: &quot;Subreseller&quot;,
+        ///      &quot;partner_type&quot;: &quot;Sub-Reseller&quot;,
+        ///      &quot;partner_level&quot;: &quot;Platinum&quot;,
         ///      &quot;country&quot;: &quot;US&quot;,
         ///      &quot;currency&quot;: &quot;USD&quot;,
         ///      &quot;website&quot;: &quot;www.abc.com&quot;,
         ///      &quot;status&quot;: &quot;submitted&quot;
         ///    }
-        ///  ]
-        ///}.
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string commerce_accounts_GET {
             get {
@@ -3327,7 +3493,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;end_customer_crm_account_number&quot;: &quot;A-3454334&quot;,
         ///      &quot;sub_reseller_name&quot;: &quot;John&quot;,
         ///      &quot;sub_reseller_crm_account_number&quot;: &quot;A-348742&quot;,
-        ///      &quot;invoice_owner_name&quot;: &quot;John&quot; [rest of string was truncated]&quot;;.
+        ///      &quot;sub_reseller_partner_level&quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string commerce_quotes_GET {
             get {
@@ -3456,7 +3622,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;account_name&quot;: &quot;John Galt&quot;,
         ///        &quot;zoom_account_number&quot;: &quot;3842618277&quot;
         ///      },
-        ///      &quot;sub_reseller_name&quot;: &quot;ABC Inc.&quot;
+        ///      &quot;sub_reseller_name&quot;: &quot;ABC Inc.&quot;,
+        ///      &quot;sub_reseller_partner_level&quot;: &quot;Platinum&quot;
         ///    }
         ///  ]
         ///}.
@@ -3996,6 +4163,31 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
         ///  &quot;page_size&quot;: 30,
         ///  &quot;total_records&quot;: 10,
+        ///  &quot;timezone&quot;: &quot;UTC&quot;,
+        ///  &quot;from&quot;: &quot;2025-12-10T00:00:00Z&quot;,
+        ///  &quot;to&quot;: &quot;2025-12-10T00:15:00Z&quot;,
+        ///  &quot;agent_loads&quot;: [
+        ///    {
+        ///      &quot;agent_load_id&quot;: &quot;agload_01HXYZ123&quot;,
+        ///      &quot;agent_id&quot;: &quot;u1234567890&quot;,
+        ///      &quot;agent_name&quot;: &quot;Alex Smith&quot;,
+        ///      &quot;agent_email&quot;: &quot;alex.smith@example.com&quot;,
+        ///      &quot;team_id&quot;: &quot;team_123456&quot;,
+        ///      &quot;team_name&quot;: &quot;Support Team&quot;,
+        ///      &quot;queue_id_names&quot;: {
+        ///        &quot;queue_123&quot;: &quot;General  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string contact_center_analytics_dataset_historical_agent_load_GET {
+            get {
+                return ResourceManager.GetString("contact_center-analytics-dataset-historical-agent_load_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
+        ///  &quot;page_size&quot;: 30,
+        ///  &quot;total_records&quot;: 10,
         ///  &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
         ///  &quot;from&quot;: &quot;2021-12-10T00:00:00Z&quot;,
         ///  &quot;to&quot;: &quot;2021-12-10T00:00:00Z&quot;,
@@ -4252,21 +4444,19 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;,
+        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
+        ///  &quot;from&quot;: &quot;2021-12-10T00:00:00Z&quot;,
         ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
         ///  &quot;page_size&quot;: 30,
-        ///  &quot;total_records&quot;: 10,
-        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
-        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;,
-        ///  &quot;from&quot;: &quot;2021-12-10T00:00:00Z&quot;,
-        ///  &quot;to&quot;: &quot;2021-12-10T00:15:00Z&quot;,
-        ///  &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
         ///  &quot;routing_logs&quot;: [
         ///    {
-        ///      &quot;engagement_id&quot;: &quot;bgdiH2SPQXmiD30nUiA4uA&quot;,
-        ///      &quot;routing_id&quot;: &quot;reRAiabVQSqpXxJVDbsy2Q&quot;,
-        ///      &quot;routing_order&quot;: 1,
-        ///      &quot;queue_id&quot;: &quot;reRAiabVQSqpXxJVDbsy2Q&quot;,
-        ///      &quot;queue_name&quot; [rest of string was truncated]&quot;;.
+        ///      &quot;agent_routing_profile_id&quot;: &quot;vz7qBi2GQ2GaHGUA0jmzmg&quot;,
+        ///      &quot;agent_routing_profile_name&quot;: &quot;Default Agent Profile&quot;,
+        ///      &quot;bullseye_routing_number&quot;: 1,
+        ///      &quot;bullseye_routing_rule_id&quot;: &quot;bullseyeRule123&quot;,
+        ///      &quot;bullseye_routing_rule_name&quot;: &quot;Tier 1 Skills Rule&quot;,
+        ///      &quot;ca [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_analytics_dataset_historical_routing_log_performance_GET {
             get {
@@ -4336,14 +4526,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;agents&quot;: [
         ///    {
         ///      &quot;user_id&quot;: &quot;ukAAkZKfROKMSw1bj_RDFQ&quot;,
-        ///      &quot;display_name&quot;: &quot;Jilly&quot;,
+        ///      &quot;display_name&quot;: &quot;John&quot;,
         ///      &quot;voice&quot;: {
         ///        &quot;offers_total&quot;: 5,
         ///        &quot;offers_acd&quot;: 4,
         ///        &quot;offers_non_acd&quot;: 1,
         ///        &quot;offers_answered&quot;: 5,
         ///        &quot;offers_answered_acd_inbound&quot;: 2,
-        ///        &quot;offers_missed&quot;: [rest of string was truncated]&quot;;.
+        ///        &quot;offers_missed&quot;:  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_analytics_historical_queues_agents_metrics_GET {
             get {
@@ -5920,11 +6110,11 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;access_user_count&quot;: 5,
         ///      &quot;access_queue_count&quot;: 5,
         ///      &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
-        ///      &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;
-        ///    }
-        ///  ],
-        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
-        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4 [rest of string was truncated]&quot;;.
+        ///      &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///      &quot;tags&quot;: [
+        ///        {
+        ///          &quot;tag_group_id&quot;: &quot;tg_558833&quot;,
+        ///          &quot;tag_group [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_inboxes_GET {
             get {
@@ -6912,20 +7102,20 @@ namespace ZoomNet.UnitTests.Properties {
         ///   Looks up a localized string similar to {
         ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
         ///  &quot;page_size&quot;: 30,
-        ///  &quot;total_records&quot;: 1,
+        ///  &quot;total_records&quot;: 10,
         ///  &quot;queues&quot;: [
         ///    {
-        ///      &quot;queue_id&quot;: &quot;zeYjXoDOS_eV1QmTpj63PQ&quot;,
-        ///      &quot;cc_queue_id&quot;: &quot;xqJE_cgERLyAJHYYL5LLeg&quot;,
-        ///      &quot;queue_name&quot;: &quot;queue_661c6e4b-89fc-4b0d-9978-c7394725462&quot;,
+        ///      &quot;queue_id&quot;: &quot;Ql3qxUWXSHes4PmcOmzyOg&quot;,
+        ///      &quot;cc_queue_id&quot;: &quot;a4lCNeq2SzKbgkcDVbjCZQ&quot;,
+        ///      &quot;queue_name&quot;: &quot;Voice - Customer Support&quot;,
         ///      &quot;agents_count&quot;: 1,
         ///      &quot;supervisors_count&quot;: 1,
-        ///      &quot;channel_types&quot;: [
-        ///        &quot;voice&quot;
-        ///      ],
         ///      &quot;channel&quot;: &quot;voice&quot;,
         ///      &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
-        ///      &quot;last_modified_time&quot;: &quot;2022-02-15 [rest of string was truncated]&quot;;.
+        ///      &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///      &quot;tags&quot;: [
+        ///        {
+        ///          [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_queues_GET {
             get {
@@ -6944,8 +7134,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///  ],
         ///  &quot;channel&quot;: &quot;voice&quot;,
         ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;,
-        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;
-        ///}.
+        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
+        ///  &quot;tags&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_558833&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Region&quot;,
+        ///      &quot;tag_infos&quot;: [
+        ///        {
+        ///          &quot;tag [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_queues_POST {
             get {
@@ -7268,9 +7464,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;skill_type&quot;: &quot;text&quot;,
         ///  &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
         ///  &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
-        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
-        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;
-        ///}.
+        ///  &quot;tags&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_558833&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Region&quot;,
+        ///      &quot;tag_infos&quot;: [
+        ///        {
+        ///          &quot;tag_id&quot;: &quot;tag_11111&quot;,
+        ///          &quot;tag_name&quot;: &quot;North America&quot;, [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_skills_categories__skillCategoryId__GET {
             get {
@@ -7291,10 +7492,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;total_agent_routing_profiles&quot;: 5,
         ///      &quot;skill_type&quot;: &quot;text&quot;,
         ///      &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
-        ///      &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;
-        ///    }
-        ///  ],
-        ///   [rest of string was truncated]&quot;;.
+        ///      &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///      &quot;tags&quot;:  [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_skills_categories_GET {
             get {
@@ -7310,8 +7509,15 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;skill_type&quot;: &quot;text&quot;,
         ///  &quot;max_proficiency_level&quot;: 25,
         ///  &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
-        ///  &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;
-        ///}.
+        ///  &quot;last_modified_time&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;,
+        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;,
+        ///  &quot;tags&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_558833&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Region&quot;,
+        ///      &quot;tag_infos&quot;: [
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_skills_categories_POST {
             get {
@@ -7482,6 +7688,160 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string contact_center_system_statuses_POST {
             get {
                 return ResourceManager.GetString("contact_center-system_statuses_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;tag_group_id&quot;: &quot;tg_lob_001&quot;,
+        ///  &quot;tag_group_name&quot;: &quot;Line of Business&quot;,
+        ///  &quot;used_in&quot;: [
+        ///    &quot;users&quot;,
+        ///    &quot;inbox&quot;,
+        ///    &quot;skills&quot;,
+        ///    &quot;queues&quot;,
+        ///    &quot;asset_library&quot;
+        ///  ],
+        ///  &quot;tag_count&quot;: 1,
+        ///  &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///  &quot;created_at&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///  &quot;modified_at&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///  &quot;created_by&quot;: &quot;IGTRVt3gQ2i&quot;
+        ///}.
+        /// </summary>
+        internal static string contact_center_tag_groups__tagGroupId__GET {
+            get {
+                return ResourceManager.GetString("contact_center-tag_groups-{tagGroupId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
+        ///  &quot;page_size&quot;: 30,
+        ///  &quot;total_records&quot;: 10,
+        ///  &quot;tag_groups&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_lob_001&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Line of Business&quot;,
+        ///      &quot;used_in&quot;: [
+        ///        &quot;users&quot;,
+        ///        &quot;inbox&quot;,
+        ///        &quot;skills&quot;,
+        ///        &quot;queues&quot;,
+        ///        &quot;asset_library&quot;
+        ///      ],
+        ///      &quot;tag_count&quot;: 1
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string contact_center_tag_groups_GET {
+            get {
+                return ResourceManager.GetString("contact_center-tag_groups_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;tag_group_id&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///  &quot;tag_group_name&quot;: &quot;Line of Business&quot;,
+        ///  &quot;used_in&quot;: [
+        ///    &quot;users&quot;,
+        ///    &quot;inbox&quot;,
+        ///    &quot;skills&quot;,
+        ///    &quot;queues&quot;,
+        ///    &quot;asset_library&quot;
+        ///  ],
+        ///  &quot;tag_count&quot;: 1,
+        ///  &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///  &quot;created_at&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///  &quot;modified_at&quot;: &quot;2022-02-15T09:27:15.0000000\u002B00:00&quot;,
+        ///  &quot;created_by&quot;: &quot;IGTRVt3gQ2i&quot;
+        ///}.
+        /// </summary>
+        internal static string contact_center_tag_groups_POST {
+            get {
+                return ResourceManager.GetString("contact_center-tag_groups_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;tag_id&quot;: &quot;tag_123&quot;,
+        ///  &quot;tag_name&quot;: &quot;Healthcare&quot;,
+        ///  &quot;tag_color&quot;: &quot;#E57373&quot;,
+        ///  &quot;used_in&quot;: [
+        ///    &quot;skills&quot;,
+        ///    &quot;queues&quot;
+        ///  ],
+        ///  &quot;used_count&quot;: 6,
+        ///  &quot;tag_groups&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_lob_001&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Line of Business&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string contact_center_tags__tagId__GET {
+            get {
+                return ResourceManager.GetString("contact_center-tags-{tagId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
+        ///  &quot;page_size&quot;: 30,
+        ///  &quot;total_records&quot;: 10,
+        ///  &quot;tags&quot;: [
+        ///    {
+        ///      &quot;tag_id&quot;: &quot;tag_123&quot;,
+        ///      &quot;tag_name&quot;: &quot;Healthcare&quot;,
+        ///      &quot;tag_color&quot;: &quot;#E57373&quot;,
+        ///      &quot;used_in&quot;: [
+        ///        &quot;skills&quot;,
+        ///        &quot;queues&quot;
+        ///      ],
+        ///      &quot;used_count&quot;: 6,
+        ///      &quot;tag_groups&quot;: [
+        ///        {
+        ///          &quot;tag_group_id&quot;: &quot;tg_lob_001&quot;,
+        ///          &quot;tag_group_name&quot;: &quot;Line of Business&quot;
+        ///        }
+        ///      ]
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string contact_center_tags_GET {
+            get {
+                return ResourceManager.GetString("contact_center-tags_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;tag_id&quot;: &quot;tag_123&quot;,
+        ///  &quot;tag_name&quot;: &quot;Healthcare&quot;,
+        ///  &quot;tag_color&quot;: &quot;#E57373&quot;,
+        ///  &quot;used_in&quot;: [
+        ///    &quot;skills&quot;,
+        ///    &quot;queues&quot;
+        ///  ],
+        ///  &quot;used_count&quot;: 6,
+        ///  &quot;tag_groups&quot;: [
+        ///    {
+        ///      &quot;tag_group_id&quot;: &quot;tg_lob_001&quot;,
+        ///      &quot;tag_group_name&quot;: &quot;Line of Business&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string contact_center_tags_POST {
+            get {
+                return ResourceManager.GetString("contact_center-tags_POST", resourceCulture);
             }
         }
         
@@ -7745,6 +8105,24 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;number_groups&quot;: [
+        ///    {
+        ///      &quot;number_group_id&quot;: &quot;jQgKCAbeQFCrtvpeMH8lGg&quot;,
+        ///      &quot;number_group_name&quot;: &quot;Group4&quot;
+        ///    }
+        ///  ],
+        ///  &quot;division_id&quot;: &quot;kV9aR7Jt2QmEXfBcUz4LpA&quot;,
+        ///  &quot;division_name&quot;: &quot;EMEA Operations&quot;
+        ///}.
+        /// </summary>
+        internal static string contact_center_users__userId__number_groups_GET {
+            get {
+                return ResourceManager.GetString("contact_center-users-{userId}-number_groups_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;next_page_token&quot;: &quot;R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42&quot;,
         ///  &quot;page_size&quot;: 30,
         ///  &quot;total_records&quot;: 10,
@@ -7846,15 +8224,16 @@ namespace ZoomNet.UnitTests.Properties {
         ///    {
         ///      &quot;user_id&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
         ///      &quot;cc_user_id&quot;: &quot;hKuMAiDdRlSwMkBxR5we7g&quot;,
+        ///      &quot;agent_identifiers&quot;: [
+        ///        {
+        ///          &quot;agent_identifier_id&quot;: &quot;agent_identifier_123&quot;,
+        ///          &quot;identifier&quot;: &quot;zoom4821&quot;
+        ///        }
+        ///      ],
         ///      &quot;display_name&quot;: &quot;Jane Doe&quot;,
         ///      &quot;user_email&quot;: &quot;jdoe@example.com&quot;,
         ///      &quot;role_id&quot;: &quot;0TFVsJqNS82CwkQJLqj1zA&quot;,
-        ///      &quot;role_name&quot;: &quot;Admin&quot;,
-        ///      &quot;client_integration&quot;: &quot;Salesforce&quot;,
-        ///      &quot;status_id&quot;: &quot;2&quot;,
-        ///      &quot;status_name&quot;: &quot;Not Ready&quot;,
-        ///      &quot;sub_status_id&quot;: &quot;21&quot;,
-        ///      &quot;sub [rest of string was truncated]&quot;;.
+        ///      &quot;role_name [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string contact_center_users_GET {
             get {
@@ -8285,6 +8664,18 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string contacts_groups_POST {
             get {
                 return ResourceManager.GetString("contacts-groups_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;contact_id&quot;: &quot;A1bC2dE3fG4hI5jK6lM7nO8pQ9rS0tU&quot;,
+        ///  &quot;display_name&quot;: &quot;John Smith&quot;
+        ///}.
+        /// </summary>
+        internal static string contacts_user__user_id__personal_POST {
+            get {
+                return ResourceManager.GetString("contacts-user-{user_id}-personal_POST", resourceCulture);
             }
         }
         
@@ -9204,8 +9595,108 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;comment_id&quot;: &quot;f56d75afca6641f4b8f482874f4d0b5f&quot;,
+        ///  &quot;thread_type&quot;: &quot;full_page&quot;,
+        ///  &quot;content&quot;: {
+        ///    &quot;format&quot;: &quot;plain_text&quot;,
+        ///    &quot;text&quot;: &quot;Please add an owner for this section.&quot;
+        ///  },
+        ///  &quot;created_by&quot;: {
+        ///    &quot;display_name&quot;: &quot;Ada&quot;,
+        ///    &quot;user_id&quot;: &quot;u_123456789&quot;
+        ///  },
+        ///  &quot;created_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///  &quot;file_id&quot;: &quot;Ns0UAkYNQOCO-42TD7u5BQ&quot;,
+        ///  &quot;last_edited_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///  &quot;parent&quot;: {
+        ///    &quot;thread_id&quot;: &quot;45da44aebcff473cafc72417e0cd14c6&quot;,
+        ///    [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__comments__commentId__GET {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-comments-{commentId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;comment_id&quot;: &quot;f56d75afca6641f4b8f482874f4d0b5f&quot;,
+        ///  &quot;thread_type&quot;: &quot;full_page&quot;,
+        ///  &quot;content&quot;: {
+        ///    &quot;format&quot;: &quot;plain_text&quot;,
+        ///    &quot;text&quot;: &quot;Please add an owner for this section.&quot;
+        ///  },
+        ///  &quot;created_by&quot;: {
+        ///    &quot;display_name&quot;: &quot;Ada&quot;,
+        ///    &quot;user_id&quot;: &quot;u_123456789&quot;
+        ///  },
+        ///  &quot;created_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///  &quot;file_id&quot;: &quot;Ns0UAkYNQOCO-42TD7u5BQ&quot;,
+        ///  &quot;last_edited_time&quot;: &quot;2026-07-07T13:00:00.0000000\u002B00:00&quot;,
+        ///  &quot;parent&quot;: {
+        ///    &quot;thread_id&quot;: &quot;45da44aebcff473cafc72417e0cd14c6&quot;,
+        ///    [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__comments__commentId__PATCH {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-comments-{commentId}_PATCH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;comments&quot;: [
+        ///    {
+        ///      &quot;comment_id&quot;: &quot;f56d75afca6641f4b8f482874f4d0b5f&quot;,
+        ///      &quot;thread_type&quot;: &quot;full_page&quot;,
+        ///      &quot;content&quot;: {
+        ///        &quot;format&quot;: &quot;plain_text&quot;,
+        ///        &quot;text&quot;: &quot;Please add an owner for this section.&quot;
+        ///      },
+        ///      &quot;created_by&quot;: {
+        ///        &quot;display_name&quot;: &quot;Ada&quot;,
+        ///        &quot;user_id&quot;: &quot;u_123456789&quot;
+        ///      },
+        ///      &quot;created_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///      &quot;file_id&quot;: &quot;Ns0UAkYNQOCO-42TD7u5BQ&quot;,
+        ///      &quot;last_edited_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__comments_GET {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-comments_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;comment_id&quot;: &quot;f56d75afca6641f4b8f482874f4d0b5f&quot;,
+        ///  &quot;thread_type&quot;: &quot;full_page&quot;,
+        ///  &quot;content&quot;: {
+        ///    &quot;format&quot;: &quot;plain_text&quot;,
+        ///    &quot;text&quot;: &quot;Please add an owner for this section.&quot;
+        ///  },
+        ///  &quot;created_by&quot;: {
+        ///    &quot;display_name&quot;: &quot;Ada&quot;,
+        ///    &quot;user_id&quot;: &quot;u_123456789&quot;
+        ///  },
+        ///  &quot;created_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///  &quot;file_id&quot;: &quot;Ns0UAkYNQOCO-42TD7u5BQ&quot;,
+        ///  &quot;last_edited_time&quot;: &quot;2026-07-07T12:34:56.0000000\u002B00:00&quot;,
+        ///  &quot;parent&quot;: {
+        ///    &quot;thread_id&quot;: &quot;45da44aebcff473cafc72417e0cd14c6&quot;,
+        ///    [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__comments_POST {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-comments_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;file_name&quot;: &quot;Q3 Plan&quot;,
-        ///  &quot;file_content&quot;: &quot;## Product Development\n\n- Complete beta testing for mobile app by July 15\n- Implement AI-powered recommendation engine&quot;
+        ///  &quot;file_content&quot;: &quot;## Product Development\n\n- Complete beta testing for mobile app by July 15\n- Implement AI-powered recommendation engine&quot;,
+        ///  &quot;file_link&quot;: &quot;https://docs.zoom.us/doc/ADuV705lSXW4c6fBgQFarQ&quot;
         ///}.
         /// </summary>
         internal static string docs_files__fileId__content_GET {
@@ -9301,6 +9792,61 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string docs_files__fileId__data_tables__tableId__columns_POST {
             get {
                 return ResourceManager.GetString("docs-files-{fileId}-data_tables-{tableId}-columns_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;forms&quot;: [
+        ///    {
+        ///      &quot;items&quot;: [
+        ///        {
+        ///          &quot;item_type&quot;: &quot;question&quot;,
+        ///          &quot;question&quot;: {
+        ///            &quot;name&quot;: &quot;Task Name&quot;,
+        ///            &quot;description&quot;: &quot;Please enter your full legal name.&quot;,
+        ///            &quot;show_desc&quot;: true,
+        ///            &quot;required&quot;: true,
+        ///            &quot;column&quot;: {
+        ///              &quot;column_type&quot;: &quot;text&quot;,
+        ///              &quot;column_options&quot;: {
+        ///                &quot;select_option&quot;: {
+        ///                  &quot;options&quot;: [
+        ///                    {
+        ///                      &quot;name&quot;: &quot;Blue&quot;,
+        ///        [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__data_tables__tableId__forms_GET {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-data_tables-{tableId}-forms_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;items&quot;: [
+        ///    {
+        ///      &quot;item_type&quot;: &quot;question&quot;,
+        ///      &quot;question&quot;: {
+        ///        &quot;name&quot;: &quot;Task Name&quot;,
+        ///        &quot;description&quot;: &quot;Please enter your full legal name.&quot;,
+        ///        &quot;show_desc&quot;: true,
+        ///        &quot;required&quot;: true,
+        ///        &quot;column&quot;: {
+        ///          &quot;column_type&quot;: &quot;text&quot;,
+        ///          &quot;column_options&quot;: {
+        ///            &quot;select_option&quot;: {
+        ///              &quot;options&quot;: [
+        ///                {
+        ///                  &quot;name&quot;: &quot;Blue&quot;,
+        ///                  &quot;id&quot;: &quot;A8xSJQDVf1dnVIVh&quot;
+        ///                }
+        ///              ]
+        ///         [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string docs_files__fileId__data_tables__tableId__forms_POST {
+            get {
+                return ResourceManager.GetString("docs-files-{fileId}-data_tables-{tableId}-forms_POST", resourceCulture);
             }
         }
         
@@ -10357,6 +10903,32 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;
+        ///}.
+        /// </summary>
+        internal static string groups__groupId__settings_meeting_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("groups-{groupId}-settings-meeting_waiting_room_branding_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;options&quot;: {
         ///    &quot;host_email_notification&quot;: true,
         ///    &quot;close_registration&quot;: true,
@@ -10398,6 +10970,32 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string groups__groupId__settings_virtual_backgrounds_POST {
             get {
                 return ResourceManager.GetString("groups-{groupId}-settings-virtual_backgrounds_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;,
+        ///  &quot;default_vi [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string groups__groupId__settings_webinar_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("groups-{groupId}-settings-webinar_waiting_room_branding_POST", resourceCulture);
             }
         }
         
@@ -11189,6 +11787,59 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string kms_cse_archival_datakey_decrypt_POST {
             get {
                 return ResourceManager.GetString("kms-cse-archival-datakey-decrypt_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;certificates&quot;: [
+        ///    {
+        ///      &quot;certificate_id&quot;: &quot;Uvhn0cnlSYKIm8TxSUpj_A&quot;,
+        ///      &quot;status&quot;: &quot;current&quot;,
+        ///      &quot;key_algorithm&quot;: &quot;RSA&quot;,
+        ///      &quot;key_size&quot;: 2048,
+        ///      &quot;expires_at&quot;: 1825204359000,
+        ///      &quot;sha1_fingerprint&quot;: &quot;D8:5B:F4:87:DF:FC:A9:50:FF:72:32:F0:EF:98:12:0F:43:6C:B1:F1&quot;,
+        ///      &quot;sha256_fingerprint&quot;: &quot;ULmGI1w72jhyP5qM4TTHihT1yP5PX5TxgrUP2-wKABo&quot;,
+        ///      &quot;certificate&quot;: &quot;-----BEGIN CERTIFICATE-----\nMIIDETCCAfmgAwIBAgIQLT656e\u002B5cAqLgCduKJLaqjANBgkqhkiG9w0BAQsFADAp\nMScwJQYDVQQDDB5ab29tIE [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string marketplace_app__appId__event_certificates_GET {
+            get {
+                return ResourceManager.GetString("marketplace-app-{appId}-event_certificates_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;certificate_id&quot;: &quot;Uvhn0cnlSYKIm8TxSUpj_A&quot;,
+        ///  &quot;status&quot;: &quot;current&quot;,
+        ///  &quot;key_algorithm&quot;: &quot;RSA&quot;,
+        ///  &quot;key_size&quot;: 2048,
+        ///  &quot;expires_at&quot;: 1825204359000,
+        ///  &quot;sha1_fingerprint&quot;: &quot;D8:5B:F4:87:DF:FC:A9:50:FF:72:32:F0:EF:98:12:0F:43:6C:B1:F1&quot;,
+        ///  &quot;sha256_fingerprint&quot;: &quot;ULmGI1w72jhyP5qM4TTHihT1yP5PX5TxgrUP2-wKABo&quot;,
+        ///  &quot;certificate&quot;: &quot;-----BEGIN CERTIFICATE-----\nMIIDETCCAfmgAwIBAgIQLT656e\u002B5cAqLgCduKJLaqjANBgkqhkiG9w0BAQsFADAp\nMScwJQYDVQQDDB5ab29tIEV2ZW50IFN1YnNjcmlwdGlvbiBDbGllbnQwHhcNMjYx\nMDMwMDAzMjE5WhcN [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string marketplace_app__appId__event_certificates_PATCH {
+            get {
+                return ResourceManager.GetString("marketplace-app-{appId}-event_certificates_PATCH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;certificate_id&quot;: &quot;Uvhn0cnlSYKIm8TxSUpj_A&quot;,
+        ///  &quot;status&quot;: &quot;current&quot;,
+        ///  &quot;key_algorithm&quot;: &quot;RSA&quot;,
+        ///  &quot;key_size&quot;: 2048,
+        ///  &quot;expires_at&quot;: 1825204359000,
+        ///  &quot;sha1_fingerprint&quot;: &quot;D8:5B:F4:87:DF:FC:A9:50:FF:72:32:F0:EF:98:12:0F:43:6C:B1:F1&quot;,
+        ///  &quot;sha256_fingerprint&quot;: &quot;ULmGI1w72jhyP5qM4TTHihT1yP5PX5TxgrUP2-wKABo&quot;,
+        ///  &quot;certificate&quot;: &quot;-----BEGIN CERTIFICATE-----\nMIIDETCCAfmgAwIBAgIQLT656e\u002B5cAqLgCduKJLaqjANBgkqhkiG9w0BAQsFADAp\nMScwJQYDVQQDDB5ab29tIEV2ZW50IFN1YnNjcmlwdGlvbiBDbGllbnQwHhcNMjYx\nMDMwMDAzMjE5WhcN [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string marketplace_app__appId__event_certificates_POST {
+            get {
+                return ResourceManager.GetString("marketplace-app-{appId}-event_certificates_POST", resourceCulture);
             }
         }
         
@@ -12142,9 +12793,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///   Looks up a localized string similar to {
         ///  &quot;summaries&quot;: [
         ///    {
-        ///      &quot;feature&quot;: &quot;ai_chat_panel&quot;,
-        ///      &quot;licensed_count&quot;: 60,
-        ///      &quot;active_count&quot;: 40
+        ///      &quot;feature&quot;: &quot;total_zoommate&quot;,
+        ///      &quot;licensed_count&quot;: 7399,
+        ///      &quot;active_count&quot;: 6942
+        ///    },
+        ///    {
+        ///      &quot;feature&quot;: &quot;total_workplace&quot;,
+        ///      &quot;licensed_count&quot;: 16107,
+        ///      &quot;active_count&quot;: 6860
         ///    }
         ///  ]
         ///}.
@@ -12159,9 +12815,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///   Looks up a localized string similar to {
         ///  &quot;kpis&quot;: [
         ///    {
-        ///      &quot;kpi&quot;: &quot;meeting_summary_hosts&quot;,
+        ///      &quot;kpi&quot;: &quot;actions_zoommate_and_workplace&quot;,
         ///      &quot;value&quot;: 582,
-        ///      &quot;pop_value&quot;: -55.1
+        ///      &quot;pop_value&quot;: 20.3
+        ///    },
+        ///    {
+        ///      &quot;kpi&quot;: &quot;users_zoommate_and_workplace&quot;,
+        ///      &quot;value&quot;: 100,
+        ///      &quot;pop_value&quot;: 10.2
         ///    }
         ///  ]
         ///}.
@@ -14103,14 +14764,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;caller_name&quot;: &quot;John Doe&quot;,
         ///  &quot;caller_number&quot;: &quot;12345678&quot;,
         ///  &quot;caller_number_type&quot;: 1,
+        ///  &quot;caller_number_spam_type&quot;: &quot;spam&quot;,
         ///  &quot;date_time&quot;: &quot;2019-05-19T20:00:00Z&quot;,
         ///  &quot;download_url&quot;: &quot;exampleurl.io&quot;,
         ///  &quot;duration&quot;: 18,
         ///  &quot;id&quot;: &quot;d43520fc6b7e4b26bbeef58a8a80f235&quot;,
         ///  &quot;status&quot;: &quot;read&quot;,
         ///  &quot;soft_deleted&quot;: true,
-        ///  &quot;soft_deleted_type&quot;: &quot;Manual&quot;,
-        ///  &quot;delet [rest of string was truncated]&quot;;.
+        ///  &quot;s [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_call_element__callElementId__voice_mail_GET {
             get {
@@ -15108,7 +15769,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;country&quot;: &quot;US&quot;,
         ///  &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
         ///  &quot;is_default&quot;: true,
-        ///  &quot;level&quot;: 1,
+        ///  &quot;level&quot;: 0,
         ///  &quot;owner&quot;: {
         ///    &quot;extension_number&quot;: 101002,
         ///    &quot;id&quot;: &quot;y9th648XRfSL9S61p1TsBw&quot;,
@@ -15120,7 +15781,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///  },
         ///  &quot;state_code&quot;: &quot;CA&quot;,
         ///  &quot;status&quot;: 1,
-        ///  &quot;zip&quot;: &quot;95113&quot;
+        ///  &quot;zip&quot;: &quot;95113&quot;,
+        ///  &quot;business_name&quot;: &quot;Zoom San Jose Office&quot;
         ///}.
         /// </summary>
         internal static string phone_emergency_addresses__emergencyAddressId__GET {
@@ -15137,7 +15799,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;country&quot;: &quot;US&quot;,
         ///  &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
         ///  &quot;is_default&quot;: true,
-        ///  &quot;level&quot;: 1,
+        ///  &quot;level&quot;: 0,
         ///  &quot;owner&quot;: {
         ///    &quot;extension_number&quot;: 101002,
         ///    &quot;id&quot;: &quot;y9th648XRfSL9S61p1TsBw&quot;,
@@ -15149,7 +15811,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///  },
         ///  &quot;state_code&quot;: &quot;CA&quot;,
         ///  &quot;status&quot;: 1,
-        ///  &quot;zip&quot;: &quot;95113&quot;
+        ///  &quot;zip&quot;: &quot;95113&quot;,
+        ///  &quot;business_name&quot;: &quot;Zoom San Jose Office&quot;
         ///}.
         /// </summary>
         internal static string phone_emergency_addresses__emergencyAddressId__PATCH {
@@ -15168,7 +15831,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;country&quot;: &quot;US&quot;,
         ///      &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
         ///      &quot;is_default&quot;: true,
-        ///      &quot;level&quot;: 1,
+        ///      &quot;level&quot;: 0,
         ///      &quot;owner&quot;: {
         ///        &quot;extension_number&quot;: 101002,
         ///        &quot;id&quot;: &quot;y9th648XRfSL9S61p1TsBw&quot;,
@@ -15194,19 +15857,15 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;country&quot;: &quot;US&quot;,
         ///  &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
         ///  &quot;is_default&quot;: true,
-        ///  &quot;level&quot;: 1,
-        ///  &quot;owner&quot;: {
-        ///    &quot;extension_number&quot;: &quot;101002&quot;,
-        ///    &quot;id&quot;: &quot;y9th648XRfSL9S61p1TsBw&quot;,
-        ///    &quot;name&quot;: &quot;ZOOM_API Test&quot;
-        ///  },
+        ///  &quot;level&quot;: 0,
         ///  &quot;site&quot;: {
         ///    &quot;id&quot;: &quot;SQv52YtkRLC2dwrDdYtGsA&quot;,
         ///    &quot;name&quot;: &quot;Main site&quot;
         ///  },
         ///  &quot;state_code&quot;: &quot;CA&quot;,
         ///  &quot;status&quot;: 1,
-        ///  &quot;zip&quot;: &quot;95113&quot;
+        ///  &quot;zip&quot;: &quot;95113&quot;,
+        ///  &quot;business_name&quot;: &quot;Zoom San Jose Office&quot;
         ///}.
         /// </summary>
         internal static string phone_emergency_addresses_POST {
@@ -15235,6 +15894,22 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string phone_emergency_number_pools_phone_numbers_GET {
             get {
                 return ResourceManager.GetString("phone-emergency_number_pools-phone_numbers_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;phone_numbers&quot;: [
+        ///    {
+        ///      &quot;id&quot;: &quot;iHE1MQAET2iV85MbfaQmwg&quot;,
+        ///      &quot;number&quot;: &quot;\u002B18887193005&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string phone_emergency_number_pools_phone_numbers_POST {
+            get {
+                return ResourceManager.GetString("phone-emergency_number_pools-phone_numbers_POST", resourceCulture);
             }
         }
         
@@ -15352,8 +16027,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;direction&quot;: &quot;outbound&quot;,
         ///      &quot;extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
         ///      &quot;extension_type&quot;: &quot;callQueue&quot;,
-        ///      &quot;sender_extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
-        ///      &quot;sende [rest of string was truncated]&quot;;.
+        ///      &quot;sender_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
+        ///      &quot;sender_extensio [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_extension__extensionId__fax_logs_GET {
             get {
@@ -15528,12 +16203,12 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;direction&quot;: &quot;outbound&quot;,
         ///    &quot;extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
         ///    &quot;extension_type&quot;: &quot;callQueue&quot;,
+        ///    &quot;sender_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
         ///    &quot;sender_extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
         ///    &quot;sender_extension_type&quot;: &quot;user&quot;,
         ///    &quot;sender_extension_number&quot;: &quot;123&quot;,
         ///    &quot;sender_name&quot;: &quot;Tester 1&quot;,
-        ///    &quot;sender_number&quot;: &quot;\u002B12092080933&quot;,
-        ///    &quot;sender_type [rest of string was truncated]&quot;;.
+        ///    &quot;sender_num [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_fax_logs__faxLogId__GET {
             get {
@@ -15556,8 +16231,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;direction&quot;: &quot;outbound&quot;,
         ///      &quot;extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
         ///      &quot;extension_type&quot;: &quot;callQueue&quot;,
-        ///      &quot;sender_extension_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
-        ///      &quot;sende [rest of string was truncated]&quot;;.
+        ///      &quot;sender_id&quot;: &quot;VLhIp1jHR_Sgu96DLJpjag&quot;,
+        ///      &quot;sender_extensio [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_fax_logs_GET {
             get {
@@ -15834,25 +16509,22 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
-        ///  &quot;bssid&quot;: &quot;SA43YjfBTS6gJbUpfvIziQ&quot;,
-        ///  &quot;elin&quot;: {
-        ///    &quot;phone_number&quot;: &quot;\u002B12058945656&quot;,
-        ///    &quot;phone_number_id&quot;: &quot;9h5vTQJ0TmyKs0wItZ3JAw&quot;
-        ///  },
-        ///  &quot;emergency_address&quot;: {
-        ///    &quot;address_line1&quot;: &quot;55 ALMADEN BLVD&quot;,
-        ///    &quot;address_line2&quot;: &quot;6th floor&quot;,
-        ///    &quot;city&quot;: &quot;SAN JOSE&quot;,
-        ///    &quot;country&quot;: &quot;US&quot;,
-        ///    &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
-        ///    &quot;state_code&quot;: &quot;CA&quot;,
-        ///    &quot;zip&quot;: &quot;95113&quot;
-        ///  },
         ///  &quot;id&quot;: &quot;eRYjZlItQIqlFbCuRA__SQ&quot;,
-        ///  &quot;name&quot;: &quot;example location&quot;,
-        ///  &quot;network_switches&quot;: [
-        ///    {
-        ///      &quot;mac_address&quot;: &quot;6416 [rest of string was truncated]&quot;;.
+        ///  &quot;identifier&quot;: &quot;hq-building&quot;,
+        ///  &quot;name&quot;: &quot;Headquarters&quot;,
+        ///  &quot;public_ip&quot;: &quot;203.0.113.10&quot;,
+        ///  &quot;private_ip&quot;: &quot;10.20.0.0/24&quot;,
+        ///  &quot;minimum_match_criteria&quot;: false,
+        ///  &quot;emergency_address&quot;: {
+        ///    &quot;id&quot;: &quot;Qza2T_KATwCeUfTkzGsOmQ&quot;,
+        ///    &quot;country&quot;: &quot;US&quot;,
+        ///    &quot;address_line1&quot;: &quot;55 ALMADEN BLVD&quot;,
+        ///    &quot;city&quot;: &quot;SAN JOSE&quot;,
+        ///    &quot;state_code&quot;: &quot;CA&quot;,
+        ///    &quot;zip&quot;: &quot;95113&quot;,
+        ///    &quot;business_name&quot;: &quot;Zoom San Jose Office&quot;
+        ///  }
+        ///}.
         /// </summary>
         internal static string phone_locations__locationId__GET {
             get {
@@ -15864,7 +16536,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///   Looks up a localized string similar to {
         ///  &quot;locations&quot;: [
         ///    {
-        ///      &quot;bssid&quot;: &quot;SA43YjfBTS6gJbUpfvIziQ&quot;,
+        ///      &quot;bssid&quot;: &quot;00:11:22:33:44:55&quot;,
         ///      &quot;elin&quot;: {
         ///        &quot;phone_number&quot;: &quot;\u002B12058945656&quot;,
         ///        &quot;phone_number_id&quot;: &quot;9h5vTQJ0TmyKs0wItZ3JAw&quot;
@@ -15874,11 +16546,11 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;name&quot;: &quot;example location&quot;,
         ///      &quot;network_switches&quot;: [
         ///        {
-        ///          &quot;mac_address&quot;: &quot;0004f25eec3d&quot;,
-        ///          &quot;port&quot;: &quot;23&quot;,
-        ///          &quot;port_prefix&quot;: &quot;01&quot;,
-        ///          &quot;port_range_from&quot;: &quot;01&quot;,
-        ///          &quot;port_rang [rest of string was truncated]&quot;;.
+        ///          &quot;mac_address&quot;: &quot;00:04:f2:5e:ec:3d&quot;,
+        ///          &quot;port&quot;: &quot;11&quot;,
+        ///          &quot;port_prefix&quot;: &quot;Gig0/&quot;,
+        ///          &quot;port_range_from&quot;: &quot;1&quot;,
+        ///          &quot;port_ra [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_locations_GET {
             get {
@@ -17947,10 +18619,10 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;id&quot;: &quot;x18dcVWxTcCzbp4zr2AT3A&quot;,
         ///      &quot;name&quot;: &quot;FWDHOMaNRaqIvNc3aIdisg.jpg&quot;,
         ///      &quot;size&quot;: 225740,
-        ///      &quot;type&quot;: &quot;JPG/JPEG&quot;
+        ///      &quot;type&quot;: &quot;GIF&quot;
         ///    }
         ///  ],
-        ///  &quot;date_time&quot;: &quot;20 [rest of string was truncated]&quot;;.
+        ///  &quot;date_time&quot;: &quot;2022-03 [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_sms_sessions__sessionId__messages__messageId__GET {
             get {
@@ -18640,13 +19312,12 @@ namespace ZoomNet.UnitTests.Properties {
         ///  &quot;callee_name&quot;: &quot;Jane Doe&quot;,
         ///  &quot;callee_number&quot;: &quot;34567889&quot;,
         ///  &quot;callee_number_type&quot;: 2,
+        ///  &quot;caller_number_spam_type&quot;: &quot;spam&quot;,
         ///  &quot;caller_name&quot;: &quot;John Doe&quot;,
         ///  &quot;caller_number&quot;: &quot;12345678&quot;,
         ///  &quot;caller_number_type&quot;: 1,
         ///  &quot;date_time&quot;: &quot;2021-05-19T20:00:00Z&quot;,
-        ///  &quot;download_url&quot;: &quot;exampleurl.io&quot;,
-        ///  &quot;duration&quot;: 18,
-        ///  &quot;i [rest of string was truncated]&quot;;.
+        ///  &quot;download_url&quot;: &quot;ex [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_voice_mails__voicemailId__GET {
             get {
@@ -18839,6 +19510,43 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;account_id&quot;: &quot;example-value&quot;,
+        ///  &quot;division_id&quot;: &quot;example-value&quot;,
+        ///  &quot;connection_id&quot;: &quot;example-value&quot;,
+        ///  &quot;qm_case_id&quot;: &quot;example-value&quot;,
+        ///  &quot;external_case_key&quot;: &quot;example-value&quot;,
+        ///  &quot;source_case_id&quot;: &quot;example-value&quot;,
+        ///  &quot;schema_version&quot;: &quot;example-value&quot;,
+        ///  &quot;last_source_updated_at&quot;: &quot;2026-01-15T10:30:00.0000000\u002B00:00&quot;,
+        ///  &quot;last_idempotency_key&quot;: &quot;example-value&quot;,
+        ///  &quot;mapped_fields&quot;: {},
+        ///  &quot;derived_engagement_ids&quot;: [],
+        ///  &quot;indicators&quot;: [],
+        ///  &quot;topics&quot;: [],
+        ///  &quot;create_time&quot;: &quot;2026-01-15T10:30:00.0000 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string qm_cases__qmCaseId__GET {
+            get {
+                return ResourceManager.GetString("qm-cases-{qmCaseId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;total&quot;: 1,
+        ///  &quot;page_size&quot;: 1,
+        ///  &quot;next_page_token&quot;: &quot;example-value&quot;,
+        ///  &quot;data&quot;: []
+        ///}.
+        /// </summary>
+        internal static string qm_cases_GET {
+            get {
+                return ResourceManager.GetString("qm-cases_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;scorecard&quot;: {
         ///    &quot;scorecard_id&quot;: &quot;CaBoBGvDSCmYt5GDDxP4-Q&quot;,
         ///    &quot;scorecard_name&quot;: &quot;AAAAAAAA Automated DEMO test 1212 TEST 111&quot;,
@@ -18938,7 +19646,13 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
-        ///  &quot;interaction_id&quot;: &quot;QMp3e6_WShCVuifNbrQd4w&quot;
+        ///  &quot;interaction_id&quot;: &quot;QMp3e6_WShCVuifNbrQd4w&quot;,
+        ///  &quot;channel_type&quot;: &quot;voice&quot;,
+        ///  &quot;channel_source&quot;: &quot;sms&quot;,
+        ///  &quot;message_count&quot;: 2,
+        ///  &quot;email_count&quot;: 2,
+        ///  &quot;duration_sec&quot;: 360,
+        ///  &quot;source&quot;: &quot;QM_3RD_URL&quot;
         ///}.
         /// </summary>
         internal static string qm_interactions_POST {
@@ -20673,6 +21387,31 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;aec369a4fce6ae655749b00fc7260bfd&quot;,
+        ///  &quot;items&quot;: [
+        ///    {
+        ///      &quot;schedule_id&quot;: &quot;ygfx661g9x8dwcgeusdqhsplc0&quot;,
+        ///      &quot;availability_override&quot;: false,
+        ///      &quot;availability_rules&quot;: [
+        ///        {
+        ///          &quot;availability_id&quot;: &quot;x3h1u4id4liffdyszsp8kpxl80&quot;,
+        ///          &quot;email&quot;: &quot;easonfsxsysks3lgchitiw@scheduler.zoom.us&quot;,
+        ///          &quot;segments&quot;: [
+        ///            {
+        ///              &quot;start&quot;: &quot;2023-12-21T06:00:00Z&quot;,
+        ///              &quot;end&quot;: &quot;2023-12-21T06:00:00Z&quot;
+        ///            }
+        ///          ],
+        ///          &quot; [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string scheduler_managed_schedules_GET {
+            get {
+                return ResourceManager.GetString("scheduler-managed_schedules_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;booked&quot;: false,
         ///  &quot;booking_link&quot;: &quot;https://xyz.com/d/0bedzp07/roundrobin&quot;,
         ///  &quot;created_time&quot;: &quot;2025-05-01T16:49:55.801Z&quot;,
@@ -22284,6 +23023,32 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;
+        ///}.
+        /// </summary>
+        internal static string users__userId__settings_meeting_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("users-{userId}-settings-meeting_waiting_room_branding_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;in_meeting&quot;: {
         ///    &quot;meeting_summary&quot;: {
         ///      &quot;enable&quot;: true,
@@ -22321,6 +23086,32 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string users__userId__settings_virtual_backgrounds_POST {
             get {
                 return ResourceManager.GetString("users-{userId}-settings-virtual_backgrounds_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;logo&quot;: {
+        ///    &quot;file_id&quot;: &quot;8oGZC9WeQzC4wLKz5Yy8Bw&quot;,
+        ///    &quot;file_name&quot;: &quot;logo.png&quot;,
+        ///    &quot;description&quot;: &quot;Thank you for joining. The host will start the meeting shortly.&quot;
+        ///  },
+        ///  &quot;image&quot;: {
+        ///    &quot;file_id&quot;: &quot;3nR7pQ1sT9uVxYzAaBbCcD&quot;,
+        ///    &quot;file_name&quot;: &quot;background.png&quot;
+        ///  },
+        ///  &quot;video&quot;: {
+        ///    &quot;file_id&quot;: &quot;7hJ2kL4mN6oP8qR0sT2uVw&quot;,
+        ///    &quot;file_name&quot;: &quot;welcome.mp4&quot;
+        ///  },
+        ///  &quot;title&quot;: &quot;Please wait, the host will let you in soon.&quot;,
+        ///  &quot;participant_will_see&quot;: &quot;image&quot;,
+        ///  &quot;default_image&quot;: &quot;customize&quot;,
+        ///  &quot;default_vi [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string users__userId__settings_webinar_waiting_room_branding_POST {
+            get {
+                return ResourceManager.GetString("users-{userId}-settings-webinar_waiting_room_branding_POST", resourceCulture);
             }
         }
         
@@ -22625,6 +23416,30 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;total_records&quot;: 1,
+        ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
+        ///  &quot;categories&quot;: [
+        ///    {
+        ///      &quot;category_id&quot;: &quot;7a723299-9df2-42ca-8550-bab5224d4858&quot;,
+        ///      &quot;name&quot;: &quot;cat1&quot;,
+        ///      &quot;sub_categories&quot;: [
+        ///        {
+        ///          &quot;category_id&quot;: &quot;c11e22a2-718d-4acb-953d-fc6b8ea81e95&quot;,
+        ///          &quot;name&quot;: &quot;onboarding&quot;
+        ///        }
+        ///      ]
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string video_management_categories_GET {
+            get {
+                return ResourceManager.GetString("video_management-categories_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;channel_id&quot;: &quot;iso9Dllddp39dagjLj9j&quot;,
         ///  &quot;name&quot;: &quot;FoodieFlicks&quot;,
         ///  &quot;description&quot;: &quot;A cinematic journey through the world of cuisine!.&quot;,
@@ -22763,6 +23578,96 @@ namespace ZoomNet.UnitTests.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to {
+        ///  &quot;collection_id&quot;: &quot;7788b943b13e44bfa3cdd29452242452&quot;,
+        ///  &quot;name&quot;: &quot;Biology 101&quot;,
+        ///  &quot;owner_id&quot;: &quot;abc9Dllddp39dagjLj9j&quot;,
+        ///  &quot;description&quot;: &quot;Migrated from the source library.&quot;,
+        ///  &quot;created_at&quot;: &quot;2026-10-12T18:02:38.0000000\u002B00:00&quot;,
+        ///  &quot;modified_at&quot;: &quot;2026-10-12T18:02:38.0000000\u002B00:00&quot;
+        ///}.
+        /// </summary>
+        internal static string video_management_library_collections__collectionId__GET {
+            get {
+                return ResourceManager.GetString("video_management-library-collections-{collectionId}_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
+        ///  &quot;items&quot;: [
+        ///    {
+        ///      &quot;item_id&quot;: &quot;eeebe75dc3a94556912d79b2b487f616&quot;,
+        ///      &quot;title&quot;: &quot;Lecture 1&quot;,
+        ///      &quot;item_type&quot;: &quot;IMAGE&quot;,
+        ///      &quot;owner_id&quot;: &quot;abc9Dllddp39dagjLj9j&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string video_management_library_collections__collectionId__items_GET {
+            get {
+                return ResourceManager.GetString("video_management-library-collections-{collectionId}-items_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
+        ///  &quot;collections&quot;: [
+        ///    {
+        ///      &quot;collection_id&quot;: &quot;7788b943b13e44bfa3cdd29452242452&quot;,
+        ///      &quot;name&quot;: &quot;Biology 101&quot;,
+        ///      &quot;owner_id&quot;: &quot;abc9Dllddp39dagjLj9j&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string video_management_library_collections_GET {
+            get {
+                return ResourceManager.GetString("video_management-library-collections_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;collection_id&quot;: &quot;7788b943b13e44bfa3cdd29452242452&quot;,
+        ///  &quot;name&quot;: &quot;Biology 101&quot;,
+        ///  &quot;owner_id&quot;: &quot;abc9Dllddp39dagjLj9j&quot;,
+        ///  &quot;description&quot;: &quot;Migrated from the source library.&quot;
+        ///}.
+        /// </summary>
+        internal static string video_management_library_collections_POST {
+            get {
+                return ResourceManager.GetString("video_management-library-collections_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
+        ///  &quot;items&quot;: [
+        ///    {
+        ///      &quot;item_id&quot;: &quot;eeebe75dc3a94556912d79b2b487f616&quot;,
+        ///      &quot;name&quot;: &quot;Lecture 1&quot;,
+        ///      &quot;item_type&quot;: &quot;VIDEO&quot;,
+        ///      &quot;status&quot;: &quot;COMPLETED&quot;,
+        ///      &quot;source&quot;: &quot;OTHERS&quot;,
+        ///      &quot;owner_id&quot;: &quot;abc9Dllddp39dagjLj9j&quot;,
+        ///      &quot;created_at&quot;: &quot;2026-10-12T17:44:09.0000000\u002B00:00&quot;,
+        ///      &quot;modified_at&quot;: &quot;2026-10-12T17:44:09.0000000\u002B00:00&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string video_management_library_items_GET {
+            get {
+                return ResourceManager.GetString("video_management-library-items_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
         ///  &quot;total_records&quot;: 1,
         ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
         ///  &quot;videos&quot;: [
@@ -22815,6 +23720,24 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string video_management_playlists_POST {
             get {
                 return ResourceManager.GetString("video_management-playlists_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;total_records&quot;: 3,
+        ///  &quot;next_page_token&quot;: &quot;yqT59YnBSHqvDdNnkeHQsA&quot;,
+        ///  &quot;tags&quot;: [
+        ///    {
+        ///      &quot;tag_id&quot;: &quot;qUL14jutQMiqZsbvZTpK3w&quot;,
+        ///      &quot;name&quot;: &quot;Announcements&quot;
+        ///    }
+        ///  ]
+        ///}.
+        /// </summary>
+        internal static string video_management_tags_GET {
+            get {
+                return ResourceManager.GetString("video_management-tags_GET", resourceCulture);
             }
         }
         
@@ -23133,7 +24056,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;camera&quot;: &quot;FaceTime HD Camera&quot;,
         ///      &quot;data_center&quot;: &quot;SC&quot;,
         ///      &quot;connection_type&quot;: &quot;P2P&quot;,
-        ///      &quot;join_time&quot;: &quot;2019-08-20T19:09:01.000 [rest of string was truncated]&quot;;.
+        ///      &quot;video_connection_type&quot;: &quot;UDP&quot;,
+        ///     [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string videosdk_sessions__sessionId__users_GET {
             get {
@@ -23503,6 +24427,74 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string virtual_agent_report_transcripts_GET {
             get {
                 return ResourceManager.GetString("virtual_agent-report-transcripts_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;page_size&quot;: 10,
+        ///  &quot;total_records&quot;: 50,
+        ///  &quot;from&quot;: &quot;2026-08-01T00:00:00.0000000\u002B00:00&quot;,
+        ///  &quot;to&quot;: &quot;2026-08-30T23:59:59.0000000\u002B00:00&quot;,
+        ///  &quot;timezone&quot;: &quot;America/Indianapolis&quot;,
+        ///  &quot;next_page_token&quot;: &quot;esXqy3zTXWj1OPxpG3V0DW2WkkLP9jVgkM3&quot;,
+        ///  &quot;division_id&quot;: &quot;RjOj8nQKTIq1UmiUOvEK0A&quot;,
+        ///  &quot;usage_aggregate&quot;: [
+        ///    {
+        ///      &quot;channel&quot;: &quot;voice&quot;,
+        ///      &quot;subscription_id&quot;: &quot;QB-SUBREF-20010725167&quot;,
+        ///      &quot;agent_id&quot;: &quot;Gx09fwlOQT6oz8gRZwkLVg&quot;,
+        ///      &quot;agent_name&quot;: &quot;IT Helpdesk Voice Agent&quot;,
+        ///      &quot;agent_in [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string virtual_agent_report_usage_aggregate_GET {
+            get {
+                return ResourceManager.GetString("virtual_agent-report-usage-aggregate_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;page_size&quot;: 10,
+        ///  &quot;total_records&quot;: 50,
+        ///  &quot;from&quot;: &quot;2026-08-01T00:00:00.0000000\u002B00:00&quot;,
+        ///  &quot;to&quot;: &quot;2026-08-30T23:59:59.0000000\u002B00:00&quot;,
+        ///  &quot;timezone&quot;: &quot;America/Indianapolis&quot;,
+        ///  &quot;next_page_token&quot;: &quot;esXqy3zTXWj1OPxpG3V0DW2WkkLP9jVgkM3&quot;,
+        ///  &quot;division_id&quot;: &quot;RjOj8nQKTIq1UmiUOvEK0A&quot;,
+        ///  &quot;usage_details&quot;: [
+        ///    {
+        ///      &quot;channel&quot;: &quot;voice&quot;,
+        ///      &quot;subscription_id&quot;: &quot;QB-SUBREF-20010725167&quot;,
+        ///      &quot;agent_id&quot;: &quot;Gx09fwlOQT6oz8gRZwkLVg&quot;,
+        ///      &quot;agent_name&quot;: &quot;IT Helpdesk Voice Agent&quot;,
+        ///      &quot;agent_inst [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string virtual_agent_report_usage_details_GET {
+            get {
+                return ResourceManager.GetString("virtual_agent-report-usage-details_GET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;page_size&quot;: 30,
+        ///  &quot;next_page_token&quot;: &quot;At6eWnFZ1FB3arCXnRxqHLXKhbDW18yz2i2&quot;,
+        ///  &quot;total_records&quot;: 20,
+        ///  &quot;deliveries&quot;: [
+        ///    {
+        ///      &quot;delivery_id&quot;: &quot;66f0a1c2e4b0a1c2e4b0a1c2&quot;,
+        ///      &quot;created_time&quot;: &quot;2026-09-01T08:30:00Z&quot;,
+        ///      &quot;delivery_space_id&quot;: &quot;wsp_9f2c4b6a8d1e&quot;,
+        ///      &quot;delivery_space_name&quot;: &quot;Front Desk Locker&quot;,
+        ///      &quot;location_path&quot;: &quot;United States/California/San Jose/Building A/Floor 2&quot;,
+        ///      &quot;recipient_user_id&quot;: &quot;abc123XyZ&quot;,
+        ///      &quot;recipient_first_name&quot;: &quot;Jane&quot;,
+        ///      &quot;recipient_last_ [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string visitor_deliveries_GET {
+            get {
+                return ResourceManager.GetString("visitor-deliveries_GET", resourceCulture);
             }
         }
         
@@ -24837,10 +25829,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;display_name&quot;: &quot;Alex&quot;,
         ///      &quot;email&quot;: &quot;alex@aol.com&quot;,
         ///      &quot;created_at&quot;: &quot;2024-01-15T10:30:00Z&quot;,
-        ///      &quot;updated_at&quot;: &quot;2024-01-15T10:30:00Z&quot;
-        ///    }
-        ///  ]
-        ///}.
+        ///      &quot;updated_at&quot;: &quot;2024-01-15T10:30:00Z&quot;,
+        ///      &quot;is_staffable&quot;: false,
+        ///      &quot;is_admin&quot;: true,
+        ///      &quot;is_supervisor&quot;: false,
+        ///      &quot;is_view_only&quot;: false,
+        ///      &quot;scheduling_groups&quot;: [
+        ///        {
+        ///          &quot;scheduling_group_id&quot;: &quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string workforce_management_users_GET {
             get {
@@ -24970,6 +25966,31 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string workspaces__workspaceId__reservations_POST {
             get {
                 return ResourceManager.GetString("workspaces-{workspaceId}-reservations_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;workspace_permission&quot;: {
+        ///    &quot;enabled&quot;: true,
+        ///    &quot;allow_user_ids&quot;: [
+        ///      &quot;zwKiV80hQ7CwRg9BEm0Bvw&quot;
+        ///    ],
+        ///    &quot;allow_user_group_ids&quot;: [
+        ///      &quot;xGm7n9PTQGe5fT0S9sR2Dw&quot;
+        ///    ],
+        ///    &quot;non_supported_reason&quot;: &quot;This workspace is part of a neighborhood or already assigned, so restricted-user rules can\u2019t be applied.&quot;
+        ///  },
+        ///  &quot;capacity&quot;: 8,
+        ///  &quot;reservation_admin&quot;: [
+        ///    &quot;admin1@zoom.us&quot;
+        ///  ],
+        ///  &quot;required_approve&quot;: true
+        ///}.
+        /// </summary>
+        internal static string workspaces__workspaceId__settings_GET {
+            get {
+                return ResourceManager.GetString("workspaces-{workspaceId}-settings_GET", resourceCulture);
             }
         }
         
@@ -25960,6 +26981,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;status&quot;: &quot;active&quot;,
         ///      &quot;anonymous&quot;: false,
         ///      &quot;poll_type&quot;: 2,
+        ///      &quot;poll_source&quot;: &quot;session&quot;,
         ///      &quot;questions&quot;: [
         ///        {
         ///          &quot;answer_max_character&quot;: 200,
@@ -25970,8 +26992,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///          ],
         ///          &quot;case_sensitive&quot;: false,
         ///          &quot;name&quot;: &quot;How useful was this meeting?&quot;,
-        ///          &quot;prompts&quot;: [
-        ///            &quot;How are [rest of string was truncated]&quot;;.
+        ///          &quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string zoom_events_events__eventId__sessions__sessionId__polls_GET {
             get {
@@ -26696,6 +27717,17 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string zoomapp_deeplink_POST {
             get {
                 return ResourceManager.GetString("zoomapp-deeplink_POST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;tab_id&quot;: &quot;fb6ecaf2-686c-4440-b9ae-b5e9392309ec&quot;
+        ///}.
+        /// </summary>
+        internal static string zoomchat_chat_sessions__chat_session_id__tabs_POST {
+            get {
+                return ResourceManager.GetString("zoomchat-chat_sessions-{chat_session_id}-tabs_POST", resourceCulture);
             }
         }
         

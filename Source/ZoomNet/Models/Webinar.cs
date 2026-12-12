@@ -87,6 +87,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("template_id")]
 		public string TemplateId { get; set; }
 
+		/// <summary>Gets or sets the timezone.</summary>
+		[JsonPropertyName("timezone")]
+		public TimeZones Timezone { get; set; }
+
 		/// <summary>Gets or sets the topic of the webinar.</summary>
 		[JsonPropertyName("topic")]
 		public string Topic { get; set; }

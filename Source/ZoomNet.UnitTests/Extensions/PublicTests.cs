@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using RichardSzalay.MockHttp;
 using Shouldly;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -9,9 +10,11 @@ using System.Security;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
+using ZoomNet.Json;
 using ZoomNet.Models;
 using ZoomNet.Resources;
 using ZoomNet.Utilities;
@@ -165,32 +168,54 @@ namespace ZoomNet.UnitTests.Extensions
 			using var stream = new MemoryStream(Encoding.UTF8.GetBytes(requestBody));
 
 			// Act
-			var result = await parser.ParseEventWebhookAsync(stream);
+			var task = parser.ParseEventWebhookAsync(stream, TestContext.Current.CancellationToken);
+			if (JsonFormatter.DefaultDeserializerOptions.UnmappedMemberHandling == JsonUnmappedMemberHandling.Disallow)
+			{
+				await ShouldlyExtensions.ShouldThrowWithMessageAsync<JsonException>(task, "The JSON property 'this_is_a_test' could not be mapped to any .NET member contained in type 'ZoomNet.Models.Webhooks.MeetingStartedEvent'.");
+			}
+			else
+			{
+				var result = await task;
 
-			// Assert
-			result.ShouldNotBeNull();
+				// Assert
+				result.ShouldNotBeNull();
+			}
 		}
 
 		[Fact]
-		public void VerifyAndParseEventWebhook_WithValidSignature_ParsesEvent()
+		public async Task VerifyAndParseEventWebhook_WithValidSignature_ParsesEvent()
 		{
-			// Arrange
-			var requestBody = @"{""event"":""meeting.started"",""event_ts"":1720705455858,""payload"":{""this_is_a_test"":""hello world""}}";
-			var secretToken = "mySecretToken";
-			var timestamp = "1609459200000";
-			var message = $"v0:{timestamp}:{requestBody}";
-			var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secretToken));
-			var hashAsBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(message));
-			var hashAsHex = hashAsBytes.ToHexString();
-			var signature = $"v0={hashAsHex}";
+			Action lambda = () =>
+			{
+				// Arrange
+				var requestBody = @"{""event"":""meeting.started"",""event_ts"":1720705455858,""payload"":{""this_is_a_test"":""hello world""}}";
+				var secretToken = "mySecretToken";
+				var timestamp = "1609459200000";
+				var message = $"v0:{timestamp}:{requestBody}";
+				var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secretToken));
+				var hashAsBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(message));
+				var hashAsHex = hashAsBytes.ToHexString();
+				var signature = $"v0={hashAsHex}";
 
-			var parser = new ZoomNet.WebhookParser();
+				var parser = new ZoomNet.WebhookParser();
 
-			// Act
-			var result = parser.VerifyAndParseEventWebhook(requestBody, secretToken, signature, timestamp);
+				var converter = new BooleanConverter();
 
-			// Assert
-			result.ShouldNotBeNull();
+				// Act
+				var result = parser.VerifyAndParseEventWebhook(requestBody, secretToken, signature, timestamp);
+
+				// Assert
+				result.ShouldNotBeNull();
+			};
+
+			if (JsonFormatter.DefaultDeserializerOptions.UnmappedMemberHandling == JsonUnmappedMemberHandling.Disallow)
+			{
+				lambda.ShouldThrowWithMessage<JsonException>("The JSON property 'this_is_a_test' could not be mapped to any .NET member contained in type 'ZoomNet.Models.Webhooks.MeetingStartedEvent'.");
+			}
+			else
+			{
+				lambda.ShouldNotThrow();
+			}
 		}
 
 		[Fact]
@@ -225,10 +250,18 @@ namespace ZoomNet.UnitTests.Extensions
 			using var stream = new MemoryStream(Encoding.UTF8.GetBytes(requestBody));
 
 			// Act
-			var result = await parser.VerifyAndParseEventWebhookAsync(stream, secretToken, signature, timestamp);
+			var task = parser.VerifyAndParseEventWebhookAsync(stream, secretToken, signature, timestamp, TestContext.Current.CancellationToken);
+			if (JsonFormatter.DefaultDeserializerOptions.UnmappedMemberHandling == JsonUnmappedMemberHandling.Disallow)
+			{
+				await ShouldlyExtensions.ShouldThrowWithMessageAsync<JsonException>(task, "The JSON property 'this_is_a_test' could not be mapped to any .NET member contained in type 'ZoomNet.Models.Webhooks.MeetingStartedEvent'.");
+			}
+			else
+			{
+				var result = await task;
 
-			// Assert
-			result.ShouldNotBeNull();
+				// Assert
+				result.ShouldNotBeNull();
+			}
 		}
 
 		#endregion

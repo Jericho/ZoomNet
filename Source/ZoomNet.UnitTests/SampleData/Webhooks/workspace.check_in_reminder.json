@@ -1,0 +1,17 @@
+{
+  "event": "workspace.checked_in_reminder",
+  "event_ts": 290112312321,
+  "payload": {
+    "account_id": "G3NQs8u1Qni4Pc-qBPgsxg",
+    "object": {
+      "reservation_id": "fqtckjhjhee89ruidvc2h6lc4g",
+      "workspace_id": "qwNQb8u1Qbi3Pc-qBPgshy",
+      "location_id": "asd324234njasd-qBPgshy",
+      "topic": "Reserve Zoom Room-01",
+      "start_time": "2022-01-19T02:10:00Z",
+      "end_time": "2022-01-19T03:55:00Z",
+      "check_in_user": "admin@example.com",
+      "check_in_user_id": "I7zp-pYbTl22Z29H796Ixg"
+    }
+  }
+}

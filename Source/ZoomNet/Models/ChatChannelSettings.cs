@@ -13,6 +13,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("allow_to_add_external_users")]
 		public bool CanAddExternalUsers { get; set; }
 
+		/// <summary>Gets or sets the members designated to post to the channel.</summary>
+		[JsonPropertyName("designated_posting_members")]
+		public ChatChannelMemberBasicInfo[] DesignatedPostingMembers { get; set; }
+
 		/// <summary>Gets or sets the value indicating who can use @all.</summary>
 		[JsonPropertyName("mention_all_permissions")]
 		public ChatChannelMentionAllPermissions MentionAllPermissions { get; set; }

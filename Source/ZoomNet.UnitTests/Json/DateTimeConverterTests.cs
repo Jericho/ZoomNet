@@ -8,10 +8,30 @@ using ZoomNet.Json;
 
 namespace ZoomNet.UnitTests.Json
 {
-	public class DateOnlyTimeConverterTests
+	public class DateTimeConverterTests
 	{
 		[Fact]
-		public void Read()
+		public void Read_weird_string()
+		{
+			// Arrange
+			var json = "\"GMT20250917-091833\"";
+			var jsonUtf8 = (ReadOnlySpan<byte>)Encoding.UTF8.GetBytes(json);
+			var jsonReader = new Utf8JsonReader(jsonUtf8);
+			var objectType = (Type)null;
+			var options = new JsonSerializerOptions();
+
+			var converter = new DateTimeConverter();
+
+			// Act
+			jsonReader.Read();
+			var result = converter.Read(ref jsonReader, objectType, options);
+
+			// Assert
+			result.ShouldBe(new DateTime(2025, 9, 17, 9, 18, 33, DateTimeKind.Utc));
+		}
+
+		[Fact]
+		public void Read_string()
 		{
 			// Arrange
 			var json = "\"2025-09-17T09:18:33\"";
@@ -28,6 +48,26 @@ namespace ZoomNet.UnitTests.Json
 
 			// Assert
 			result.ShouldBe(new DateTime(2025, 9, 17, 9, 18, 33));
+		}
+
+		[Fact]
+		public void Read_number()
+		{
+			// Arrange
+			var json = "1758100713000";
+			var jsonUtf8 = (ReadOnlySpan<byte>)Encoding.UTF8.GetBytes(json);
+			var jsonReader = new Utf8JsonReader(jsonUtf8);
+			var objectType = (Type)null;
+			var options = new JsonSerializerOptions();
+
+			var converter = new DateTimeConverter();
+
+			// Act
+			jsonReader.Read();
+			var result = converter.Read(ref jsonReader, objectType, options);
+
+			// Assert
+			result.ShouldBe(new DateTime(2025, 9, 17, 9, 18, 33, DateTimeKind.Utc));
 		}
 
 		[Fact]
@@ -82,7 +122,7 @@ namespace ZoomNet.UnitTests.Json
 			Action lambda = () =>
 			{
 				// Arrange
-				var json = "2025";
+				var json = "true";
 				var jsonUtf8 = (ReadOnlySpan<byte>)Encoding.UTF8.GetBytes(json);
 				var jsonReader = new Utf8JsonReader(jsonUtf8);
 				var objectType = (Type)null;
@@ -96,7 +136,7 @@ namespace ZoomNet.UnitTests.Json
 			};
 
 			// Assert
-			lambda.ShouldThrowWithMessage<JsonException>("Unable to convert Number to DateTime");
+			lambda.ShouldThrowWithMessage<JsonException>("Unable to convert True to DateTime");
 		}
 
 		[Fact]
