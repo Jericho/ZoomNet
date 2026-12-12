@@ -19,7 +19,7 @@ public class Chatbot : IIntegrationTest
 		var toJId = Environment.GetEnvironmentVariable("ZOOM_CHATBOT_TOJID", EnvironmentVariableTarget.User);
 
 		var response = await client.Chatbot.SendMessageAsync(accountId, toJId, robotJId, "Test message", false, cancellationToken);
-		await log.WriteLineAsync(response.MessageId);
+		await log.WriteLineAsync(response.MessageId, cancellationToken);
 		await Task.Delay(1000, cancellationToken);
 
 		response = await client.Chatbot.EditMessageAsync(response.MessageId, accountId, toJId, robotJId, "*Updated test message*", true, cancellationToken);
@@ -126,7 +126,7 @@ public class Chatbot : IIntegrationTest
 					}
 				}
 			}, true, cancellationToken);
-		await log.WriteLineAsync(response.MessageId);
+		await log.WriteLineAsync(response.MessageId, cancellationToken);
 		await Task.Delay(1000, cancellationToken);
 
 		response = await client.Chatbot.EditMessageAsync(response.MessageId, accountId, toJId, robotJId,

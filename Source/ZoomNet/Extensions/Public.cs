@@ -336,13 +336,18 @@ namespace ZoomNet
 		/// </summary>
 		/// <param name="parser">The webhook parser.</param>
 		/// <param name="stream">The stream.</param>
+		/// <param name="cancellationToken">The cancellation token.</param>
 		/// <returns>An <see cref="Models.Webhooks.Event" />.</returns>
-		public static async Task<Models.Webhooks.Event> ParseEventWebhookAsync(this IWebhookParser parser, Stream stream)
+		public static async Task<Models.Webhooks.Event> ParseEventWebhookAsync(this IWebhookParser parser, Stream stream, CancellationToken cancellationToken = default)
 		{
 			string requestBody;
 			using (var streamReader = new StreamReader(stream))
 			{
+#if NET5_0_OR_GREATER
+				requestBody = await streamReader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+#else
 				requestBody = await streamReader.ReadToEndAsync().ConfigureAwait(false);
+#endif
 			}
 
 			return parser.ParseEventWebhook(requestBody);
@@ -356,13 +361,18 @@ namespace ZoomNet
 		/// <param name="secretToken">Your secret token. You can obtain this value in the 'Add Feature' configuration section of you Marketplace Zoom app.</param>
 		/// <param name="signature">The signature.</param>
 		/// <param name="timestamp">The timestamp.</param>
+		/// <param name="cancellationToken">The cancellation token.</param>
 		/// <returns>An <see cref="Models.Webhooks.Event" />.</returns>
-		public static async Task<Models.Webhooks.Event> VerifyAndParseEventWebhookAsync(this IWebhookParser parser, Stream stream, string secretToken, string signature, string timestamp)
+		public static async Task<Models.Webhooks.Event> VerifyAndParseEventWebhookAsync(this IWebhookParser parser, Stream stream, string secretToken, string signature, string timestamp, CancellationToken cancellationToken = default)
 		{
 			string requestBody;
 			using (var streamReader = new StreamReader(stream))
 			{
+#if NET5_0_OR_GREATER
+				requestBody = await streamReader.ReadToEndAsync(cancellationToken).ConfigureAwait(false);
+#else
 				requestBody = await streamReader.ReadToEndAsync().ConfigureAwait(false);
+#endif
 			}
 
 			return parser.VerifyAndParseEventWebhook(requestBody, secretToken, signature, timestamp);
@@ -899,7 +909,8 @@ namespace ZoomNet
 					var fileStream = await cloudRecordingsResource.DownloadFileAsync(recordingFile.DownloadUrl, recordingInfo.DownloadAccessToken, cancellationToken).ConfigureAwait(false);
 					return (recordingFile, fileStream);
 				},
-				maxDegreeOfParalellism)
+				maxDegreeOfParalellism,
+				cancellationToken)
 			.ConfigureAwait(false);
 
 			var participantAudioFiles = Array.Empty<(RecordingFile Info, Stream Content)>();
@@ -911,7 +922,8 @@ namespace ZoomNet
 						var fileStream = await cloudRecordingsResource.DownloadFileAsync(recordingFile.DownloadUrl, recordingInfo.DownloadAccessToken, cancellationToken).ConfigureAwait(false);
 						return (recordingFile, fileStream);
 					},
-					maxDegreeOfParalellism)
+					maxDegreeOfParalellism,
+					cancellationToken)
 				.ConfigureAwait(false);
 			}
 

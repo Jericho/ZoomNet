@@ -10,7 +10,7 @@ namespace ZoomNet.IntegrationTests.Tests
 	{
 		public async Task RunAsync(User myUser, string[] myPermissions, IZoomClient client, TextWriter log, CancellationToken cancellationToken)
 		{
-			await log.WriteLineAsync("\n***** DASHBOARDS *****\n").ConfigureAwait(false);
+			await log.WriteLineAsync("\n***** DASHBOARDS *****\n", cancellationToken).ConfigureAwait(false);
 
 			var now = DateTime.UtcNow;
 			var from = DateOnly.FromDateTime(now.AddMonths(-1));
@@ -18,7 +18,7 @@ namespace ZoomNet.IntegrationTests.Tests
 
 			// GET ALL THE MEETINGS
 			var pastMeetingsStats = await client.Dashboards.GetAllMeetingsAsync(from, to, DashboardMeetingType.Past, 100, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"There are {pastMeetingsStats.TotalRecords} meetings in the last month").ConfigureAwait(false);
+			await log.WriteLineAsync($"There are {pastMeetingsStats.TotalRecords} meetings in the last month", cancellationToken).ConfigureAwait(false);
 		}
 	}
 }

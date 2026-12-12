@@ -12,11 +12,11 @@ namespace ZoomNet.IntegrationTests.Tests
 	{
 		public async Task RunAsync(User myUser, string[] myPermissions, IZoomClient client, TextWriter log, CancellationToken cancellationToken)
 		{
-			await log.WriteLineAsync("\n***** MEETINGS *****\n").ConfigureAwait(false);
+			await log.WriteLineAsync("\n***** MEETINGS *****\n", cancellationToken).ConfigureAwait(false);
 
 			// GET ALL THE MEETINGS
 			var allMeetings = await client.Meetings.GetAllAsync(myUser.Id, null, null, null, null, 100, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"There are {allMeetings.TotalRecords} meetings").ConfigureAwait(false);
+			await log.WriteLineAsync($"There are {allMeetings.TotalRecords} meetings", cancellationToken).ConfigureAwait(false);
 
 			// CLEANUP PREVIOUS INTEGRATION TESTS THAT MIGHT HAVE BEEN INTERRUPTED BEFORE THEY HAD TIME TO CLEANUP AFTER THEMSELVES
 			var cleanUpTasks = allMeetings.Records
@@ -25,13 +25,13 @@ namespace ZoomNet.IntegrationTests.Tests
 				.Select(async grp =>
 				{
 					await client.Meetings.DeleteAsync(grp.Key, null, false, false, cancellationToken).ConfigureAwait(false);
-					await log.WriteLineAsync($"Meeting {grp.Key} deleted").ConfigureAwait(false);
+					await log.WriteLineAsync($"Meeting {grp.Key} deleted", cancellationToken).ConfigureAwait(false);
 					await Task.Delay(250, cancellationToken).ConfigureAwait(false);    // Brief pause to ensure Zoom has time to catch up
 				});
 			await Task.WhenAll(cleanUpTasks).ConfigureAwait(false);
 
 			var templates = await client.Meetings.GetTemplatesAsync(myUser.Id, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Retrieved {templates.Length} meeting templates").ConfigureAwait(false);
+			await log.WriteLineAsync($"Retrieved {templates.Length} meeting templates", cancellationToken).ConfigureAwait(false);
 
 			var settings = new MeetingSettings()
 			{
@@ -50,32 +50,32 @@ namespace ZoomNet.IntegrationTests.Tests
 
 			// Instant meeting
 			var newInstantMeeting = await client.Meetings.CreateInstantMeetingAsync(myUser.Id, "ZoomNet Integration Testing: instant meeting", "The agenda", null, settings, trackingFields, null, true, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} created").ConfigureAwait(false);
+			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} created", cancellationToken).ConfigureAwait(false);
 
 			var instantMeeting = (InstantMeeting)await client.Meetings.GetAsync(newInstantMeeting.Id, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Instant meeting {instantMeeting.Id} retrieved").ConfigureAwait(false);
+			await log.WriteLineAsync($"Instant meeting {instantMeeting.Id} retrieved", cancellationToken).ConfigureAwait(false);
 
 			var localRecordingToken = await client.Meetings.GetTokenForLocalRecordingAsync(newInstantMeeting.Id, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"The token for local recording is: {localRecordingToken}").ConfigureAwait(false);
+			await log.WriteLineAsync($"The token for local recording is: {localRecordingToken}", cancellationToken).ConfigureAwait(false);
 
 			await client.Meetings.EndAsync(newInstantMeeting.Id, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} ended").ConfigureAwait(false);
+			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} ended", cancellationToken).ConfigureAwait(false);
 
 			await client.Meetings.DeleteAsync(newInstantMeeting.Id, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} deleted").ConfigureAwait(false);
+			await log.WriteLineAsync($"Instant meeting {newInstantMeeting.Id} deleted", cancellationToken).ConfigureAwait(false);
 
 			// Scheduled meeting
 			var start = DateTime.UtcNow.AddMonths(1);
 			var duration = 30;
 			var newScheduledMeeting = await client.Meetings.CreateScheduledMeetingAsync(myUser.Id, "ZoomNet Integration Testing: scheduled meeting", "The agenda", start, duration, TimeZones.UTC, null, settings, trackingFields, null, true, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} created").ConfigureAwait(false);
+			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} created", cancellationToken).ConfigureAwait(false);
 
 			var updatedSettings = new MeetingSettings() { Audio = AudioType.Voip };
 			await client.Meetings.UpdateScheduledMeetingAsync(newScheduledMeeting.Id, topic: "ZoomNet Integration Testing: UPDATED scheduled meeting", settings: updatedSettings, cancellationToken: cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} updated").ConfigureAwait(false);
+			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} updated", cancellationToken).ConfigureAwait(false);
 
 			var scheduledMeeting = (ScheduledMeeting)await client.Meetings.GetAsync(newScheduledMeeting.Id, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Scheduled meeting {scheduledMeeting.Id} retrieved").ConfigureAwait(false);
+			await log.WriteLineAsync($"Scheduled meeting {scheduledMeeting.Id} retrieved", cancellationToken).ConfigureAwait(false);
 
 			if (myUser.Type == UserType.Licensed)
 			{
@@ -115,14 +115,14 @@ namespace ZoomNet.IntegrationTests.Tests
 					}
 				};
 				await client.Meetings.UpdateRegistrationQuestionsAsync(newScheduledMeeting.Id, requiredFields, optionalFields, customQuestions, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Added {customQuestions.Length} custom registration questions to this meeting.").ConfigureAwait(false);
+				await log.WriteLineAsync($"Added {customQuestions.Length} custom registration questions to this meeting.", cancellationToken).ConfigureAwait(false);
 
 				var registrationQuestions = await client.Meetings.GetRegistrationQuestionsAsync(newScheduledMeeting.Id, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Here's a quick summary of the registration form for meeting {newScheduledMeeting.Id}:").ConfigureAwait(false);
-				await log.WriteLineAsync($"  - there are {registrationQuestions.RequiredFields.Length} required fields.").ConfigureAwait(false);
-				await log.WriteLineAsync($"  - there are {registrationQuestions.OptionalFields.Length} optional fields.").ConfigureAwait(false);
-				await log.WriteLineAsync($"  - there are {registrationQuestions.Questions.Count(q => q.IsRequired)} required custom questions.").ConfigureAwait(false);
-				await log.WriteLineAsync($"  - there are {registrationQuestions.Questions.Count(q => !q.IsRequired)} optional custom questions.").ConfigureAwait(false);
+				await log.WriteLineAsync($"Here's a quick summary of the registration form for meeting {newScheduledMeeting.Id}:", cancellationToken).ConfigureAwait(false);
+				await log.WriteLineAsync($"  - there are {registrationQuestions.RequiredFields.Length} required fields.", cancellationToken).ConfigureAwait(false);
+				await log.WriteLineAsync($"  - there are {registrationQuestions.OptionalFields.Length} optional fields.", cancellationToken).ConfigureAwait(false);
+				await log.WriteLineAsync($"  - there are {registrationQuestions.Questions.Count(q => q.IsRequired)} required custom questions.", cancellationToken).ConfigureAwait(false);
+				await log.WriteLineAsync($"  - there are {registrationQuestions.Questions.Count(q => !q.IsRequired)} optional custom questions.", cancellationToken).ConfigureAwait(false);
 
 				var registrants = new List<BatchRegistrant>
 				{
@@ -130,14 +130,14 @@ namespace ZoomNet.IntegrationTests.Tests
 					new BatchRegistrant { Email = "secondBatchRegistrant@example.com", FirstName = "Abdullah", LastName = "Galib" }
 				};
 				var registrantsInfo = await client.Meetings.PerformBatchRegistrationAsync(scheduledMeeting.Id, registrants, true, false, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"{registrantsInfo.Length} registrants added to meeting {scheduledMeeting.Id}").ConfigureAwait(false);
+				await log.WriteLineAsync($"{registrantsInfo.Length} registrants added to meeting {scheduledMeeting.Id}", cancellationToken).ConfigureAwait(false);
 
 				var registrationAnswers1 = new[]
 				{
 					new RegistrationAnswer { Title = "Are you happy?", Answer = "Yes" }
 				};
 				var registrantInfo1 = await client.Meetings.AddRegistrantAsync(scheduledMeeting.Id, "first@example.com", "John", "Doe", "123 Main street", "Ottawa", Country.Canada, "K1Y 1A1", "Ontario", "5551234567", "Software", "MyOrg", "CEO", PurchasingTimeFrame.Within_a_month, RoleInPurchaseProcess.Influencer, NumberOfEmployees.Between_0501_and_1000, "I don't have any questions at this time", registrationAnswers1, Language.French_France, true, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registrant {registrantInfo1.Id} added to meeting {scheduledMeeting.Id}").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registrant {registrantInfo1.Id} added to meeting {scheduledMeeting.Id}", cancellationToken).ConfigureAwait(false);
 
 				var registrationAnswers2 = new[]
 				{
@@ -145,29 +145,29 @@ namespace ZoomNet.IntegrationTests.Tests
 					new RegistrationAnswer { Title = "Tell us about yourself", Answer = "Don't you know who I am?" },
 				};
 				var registrantInfo2 = await client.Meetings.AddRegistrantAsync(scheduledMeeting.Id, "second@example.com", "Bill", "Murray", "999 5th avanue", "New York City", Country.United_States_of_America, "12345", "Florida", "5551234567", "Entertainment", "Hollywood Industrial Complex", "Comedian", PurchasingTimeFrame.No_timeframe, RoleInPurchaseProcess.Not_Involved, NumberOfEmployees.Between_0001_and_0020, "I have many question that I'll ask during the meeting", registrationAnswers2, Language.English_US, false, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registrant {registrantInfo2.Id} added to meeting {scheduledMeeting.Id}").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registrant {registrantInfo2.Id} added to meeting {scheduledMeeting.Id}", cancellationToken).ConfigureAwait(false);
 
 				var registrant1 = await client.Meetings.GetRegistrantAsync(scheduledMeeting.Id, registrantInfo1.Id, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Retrieved registrant {registrant1.Id}").ConfigureAwait(false);
+				await log.WriteLineAsync($"Retrieved registrant {registrant1.Id}", cancellationToken).ConfigureAwait(false);
 
 				var registrant2 = await client.Meetings.GetRegistrantAsync(scheduledMeeting.Id, registrantInfo2.Id, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Retrieved registrant {registrant2.Id}").ConfigureAwait(false);
+				await log.WriteLineAsync($"Retrieved registrant {registrant2.Id}", cancellationToken).ConfigureAwait(false);
 
 				var pendingRegistrations = await client.Meetings.GetRegistrantsAsync(scheduledMeeting.Id, RegistrantStatus.Pending, null, 30, null, cancellationToken).ConfigureAwait(false);
 				var approvedRegistrations = await client.Meetings.GetRegistrantsAsync(scheduledMeeting.Id, RegistrantStatus.Approved, null, 30, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"This meeting has {pendingRegistrations.TotalRecords} registrations awaiting approval and {approvedRegistrations.TotalRecords} approved registrations").ConfigureAwait(false);
+				await log.WriteLineAsync($"This meeting has {pendingRegistrations.TotalRecords} registrations awaiting approval and {approvedRegistrations.TotalRecords} approved registrations", cancellationToken).ConfigureAwait(false);
 
 				await client.Meetings.CancelRegistrantAsync(scheduledMeeting.Id, registrantInfo1.Id, "first@example.com", null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registration {registrant1.Id} was canceled").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registration {registrant1.Id} was canceled", cancellationToken).ConfigureAwait(false);
 
 				await client.Meetings.RejectRegistrantAsync(scheduledMeeting.Id, registrantInfo2.Id, "second@example.com", null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registration {registrant2.Id} was rejected").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registration {registrant2.Id} was rejected", cancellationToken).ConfigureAwait(false);
 
 				await client.Meetings.DeleteRegistrantAsync(scheduledMeeting.Id, registrantInfo1.Id, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registration {registrant1.Id} was deleted").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registration {registrant1.Id} was deleted", cancellationToken).ConfigureAwait(false);
 
 				await client.Meetings.DeleteRegistrantAsync(scheduledMeeting.Id, registrantInfo2.Id, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync($"Registration {registrantInfo2.Id} was deleted").ConfigureAwait(false);
+				await log.WriteLineAsync($"Registration {registrantInfo2.Id} was deleted", cancellationToken).ConfigureAwait(false);
 
 				var surveyQuestions = new[]
 				{
@@ -208,17 +208,17 @@ namespace ZoomNet.IntegrationTests.Tests
 					},
 				};
 				await client.Meetings.UpdateSurveyAsync(scheduledMeeting.Id, surveyQuestions, true, true, null, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync("Survey was updated").ConfigureAwait(false);
+				await log.WriteLineAsync("Survey was updated", cancellationToken).ConfigureAwait(false);
 
 				var survey = await client.Meetings.GetSurveyAsync(scheduledMeeting.Id, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync("Survey was retrieved").ConfigureAwait(false);
+				await log.WriteLineAsync("Survey was retrieved", cancellationToken).ConfigureAwait(false);
 
 				await client.Meetings.DeleteSurveyAsync(scheduledMeeting.Id, cancellationToken).ConfigureAwait(false);
-				await log.WriteLineAsync("Survey was deleted").ConfigureAwait(false);
+				await log.WriteLineAsync("Survey was deleted", cancellationToken).ConfigureAwait(false);
 			}
 
 			await client.Meetings.DeleteAsync(newScheduledMeeting.Id, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} deleted").ConfigureAwait(false);
+			await log.WriteLineAsync($"Scheduled meeting {newScheduledMeeting.Id} deleted", cancellationToken).ConfigureAwait(false);
 
 			// Recurring meeting
 			var recurrenceInfo = new RecurrenceInfo()
@@ -229,30 +229,30 @@ namespace ZoomNet.IntegrationTests.Tests
 				Type = RecurrenceType.Weekly
 			};
 			var newRecurringMeeting = await client.Meetings.CreateRecurringMeetingAsync(myUser.Id, "ZoomNet Integration Testing: recurring meeting", "The agenda", start, duration, recurrenceInfo, TimeZones.UTC, "p@ss!w0rd", settings, trackingFields, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} created").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} created", cancellationToken).ConfigureAwait(false);
 
 			await client.Meetings.UpdateRecurringMeetingAsync(newRecurringMeeting.Id, topic: "ZoomNet Integration Testing: UPDATED recurring meeting", cancellationToken: cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} updated").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} updated", cancellationToken).ConfigureAwait(false);
 
 			var recurringMeeting = (RecurringMeeting)await client.Meetings.GetAsync(newRecurringMeeting.Id, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting {recurringMeeting.Id} retrieved").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting {recurringMeeting.Id} retrieved", cancellationToken).ConfigureAwait(false);
 
 			var inviteLinks = await client.Meetings.CreateInviteLinksAsync(recurringMeeting.Id, new[] { "Bob", "Bill", "John" }, 7200, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"{inviteLinks.Length} invite links created").ConfigureAwait(false);
+			await log.WriteLineAsync($"{inviteLinks.Length} invite links created", cancellationToken).ConfigureAwait(false);
 
 			var occurenceId = recurringMeeting.Occurrences[0].OccurrenceId;
 			await client.Meetings.UpdateMeetingOccurrenceAsync(newRecurringMeeting.Id, occurenceId, duration: 99, cancellationToken: cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} occurence {occurenceId} updated").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} occurence {occurenceId} updated", cancellationToken).ConfigureAwait(false);
 
 			await client.Meetings.DeleteAsync(newRecurringMeeting.Id, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} deleted").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting {newRecurringMeeting.Id} deleted", cancellationToken).ConfigureAwait(false);
 
 			// Recurring meeting with no fixed time
 			var newRecurringNoFixTimeMeeting = await client.Meetings.CreateRecurringMeetingAsync(myUser.Id, "ZoomNet Integration Testing: recurring meeting with no fixed time", "The agenda", start, duration, null, TimeZones.UTC, "p@ss!w0rd", settings, null, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting with no fixed time {newRecurringNoFixTimeMeeting.Id} created").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting with no fixed time {newRecurringNoFixTimeMeeting.Id} created", cancellationToken).ConfigureAwait(false);
 
 			await client.Meetings.DeleteAsync(newRecurringNoFixTimeMeeting.Id, null, false, false, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Recurring meeting with no fixed time {newRecurringNoFixTimeMeeting.Id} deleted").ConfigureAwait(false);
+			await log.WriteLineAsync($"Recurring meeting with no fixed time {newRecurringNoFixTimeMeeting.Id} deleted", cancellationToken).ConfigureAwait(false);
 		}
 	}
 }

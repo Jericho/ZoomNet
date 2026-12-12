@@ -647,17 +647,17 @@ namespace ZoomNet
 			return element.GetPropertyValue<T>(paths, default, true, splitChar);
 		}
 
-		internal static Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, Task<TResult>> action) => ForEachAsync(items, action, DEFAULT_DEGREE_OF_PARALLELISM);
+		internal static Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, Task<TResult>> action, CancellationToken cancellationToken) => ForEachAsync(items, action, DEFAULT_DEGREE_OF_PARALLELISM, cancellationToken);
 
-		internal static Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, int, Task<TResult>> action) => ForEachAsync(items, action, DEFAULT_DEGREE_OF_PARALLELISM);
+		internal static Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, int, Task<TResult>> action, CancellationToken cancellationToken) => ForEachAsync(items, action, DEFAULT_DEGREE_OF_PARALLELISM);
 
-		internal static async Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, Task<TResult>> action, int maxDegreeOfParalellism)
+		internal static async Task<TResult[]> ForEachAsync<T, TResult>(this IEnumerable<T> items, Func<T, Task<TResult>> action, int maxDegreeOfParalellism, CancellationToken cancellationToken)
 		{
 			var allTasks = new List<Task<TResult>>();
 			using var throttler = new SemaphoreSlim(initialCount: maxDegreeOfParalellism);
 			foreach (var item in items)
 			{
-				await throttler.WaitAsync();
+				await throttler.WaitAsync(cancellationToken);
 				allTasks.Add(
 					Task.Run(async () =>
 					{
@@ -941,12 +941,13 @@ namespace ZoomNet
 			return (!message.IsSuccessStatusCode, errorMessage, errorCode);
 		}
 
-		internal static async Task<Stream> CompressAsync(this Stream source)
+		internal static async Task<Stream> CompressAsync(this Stream source, CancellationToken cancellationToken = default)
 		{
+			const int bufferSize = 81920; // Default buffer size used by Stream.CopyToAsync(stream)
 			var compressedStream = new MemoryStream();
 			using (var gzip = new GZipStream(compressedStream, CompressionMode.Compress, true))
 			{
-				await source.CopyToAsync(gzip).ConfigureAwait(false);
+				await source.CopyToAsync(gzip, bufferSize, cancellationToken).ConfigureAwait(false);
 			}
 
 			compressedStream.Position = 0;

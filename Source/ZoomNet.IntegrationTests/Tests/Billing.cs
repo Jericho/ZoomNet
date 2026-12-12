@@ -10,7 +10,7 @@ namespace ZoomNet.IntegrationTests.Tests
 	{
 		public async Task RunAsync(User myUser, string[] myPermissions, IZoomClient client, TextWriter log, CancellationToken cancellationToken)
 		{
-			await log.WriteLineAsync("\n***** BILLING *****\n").ConfigureAwait(false);
+			await log.WriteLineAsync("\n***** BILLING *****\n", cancellationToken).ConfigureAwait(false);
 
 			// UPDATE BILLING INFO
 			// For some reason, neither of these calls work. The response from Zoom is: "Account does not exist"
@@ -19,11 +19,11 @@ namespace ZoomNet.IntegrationTests.Tests
 
 			// GET BILLING INFO
 			var billingInfo = await client.Billing.GetInfoAsync("me", cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"The billing contact is: {billingInfo.FirstName} {billingInfo.LastName}").ConfigureAwait(false);
+			await log.WriteLineAsync($"The billing contact is: {billingInfo.FirstName} {billingInfo.LastName}", cancellationToken).ConfigureAwait(false);
 
 			// GET PLAN USAGE
 			var planUsage = await client.Billing.GetPlanUsageAsync("me", cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"Your base plan type is: {planUsage.BasePlan.Type}").ConfigureAwait(false);
+			await log.WriteLineAsync($"Your base plan type is: {planUsage.BasePlan.Type}", cancellationToken).ConfigureAwait(false);
 
 			// GET INVOICES
 			var now = DateTime.UtcNow;
@@ -31,7 +31,7 @@ namespace ZoomNet.IntegrationTests.Tests
 			var to = DateOnly.FromDateTime(now);
 
 			var invoices = await client.Billing.GetInvoicesAsync("me", from, to, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"{invoices.Length} invoices were issued in the last year.").ConfigureAwait(false);
+			await log.WriteLineAsync($"{invoices.Length} invoices were issued in the last year.", cancellationToken).ConfigureAwait(false);
 		}
 	}
 }
