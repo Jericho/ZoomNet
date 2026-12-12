@@ -97,7 +97,7 @@ Setup(context =>
 	}
 
 	Information("Calculating version info...");
-	versionInfo = GitVersion(new GitVersionSettings() { OutputType = GitVersionOutput.Json, MinToolVersion = 7, HandleExitCode = false });
+	versionInfo = GitVersion(new GitVersionSettings() { OutputType = GitVersionOutput.Json, MinToolVersion = 7, HandleExitCode = exitCode => true });
 	milestone = versionInfo.MajorMinorPatch;
 
 	Information("Building version {0} of {1} ({2}, {3}) using version {4} of Cake",
@@ -188,7 +188,7 @@ Task("AppVeyor-Build_Number")
 		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.BuildServer,
 		MinToolVersion = 7,
-		HandleExitCode = false,
+		HandleExitCode = exitCode => true,
 	});
 });
 
