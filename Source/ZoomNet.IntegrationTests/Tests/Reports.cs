@@ -10,7 +10,7 @@ namespace ZoomNet.IntegrationTests.Tests
 	{
 		public async Task RunAsync(User myUser, string[] myPermissions, IZoomClient client, TextWriter log, CancellationToken cancellationToken)
 		{
-			await log.WriteLineAsync("\n***** REPORTS *****\n").ConfigureAwait(false);
+			await log.WriteLineAsync("\n***** REPORTS *****\n", cancellationToken).ConfigureAwait(false);
 
 			var now = DateTime.UtcNow;
 			var from = DateOnly.FromDateTime(now.Subtract(TimeSpan.FromDays(30)));
@@ -19,7 +19,7 @@ namespace ZoomNet.IntegrationTests.Tests
 			// GET ALL HOSTS
 			var activeHosts = await client.Reports.GetHostsAsync(from, to, ReportHostType.Active, 30, null, cancellationToken);
 			var inactiveHosts = await client.Reports.GetHostsAsync(from, to, ReportHostType.Inactive, 30, null, cancellationToken);
-			await log.WriteLineAsync($"Active Hosts: {activeHosts.Records.Length}. Inactive Hosts: {inactiveHosts.Records.Length}").ConfigureAwait(false);
+			await log.WriteLineAsync($"Active Hosts: {activeHosts.Records.Length}. Inactive Hosts: {inactiveHosts.Records.Length}", cancellationToken).ConfigureAwait(false);
 
 			// GET ALL MEETINGS
 			var pastMeetings = await client.Reports.GetMeetingsAsync(myUser.Id, from, to, ReportMeetingType.Past, 30, null, cancellationToken);
@@ -32,7 +32,7 @@ namespace ZoomNet.IntegrationTests.Tests
 				totalParticipants += paginatedParticipants.TotalRecords;
 			}
 
-			await log.WriteLineAsync($"There are {pastMeetings.Records.Length} past instances of meetings with a total of {totalParticipants} participants for this user.").ConfigureAwait(false);
+			await log.WriteLineAsync($"There are {pastMeetings.Records.Length} past instances of meetings with a total of {totalParticipants} participants for this user.", cancellationToken).ConfigureAwait(false);
 
 			// GET ALL THE WEBINARS
 			var pastWebinars = await client.Webinars.GetAllAsync(myUser.Id, 30, null, cancellationToken).ConfigureAwait(false);
@@ -44,7 +44,7 @@ namespace ZoomNet.IntegrationTests.Tests
 				totalParticipants += paginatedParticipants.TotalRecords;
 			}
 
-			await log.WriteLineAsync($"There are {pastWebinars.Records.Length} past instances of webinar with a total of {totalParticipants} participants for this user.").ConfigureAwait(false);
+			await log.WriteLineAsync($"There are {pastWebinars.Records.Length} past instances of webinar with a total of {totalParticipants} participants for this user.", cancellationToken).ConfigureAwait(false);
 		}
 	}
 }

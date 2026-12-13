@@ -165,7 +165,7 @@ namespace ZoomNet.UnitTests.Extensions
 			using var stream = new MemoryStream(Encoding.UTF8.GetBytes(requestBody));
 
 			// Act
-			var result = await parser.ParseEventWebhookAsync(stream);
+			var result = await parser.ParseEventWebhookAsync(stream, TestContext.Current.CancellationToken);
 
 			// Assert
 			result.ShouldNotBeNull();
@@ -225,7 +225,7 @@ namespace ZoomNet.UnitTests.Extensions
 			using var stream = new MemoryStream(Encoding.UTF8.GetBytes(requestBody));
 
 			// Act
-			var result = await parser.VerifyAndParseEventWebhookAsync(stream, secretToken, signature, timestamp);
+			var result = await parser.VerifyAndParseEventWebhookAsync(stream, secretToken, signature, timestamp, TestContext.Current.CancellationToken);
 
 			// Assert
 			result.ShouldNotBeNull();

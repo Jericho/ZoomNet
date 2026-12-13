@@ -11,11 +11,11 @@ namespace ZoomNet.IntegrationTests.Tests
 	{
 		public async Task RunAsync(User myUser, string[] myPermissions, IZoomClient client, TextWriter log, CancellationToken cancellationToken)
 		{
-			await log.WriteLineAsync("\n***** ROLES *****\n").ConfigureAwait(false);
+			await log.WriteLineAsync("\n***** ROLES *****\n", cancellationToken).ConfigureAwait(false);
 
 			// GET ALL THE ROLES
 			var paginatedRoles = await client.Roles.GetAllAsync(300, null, cancellationToken).ConfigureAwait(false);
-			await log.WriteLineAsync($"There are {paginatedRoles.Records.Length} roles").ConfigureAwait(false);
+			await log.WriteLineAsync($"There are {paginatedRoles.Records.Length} roles", cancellationToken).ConfigureAwait(false);
 
 			// CLEANUP PREVIOUS INTEGRATION TESTS THAT MIGHT HAVE BEEN INTERRUPTED BEFORE THEY HAD TIME TO CLEANUP AFTER THEMSELVES
 			var cleanUpTasks = paginatedRoles.Records
@@ -23,7 +23,7 @@ namespace ZoomNet.IntegrationTests.Tests
 				.Select(async oldRole =>
 				{
 					//await client.Roles.DeleteAsync(oldRole.Id, cancellationToken).ConfigureAwait(false);
-					await log.WriteLineAsync($"Role {oldRole.Id} deleted").ConfigureAwait(false);
+					await log.WriteLineAsync($"Role {oldRole.Id} deleted", cancellationToken).ConfigureAwait(false);
 					await Task.Delay(250, cancellationToken).ConfigureAwait(false);    // Brief pause to ensure Zoom has time to catch up
 				});
 			await Task.WhenAll(cleanUpTasks).ConfigureAwait(false);

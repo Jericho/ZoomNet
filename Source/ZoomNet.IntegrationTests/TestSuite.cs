@@ -41,13 +41,13 @@ namespace ZoomNet.IntegrationTests
 
 			if (FetchCurrentUserInfo)
 			{
-				await Console.Out.WriteLineAsync("Fetching user info...").ConfigureAwait(false);
+				await Console.Out.WriteLineAsync("Fetching user info...", cancellationToken).ConfigureAwait(false);
 
 				currentUser = await Client.Users.GetCurrentAsync(cancellationToken).ConfigureAwait(false);
 				currentUserPermissions = await Client.Users.GetCurrentPermissionsAsync(cancellationToken).ConfigureAwait(false);
 				Array.Sort(currentUserPermissions); // Sort permissions alphabetically for convenience
 
-				await Console.Out.WriteLineAsync("User info fetched.").ConfigureAwait(false);
+				await Console.Out.WriteLineAsync("User info fetched.", cancellationToken).ConfigureAwait(false);
 			}
 
 			// Execute the async tests in parallel (with max degree of parallelism)
@@ -76,13 +76,13 @@ namespace ZoomNet.IntegrationTests
 					}
 					catch (OperationCanceledException)
 					{
-						await log.WriteLineAsync($"-----> TASK CANCELLED").ConfigureAwait(false);
+						await log.WriteLineAsync($"-----> TASK CANCELLED", CancellationToken.None).ConfigureAwait(false);
 						return (TestName: testType.Name, ResultCode: ResultCodes.Cancelled, Message: TASK_CANCELLED);
 					}
 					catch (Exception e)
 					{
 						var exceptionMessage = e.GetBaseException().Message;
-						await log.WriteLineAsync($"-----> AN EXCEPTION OCCURRED: {exceptionMessage}").ConfigureAwait(false);
+						await log.WriteLineAsync($"-----> AN EXCEPTION OCCURRED: {exceptionMessage}", CancellationToken.None).ConfigureAwait(false);
 						return (TestName: testType.Name, ResultCode: ResultCodes.Exception, Message: exceptionMessage);
 					}
 					finally
@@ -93,23 +93,25 @@ namespace ZoomNet.IntegrationTests
 							Console.Out.WriteLine(log.ToString());
 						}
 					}
-				}, MAX_ZOOM_API_CONCURRENCY)
+				},
+				MAX_ZOOM_API_CONCURRENCY,
+				cancellationToken)
 			.ConfigureAwait(false);
 
 			// Display summary
 			var summary = new StringWriter();
-			await summary.WriteLineAsync("\n\n**************************************************").ConfigureAwait(false);
-			await summary.WriteLineAsync("******************** SUMMARY *********************").ConfigureAwait(false);
-			await summary.WriteLineAsync("**************************************************").ConfigureAwait(false);
+			await summary.WriteLineAsync("\n\n**************************************************", CancellationToken.None).ConfigureAwait(false);
+			await summary.WriteLineAsync("******************** SUMMARY *********************", CancellationToken.None).ConfigureAwait(false);
+			await summary.WriteLineAsync("**************************************************", CancellationToken.None).ConfigureAwait(false);
 
 			var nameMaxLength = Math.Min(results.Max(r => r.TestName.Length), TEST_NAME_MAX_LENGTH);
 			foreach (var (TestName, ResultCode, Message) in results.OrderBy(r => r.TestName).ToArray())
 			{
-				await summary.WriteLineAsync($"{TestName.ToExactLength(nameMaxLength)} : {Message}").ConfigureAwait(false);
+				await summary.WriteLineAsync($"{TestName.ToExactLength(nameMaxLength)} : {Message}", CancellationToken.None).ConfigureAwait(false);
 			}
 
-			await summary.WriteLineAsync("**************************************************").ConfigureAwait(false);
-			await Console.Out.WriteLineAsync(summary.ToString()).ConfigureAwait(false);
+			await summary.WriteLineAsync("**************************************************", CancellationToken.None).ConfigureAwait(false);
+			await Console.Out.WriteLineAsync(summary.ToString(), CancellationToken.None).ConfigureAwait(false);
 
 			// Return code indicating success/failure
 			var resultCode = ResultCodes.Success;
