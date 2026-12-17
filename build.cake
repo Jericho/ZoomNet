@@ -66,6 +66,10 @@ Task("AppVeyor-Build_Number")
 	{
 		Information("Failed to execute GITVERSION.");
 		Information("Exception: {0}", ex.Message);
+		if (ex.InnerException != null)
+		{
+			Information("Inner Exception: {0}", ex.InnerException.Message);
+		}
 	}
 
 /*
