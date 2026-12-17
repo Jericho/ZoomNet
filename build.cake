@@ -120,27 +120,36 @@ static List<string> ExecuteCommand(this ICakeContext context, FilePath exe, stri
 
 static List<string> ExecuteCommand(this ICakeContext context, FilePath exe, ProcessArgumentBuilder argsBuilder, bool captureStandardOutput = false, Verbosity verbosity = Verbosity.Diagnostic)
 {
-	using (context.GetDisposableVerbosity(verbosity))
+	try
 	{
-		var processResult = context.StartProcess(
-			exe,
-			new ProcessSettings()
-			{
-				Arguments = argsBuilder,
-				RedirectStandardOutput = captureStandardOutput,
-				RedirectStandardError= true
-			},
-			out var redirectedOutput,
-			out var redirectedError
-		);
-		
-		if (processResult != 0 || redirectedError.Count() > 0)
+		using (context.GetDisposableVerbosity(verbosity))
 		{
-			var errorMsg = string.Join(Environment.NewLine, redirectedError.Where(s => !string.IsNullOrWhiteSpace(s)));
-			var innerException = !string.IsNullOrEmpty(errorMsg) ? new Exception(errorMsg) : null;
-			throw new Exception($"{exe} did not complete successfully. Result code: {processResult}", innerException);
+			var processResult = context.StartProcess(
+				exe,
+				new ProcessSettings()
+				{
+					Arguments = argsBuilder,
+					RedirectStandardOutput = captureStandardOutput,
+					RedirectStandardError= true
+				},
+				out var redirectedOutput,
+				out var redirectedError
+			);
+			
+			if (processResult != 0 || redirectedError.Count() > 0)
+			{
+				var errorMsg = string.Join(Environment.NewLine, redirectedError.Where(s => !string.IsNullOrWhiteSpace(s)));
+				var innerException = !string.IsNullOrEmpty(errorMsg) ? new Exception(errorMsg) : null;
+				throw new Exception($"{exe} did not complete successfully. Result code: {processResult}", innerException);
+			}
+			
+			return (redirectedOutput ?? Array.Empty<string>()).ToList();
 		}
-		
-		return (redirectedOutput ?? Array.Empty<string>()).ToList();
+	}
+	catch (Exception ex)
+	{
+		Information("Failed to execute command: {0} {1}", exe, argsBuilder);
+		Information("Exception: {0}", ex.Message);
+		return new List<string>();
 	}
 }
