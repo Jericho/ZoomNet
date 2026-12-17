@@ -25,6 +25,9 @@ after_build:
 # Tests
 test: off
 
+on_finish:
+  - ps: .\build.ps1 build.cake --target=Upload-AppVeyor-Artifacts
+  
 # Branches to build
 branches:
   only:
