@@ -64,7 +64,7 @@ Task("AppVeyor-Build_Number")
 	}
 	catch (Exception ex)
 	{
-		Information("Failed to execute command: {0} {1}", exe, argsBuilder);
+		Information("Failed to execute GITVERSION.");
 		Information("Exception: {0}", ex.Message);
 	}
 
