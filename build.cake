@@ -1,5 +1,5 @@
 // Install tools.
-#tool dotnet:?package=GitVersion.Tool&version=6.8.2
+#tool dotnet:?package=GitVersion.Tool&version=7.0.2
 #tool nuget:?package=GitReleaseManager&version=0.20.0
 #tool nuget:?package=ReportGenerator&version=5.6.3
 #tool nuget:?package=xunit.runner.console&version=2.9.3
@@ -97,7 +97,7 @@ Setup(context =>
 	}
 
 	Information("Calculating version info...");
-	versionInfo = GitVersion(new GitVersionSettings() { OutputType = GitVersionOutput.Json, MinToolVersion = 6 });
+	versionInfo = GitVersion(new GitVersionSettings() { OutputType = GitVersionOutput.Json, LogFilePath = $"{outputDir}gitversion.log", MinToolVersion = 7 });
 	milestone = versionInfo.MajorMinorPatch;
 
 	Information("Building version {0} of {1} ({2}, {3}) using version {4} of Cake",
@@ -187,7 +187,9 @@ Task("AppVeyor-Build_Number")
 	{
 		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.BuildServer,
-		MinToolVersion = 6,
+		Verbosity = GitVersionVerbosity.Quiet,
+		LogFilePath = $"{outputDir}gitversion.BuildServer.log",
+		MinToolVersion = 7,
 	});
 });
 
