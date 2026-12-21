@@ -97,7 +97,13 @@ Setup(context =>
 	}
 
 	Information("Calculating version info...");
-	versionInfo = GitVersion(new GitVersionSettings() { OutputType = GitVersionOutput.Json, LogFilePath = $"{outputDir}gitversion.log", MinToolVersion = 7 });
+	versionInfo = GitVersion(new GitVersionSettings()
+	{
+		OutputType = GitVersionOutput.Json,
+		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.log")).FullPath,
+		MinToolVersion = 7
+	});
+
 	milestone = versionInfo.MajorMinorPatch;
 
 	Information("Building version {0} of {1} ({2}, {3}) using version {4} of Cake",
@@ -188,7 +194,7 @@ Task("AppVeyor-Build_Number")
 		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.BuildServer,
 		Verbosity = GitVersionVerbosity.Quiet,
-		LogFilePath = $"{outputDir}gitversion.BuildServer.log",
+		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.BuildServer.log")).FullPath,
 		MinToolVersion = 7,
 	});
 });
