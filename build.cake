@@ -97,13 +97,15 @@ Setup(context =>
 	}
 
 	Information("Calculating version info...");
+	if (!DirectoryExists(outputDir)) CreateDirectory(outputDir);
 	versionInfo = GitVersion(new GitVersionSettings()
 	{
+		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.Json,
-		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.log")).FullPath,
-		MinToolVersion = 7
+		Verbosity = GitVersionVerbosity.Diagnostic,
+		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.json.log")).FullPath,
+		MinToolVersion = 7,
 	});
-
 	milestone = versionInfo.MajorMinorPatch;
 
 	Information("Building version {0} of {1} ({2}, {3}) using version {4} of Cake",
@@ -210,7 +212,7 @@ Task("Clean")
 
 	// Clean previous artifacts
 	Information("Cleaning {0}", outputDir);
-	if (DirectoryExists(outputDir)) CleanDirectories(MakeAbsolute(Directory(outputDir)).FullPath);
+	if (DirectoryExists(outputDir)) SafeCleanDirectory(outputDir, true);
 	else CreateDirectory(outputDir);
 
 	// Create folder for code coverage report
@@ -619,5 +621,49 @@ static void UpdateProjectTarget(this ICakeContext context, string path, string d
 		context.Information("Updating TFM in: {0}", projectFile.ToString());
 		if (context.XmlPeek(projectFile, "/Project/PropertyGroup/TargetFramework", peekSettings) != null) context.XmlPoke(projectFile, "/Project/PropertyGroup/TargetFramework", desiredTarget);
 		if (context.XmlPeek(projectFile, "/Project/PropertyGroup/TargetFrameworks", peekSettings) != null) context.XmlPoke(projectFile, "/Project/PropertyGroup/TargetFrameworks", desiredTarget);
+	}
+}
+
+// Clean previous artifacts and make sure to preserve the content
+// of folders that are used as cache (such as "packages", "analysis"
+// and "archives"). Do not use Cake's "CleanDirectories" alias because
+// there is no way to exclude a sub folder which prevents us from
+// exluding the subfolders we want to preserve.
+// Also preserve GitVersion log file.
+void SafeCleanDirectory(string directoryPath, bool deleteFiles)
+{
+	foreach (var directory in System.IO.Directory.EnumerateDirectories(directoryPath))
+	{
+		// Check if this folder is used for caching purposes
+		if (directory.EndsWith("packages") || directory.EndsWith("analysis") || directory.EndsWith("archives"))
+		{
+			Information(" -> Skipping {0}", directory);
+		}
+		else
+		{
+			Information(" -> Cleaning {0}", directory);
+
+			// Delete files in this folder
+			if (deleteFiles) 
+			{
+				foreach (var file in System.IO.Directory.EnumerateFileSystemEntries(directory))
+				{
+					// Preserve GitVersion log files
+					if (file != "gitversion.json.log" && file != "gitversion.buildserver.log")
+					{
+						DeleteFile(file);
+					}
+				}
+			}
+
+			// Clean the subfolders
+			SafeCleanDirectory(directory, true);
+
+			// Delete this folder if it's empty
+			if (!System.IO.Directory.EnumerateFileSystemEntries(directory).Any())
+			{
+				System.IO.Directory.Delete(directory, false);
+			}
+		}
 	}
 }
