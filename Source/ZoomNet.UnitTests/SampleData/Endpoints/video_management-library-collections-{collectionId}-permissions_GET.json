@@ -1,0 +1,11 @@
+{
+  "next_page_token": "yqT59YnBSHqvDdNnkeHQsA",
+  "permissions": [
+    {
+      "user_id": "IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2",
+      "email": "jchill@example.com",
+      "display_name": "Jill Chill",
+      "role": "VIEWER"
+    }
+  ]
+}

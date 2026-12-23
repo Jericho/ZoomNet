@@ -1,0 +1,18 @@
+{
+  "event": "contact_center.engagement_conversation_summary_updated",
+  "event_ts": 1793253900000,
+  "payload": {
+    "account_id": "D8cJuqWVQ623CI4Q8yQK0Q",
+    "object": {
+      "summary_id": "W_VATTk_Q5aW6z5rZtBxAQ",
+      "engagement_id": "u154t5-ASlK83fZb1YWqgw",
+      "modified_by": "IGTRVt3gQ2i-WjoUIjeZxw",
+      "updates": {
+        "content": "The customer requested a password reset. The agent verified the customer, resolved the issue, and confirmed successful sign-in."
+      },
+      "date_time_ms": "2026-10-29T06:05:00.000Z",
+      "division_id": "kV9aR7Jt2QmEXfBcUz4LpA",
+      "division_name": "EMEA Operations"
+    }
+  }
+}

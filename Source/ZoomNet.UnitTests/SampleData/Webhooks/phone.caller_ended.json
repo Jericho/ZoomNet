@@ -4,6 +4,7 @@
     "account_id": "TQTvjT52Tmi_wrhASNNOEw",
     "object": {
       "call_id": "6997939173429971528",
+      "call_correlation_id": "20261106z52uETasA54pFR8uw17",
       "caller": {
         "extension_id": "52OdSKGSSS-EOyJwQncFvA",
         "extension_type": "user",
@@ -22,7 +23,9 @@
         "connection_type": "voip"
       },
       "ringing_start_time": "2021-08-19T00:58:02Z",
-      "call_end_time": "2021-08-19T00:59:11Z"
+      "connected_start_time": "2021-08-19T00:58:22Z",
+      "call_end_time": "2021-08-19T00:59:11Z",
+      "handup_result": "Call connected"
     }
   },
   "event_ts": 1629334764287

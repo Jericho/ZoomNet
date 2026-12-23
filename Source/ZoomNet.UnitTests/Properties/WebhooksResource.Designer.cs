@@ -905,6 +905,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TEODL21kRmehjRceRnyYqw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;session_id&quot;: &quot;4567UVWxYZABCdEfGhiJkl==&quot;,
+        ///      &quot;session_pin&quot;: &quot;987536&quot;,
         ///      &quot;start_url&quot;: &quot;https://sample.zoom.us&quot;,
         ///      &quot;user_id&quot;: &quot;YZ8uRj9zRf2yY5cshmzrTA&quot;,
         ///      &quot;user_name&quot;: &quot;exampleuser&quot;,
@@ -928,6 +929,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TEODL21kRmehjRceRnyYqw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;session_id&quot;: &quot;4567UVWxYZABCdEfGhiJkl==&quot;,
+        ///      &quot;session_pin&quot;: &quot;987536&quot;,
         ///      &quot;user_connection_id&quot;: &quot;Nlg8wgA0TFe3jT87CjQZqg&quot;,
         ///      &quot;user_id&quot;: &quot;YZ8uRj9zRf2yY5cshmzrTA&quot;,
         ///      &quot;user_name&quot;: &quot;exampleuser&quot;,
@@ -951,6 +953,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TEODL21kRmehjRceRnyYqw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;session_id&quot;: &quot;4567UVWxYZABCdEfGhiJkl==&quot;,
+        ///      &quot;session_pin&quot;: &quot;987536&quot;,
         ///      &quot;user_connection_id&quot;: &quot;Nlg8wgA0TFe3jT87CjQZqg&quot;,
         ///      &quot;user_id&quot;: &quot;YZ8uRj9zRf2yY5cshmzrTA&quot;,
         ///      &quot;user_name&quot;: &quot;exampleuser&quot;,
@@ -1655,6 +1658,70 @@ namespace ZoomNet.UnitTests.Properties {
         internal static string contact_center_engagement_consumer_sent_message {
             get {
                 return ResourceManager.GetString("contact_center_engagement_consumer_sent_message", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;event&quot;: &quot;contact_center.engagement_connected&quot;,
+        ///  &quot;event_ts&quot;: 1627906944384,
+        ///  &quot;payload&quot;: {
+        ///    &quot;account_id&quot;: &quot;D8cJuqWVQ623CI4Q8yQK0Q&quot;,
+        ///    &quot;object&quot;: {
+        ///      &quot;engagement_id&quot;: &quot;u154t5-ASlK83fZb1YWqgw&quot;,
+        ///      &quot;engagement_direction&quot;: &quot;inbound&quot;,
+        ///      &quot;channel&quot;: &quot;voice&quot;,
+        ///      &quot;task_id&quot;: &quot;ZWTVOICEA7FA7A4976925AA3993157A23145&quot;,
+        ///      &quot;cc_queue_id&quot;: &quot;pfxFLqzhRru8sDoiRUUm4w&quot;,
+        ///      &quot;queue_name&quot;: &quot;My Queue&quot;,
+        ///      &quot;flow_id&quot;: &quot;tTV13hASkuCWHfIqdlTxq&quot;,
+        ///      &quot;flow_name&quot;: &quot;My Flow&quot;,
+        ///      &quot;consumer_nu [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string contact_center_engagement_consumer_user_connected {
+            get {
+                return ResourceManager.GetString("contact_center_engagement_consumer_user_connected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;event&quot;: &quot;contact_center.engagement_conversation_summary_created&quot;,
+        ///  &quot;event_ts&quot;: 1793253600000,
+        ///  &quot;payload&quot;: {
+        ///    &quot;account_id&quot;: &quot;D8cJuqWVQ623CI4Q8yQK0Q&quot;,
+        ///    &quot;object&quot;: {
+        ///      &quot;summary_id&quot;: &quot;W_VATTk_Q5aW6z5rZtBxAQ&quot;,
+        ///      &quot;engagement_id&quot;: &quot;u154t5-ASlK83fZb1YWqgw&quot;,
+        ///      &quot;user_id&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///      &quot;type&quot;: &quot;on_demand&quot;,
+        ///      &quot;content&quot;: &quot;The customer requested a password reset. The agent verified the customer and provided reset instructions.&quot;,
+        ///      &quot;date_time_ms&quot;: &quot;2026-10-29T0 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string contact_center_engagement_conversation_summary_created {
+            get {
+                return ResourceManager.GetString("contact_center_engagement_conversation_summary_created", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {
+        ///  &quot;event&quot;: &quot;contact_center.engagement_conversation_summary_updated&quot;,
+        ///  &quot;event_ts&quot;: 1793253900000,
+        ///  &quot;payload&quot;: {
+        ///    &quot;account_id&quot;: &quot;D8cJuqWVQ623CI4Q8yQK0Q&quot;,
+        ///    &quot;object&quot;: {
+        ///      &quot;summary_id&quot;: &quot;W_VATTk_Q5aW6z5rZtBxAQ&quot;,
+        ///      &quot;engagement_id&quot;: &quot;u154t5-ASlK83fZb1YWqgw&quot;,
+        ///      &quot;modified_by&quot;: &quot;IGTRVt3gQ2i-WjoUIjeZxw&quot;,
+        ///      &quot;updates&quot;: {
+        ///        &quot;content&quot;: &quot;The customer requested a password reset. The agent verified the customer, resolved the issue, and confirmed successful sign-in.&quot;
+        ///      },
+        ///       [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string contact_center_engagement_conversation_summary_updated {
+            get {
+                return ResourceManager.GetString("contact_center_engagement_conversation_summary_updated", resourceCulture);
             }
         }
         
@@ -7254,6 +7321,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
         ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
@@ -7261,10 +7329,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 6666
         ///      },
         ///      &quot;transfer_phone_number&quot;: &quot;+12055432724&quot;,
-        ///      &quot;date_time&quot;: &quot;2021-07-20T05:38:04Z&quot;
-        ///    }
-        ///  }
-        ///}.
+        ///      &quot;date_ [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_blind_transfer_initiated {
             get {
@@ -7475,6 +7540,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6998252113337041462&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;b21dee06-ddaa-4578-ab90-1dd6e50ea4ba&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;phone_number&quot;: &quot;+12092592844&quot;,
@@ -7483,9 +7549,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;callee&quot;: {
         ///        &quot;extension_number&quot;: 1002,
         ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
-        ///        &quot;user_id&quot;: &quot;DnEopNmXQEGU2uvvzjgojw&quot;,
-        ///        &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
-        ///   [rest of string was truncated]&quot;;.
+        ///        &quot;user_id&quot;: &quot;DnEopNmXQEG [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_answered {
             get {
@@ -7504,10 +7568,9 @@ namespace ZoomNet.UnitTests.Properties {
         ///          &quot;call_element_id&quot;: &quot;20231008-48c1dfd4-91ce-4df5-8495-7c9e33d10869&quot;,
         ///          &quot;call_history_uuid&quot;: &quot;20231008-1ac1df2a-912e-d125-8a15-1a1233d10f1a&quot;,
         ///          &quot;call_id&quot;: &quot;7018317023722949162&quot;,
+        ///          &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///          &quot;group_id&quot;: &quot;_sj190JDFasa19321_adA7&quot;,
-        ///          &quot;connect_type&quot;: &quot;internal&quot;,
-        ///          &quot;call_type&quot;: &quot;general&quot;,
-        ///          &quot;dire [rest of string was truncated]&quot;;.
+        ///          &quot;connect_type&quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_call_element_completed {
             get {
@@ -7569,6 +7632,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6998252113337041462&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;b21dee06-ddaa-4578-ab90-1dd6e50ea4ba&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;phone_number&quot;: &quot;+12092592844&quot;,
@@ -7577,9 +7641,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;callee&quot;: {
         ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
         ///        &quot;extension_type&quot;: &quot;user&quot;,
-        ///        &quot;extension_number&quot;: 1002,
-        ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
-        ///        &quot; [rest of string was truncated]&quot;;.
+        ///        &quot;extension_numbe [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_ended {
             get {
@@ -7645,6 +7707,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6998252731812285292&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;768efc81-4d27-4d05-ac27-768579b090d4&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;phone_number&quot;: &quot;+12092592844&quot;,
@@ -7653,9 +7716,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;callee&quot;: {
         ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
         ///        &quot;extension_type&quot;: &quot;callQueue&quot;,
-        ///        &quot;extension_number&quot;: 1002,
-        ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
-        ///    [rest of string was truncated]&quot;;.
+        ///        &quot;extension [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_missed {
             get {
@@ -7721,6 +7782,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6998308781135528785&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;7bfb20d5-8e50-43b5-b078-b3a5f5972b55&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;extension_type&quot;: &quot;user&quot;,
@@ -7729,9 +7791,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;device_type&quot;: &quot;Windows_Client(5.7.5.939)&quot;,
         ///        &quot;connection_type&quot;: &quot;voip&quot;
         ///      },
-        ///      &quot;callee&quot;: {
-        ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
-        ///   [rest of string was truncated]&quot;;.
+        ///      &quot;call [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_rejected {
             get {
@@ -7746,6 +7806,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6998252113337041462&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;phone_number&quot;: &quot;+12092592844&quot;,
         ///        &quot;connection_type&quot;: &quot;voip&quot;
@@ -7755,8 +7816,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 1002,
         ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
         ///        &quot;user_id&quot;: &quot;DnEopNmXQEGU2uvvzjgojw&quot;,
-        ///        &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
-        ///        &quot;device_type&quot;: &quot;MAC_C [rest of string was truncated]&quot;;.
+        ///        &quot;tim [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_callee_ringing {
             get {
@@ -7827,10 +7887,9 @@ namespace ZoomNet.UnitTests.Properties {
         ///          &quot;call_element_id&quot;: &quot;20231008-48c1dfd4-91ce-4df5-8495-7c9e33d10869&quot;,
         ///          &quot;call_history_uuid&quot;: &quot;20231008-1ac1df2a-912e-d125-8a15-1a1233d10f1a&quot;,
         ///          &quot;call_id&quot;: &quot;7018317023722949162&quot;,
+        ///          &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///          &quot;group_id&quot;: &quot;_sj190JDFasa19321_adA7&quot;,
-        ///          &quot;connect_type&quot;: &quot;internal&quot;,
-        ///          &quot;call_type&quot;: &quot;general&quot;,
-        ///          &quot;dire [rest of string was truncated]&quot;;.
+        ///          &quot;connect_type&quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_caller_call_element_completed {
             get {
@@ -7892,6 +7951,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6997939173429971528&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;1df42be1-8420-4396-9e78-0a7ee7bc5aab&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
@@ -7899,8 +7959,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 1002,
         ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
         ///        &quot;user_id&quot;: &quot;DnEopNmXQEGU2uvvzjgojw&quot;,
-        ///        &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
-        ///        &quot;device_type [rest of string was truncated]&quot;;.
+        ///    [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_caller_connected {
             get {
@@ -7915,6 +7974,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6997939173429971528&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
         ///        &quot;extension_type&quot;: &quot;user&quot;,
@@ -7922,8 +7982,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
         ///        &quot;user_id&quot;: &quot;DnEopNmXQEGU2uvvzjgojw&quot;,
         ///        &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
-        ///        &quot;device_type&quot;: &quot;MAC_Client(5.7.5.1123)&quot;,
-        ///        &quot;device_id&quot;: &quot;f7aLLSmqRpiWP [rest of string was truncated]&quot;;.
+        ///        &quot;device_type&quot;: &quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_caller_ended {
             get {
@@ -8015,6 +8074,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;account_id&quot;: &quot;TQTvjT52Tmi_wrhASNNOEw&quot;,
         ///    &quot;object&quot;: {
         ///      &quot;call_id&quot;: &quot;6997939173429971528&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;channel_id&quot;: &quot;1df42be1-8420-4396-9e78-0a7ee7bc5aab&quot;,
         ///      &quot;caller&quot;: {
         ///        &quot;extension_id&quot;: &quot;52OdSKGSSS-EOyJwQncFvA&quot;,
@@ -8022,8 +8082,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 1002,
         ///        &quot;phone_number&quot;: &quot;+12058945456&quot;,
         ///        &quot;user_id&quot;: &quot;DnEopNmXQEGU2uvvzjgojw&quot;,
-        ///        &quot;timezone&quot;: &quot;America/Los_Angeles&quot;,
-        ///        &quot;device_type&quot;: [rest of string was truncated]&quot;;.
+        ///      [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_caller_ringing {
             get {
@@ -8440,8 +8499,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;date_time&quot;: &quot;2021-06-09T06:09:24Z&quot;,
         ///      &quot;recording_type&quot;: &quot;OnDemand&quot;,
         ///      &quot;call_id&quot;: &quot;6971672158469969953&quot;,
-        ///      &quot;channel_id&quot;: &quot;5c01a45b-53a8-4773-b244-beb670c13357&quot;,
-        ///      &quot;sip_id [rest of string was truncated]&quot;;.
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
+        ///      &quot;channe [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_recording_failed {
             get {
@@ -8464,10 +8523,9 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;date_time&quot;: &quot;2021-06-09T06:09:24Z&quot;,
         ///      &quot;recording_type&quot;: &quot;OnDemand&quot;,
         ///      &quot;call_id&quot;: &quot;6971672158469969953&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
-        ///        &quot;type&quot;: &quot;user&quot;,
-        ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
-        ///      [rest of string was truncated]&quot;;.
+        ///        [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_recording_paused {
             get {
@@ -8513,10 +8571,9 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;date_time&quot;: &quot;2021-06-09T06:09:24Z&quot;,
         ///      &quot;recording_type&quot;: &quot;OnDemand&quot;,
         ///      &quot;call_id&quot;: &quot;6971672158469969953&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
-        ///        &quot;type&quot;: &quot;user&quot;,
-        ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
-        ///     [rest of string was truncated]&quot;;.
+        ///       [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_recording_resumed {
             get {
@@ -8539,8 +8596,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;date_time&quot;: &quot;2021-06-09T06:09:24Z&quot;,
         ///      &quot;recording_type&quot;: &quot;OnDemand&quot;,
         ///      &quot;call_id&quot;: &quot;6971672158469969953&quot;,
-        ///      &quot;channel_id&quot;: &quot;5c01a45b-53a8-4773-b244-beb670c13357&quot;,
-        ///      &quot;sip_id&quot;: &quot;VeSbXj3 [rest of string was truncated]&quot;;.
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
+        ///      &quot;channel_id&quot;: &quot;5c0 [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_recording_started {
             get {
@@ -8563,8 +8620,8 @@ namespace ZoomNet.UnitTests.Properties {
         ///      &quot;date_time&quot;: &quot;2021-06-09T06:09:24Z&quot;,
         ///      &quot;recording_type&quot;: &quot;OnDemand&quot;,
         ///      &quot;call_id&quot;: &quot;6971672158469969953&quot;,
-        ///      &quot;channel_id&quot;: &quot;5c01a45b-53a8-4773-b244-beb670c13357&quot;,
-        ///      &quot;sip_id&quot;: &quot;VeSbXj3 [rest of string was truncated]&quot;;.
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
+        ///      &quot;channel_id&quot;: &quot;5c0 [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_recording_stopped {
             get {
@@ -8805,6 +8862,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
         ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
@@ -8812,10 +8870,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 6666
         ///      },
         ///      &quot;transfer_phone_number&quot;: &quot;+12055432724&quot;,
-        ///      &quot;date_time&quot;: &quot;2021-07-20T05:38:04Z&quot;
-        ///    }
-        ///  }
-        ///}.
+        /// [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_transfer_call_to_voicemail_initiated {
             get {
@@ -8832,6 +8887,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
         ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
@@ -8840,8 +8896,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///      },
         ///      &quot;recipient&quot;: {
         ///        &quot;extension_number&quot;: 1001020,
-        ///        &quot;phone_number&quot;: &quot;+12192818492&quot;,
-        ///        &quot;name&quot;: &quot;Jane Sm [rest of string was truncated]&quot;;.
+        ///     [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_transfer_recipient_updated {
             get {
@@ -8965,6 +9020,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
         ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
@@ -8991,6 +9047,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;transfer_phone_number&quot;: &quot;+12055432724&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
@@ -8998,10 +9055,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;name&quot;: &quot;usersubsetting0001&quot;,
         ///        &quot;extension_number&quot;: 6666
         ///      },
-        ///      &quot;date_time&quot;: &quot;2021-07-20T05:38:04Z&quot;
-        ///    }
-        ///  }
-        ///}.
+        ///      &quot;date_t [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_warm_transfer_completed {
             get {
@@ -9018,6 +9072,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;object&quot;: {
         ///      &quot;failure_reason&quot;: &quot;&quot;,
         ///      &quot;call_id&quot;: &quot;6986878782238080581&quot;,
+        ///      &quot;call_correlation_id&quot;: &quot;20261106z52uETasA54pFR8uw17&quot;,
         ///      &quot;owner&quot;: {
         ///        &quot;type&quot;: &quot;user&quot;,
         ///        &quot;id&quot;: &quot;z8yCxjabcdEFGHfp8uQ&quot;,
@@ -9025,8 +9080,7 @@ namespace ZoomNet.UnitTests.Properties {
         ///        &quot;extension_number&quot;: 6666
         ///      },
         ///      &quot;transfer_phone_number&quot;: &quot;+12055432724&quot;,
-        ///      &quot;transfer_call_id&quot;: &quot;6986878782238080584&quot;,
-        ///      &quot;date_time&quot;: &quot;2021 [rest of string was truncated]&quot;;.
+        ///      &quot;transf [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string phone_warm_transfer_initiated {
             get {

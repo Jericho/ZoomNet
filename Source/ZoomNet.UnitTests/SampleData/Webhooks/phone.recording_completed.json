@@ -17,7 +17,7 @@
           "callee_name": "Callee Name",
           "callee_did_number": "+15104381494",
           "duration": 43,
-          "download_url": "https://some.url.com",
+          "download_url": "https://zoom.us/v2/phone/recording/download/the-file-id-of-the-recording",
           "direction": "outbound",
           "date_time": "2021-06-09T06:09:24Z",
           "recording_type": "OnDemand",

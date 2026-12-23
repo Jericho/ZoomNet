@@ -17,7 +17,9 @@
       "reservation_book_time": "2025-03-15T14:00:00Z",
       "assets": "Monitor, Keyboard",
       "capacity": "1",
-      "neighborhood_group": "Zone A"
+      "neighborhood_group": "Zone A",
+      "reservation_id": "ebrg2b87a6uu9c678qhvsiahsc",
+      "user_id": "KDcuGIm1QgePTO8WbOqwIQ"
     }
   ]
 }

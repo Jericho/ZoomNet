@@ -44,7 +44,8 @@
     "alternative_host_update_polls": true,
     "alternative_host_manage_meeting_summary": true,
     "alternative_host_manage_cloud_recording": false,
-    "approval_type": 0,
+    "approval_type": 2,
+    "host_email_notification": true,
     "approved_or_denied_countries_or_regions": {
       "approved_list": [
         "CX"
@@ -164,6 +165,7 @@
       "who_goes_to_waiting_room": "everyone"
     },
     "watermark": false,
+    "add_audio_watermark": false,
     "host_save_video_order": true,
     "internal_meeting": false,
     "meeting_invitees": [
@@ -173,8 +175,6 @@
     ],
     "continuous_meeting_chat": {
       "enable": true,
-      "auto_add_invited_external_users": true,
-      "auto_add_meeting_participants": true,
       "channel_id": "cabc1234567defghijkl01234"
     },
     "participant_focused_meeting": false,

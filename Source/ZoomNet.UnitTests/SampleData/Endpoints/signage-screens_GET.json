@@ -1,0 +1,17 @@
+{
+  "next_page_token": "At6eWnFZ1FB3arCXnRxqHLXKhbDW18yz2i2",
+  "page_size": 30,
+  "total_records": 20,
+  "screens": [
+    {
+      "screen_id": "xJ2pQ7mTR1aWc9LdE5nHgA",
+      "screen_name": "Lobby Display",
+      "location_id": "ZxKq3b9TQa2mYw7LdE5nHgA",
+      "license_type": 2,
+      "tags": [
+        "lobby",
+        "floor-1"
+      ]
+    }
+  ]
+}

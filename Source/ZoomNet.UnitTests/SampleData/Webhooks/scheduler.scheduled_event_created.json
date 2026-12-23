@@ -57,6 +57,7 @@
         "start_date_time": "2023-12-21T16:00:00Z",
         "status": "confirmed",
         "summary": "30 minute meeting",
+        "scheduled_event_title": "30 minute meeting (John Doe)",
         "updated": "2023-12-21T06:19:28.309Z",
         "created": "2023-12-21T06:18:28.309Z",
         "meeting_notes": "meeting notes",
