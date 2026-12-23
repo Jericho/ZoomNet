@@ -146,5 +146,14 @@
         }
       ]
     }
+  ],
+  "tags": [
+    {
+      "tag_id": "5j4GNtOiTbSb9NmC5Kvgqg",
+      "tag_name": "Product enablement",
+      "selected_variants": [
+        "Support escalation"
+      ]
+    }
   ]
 }

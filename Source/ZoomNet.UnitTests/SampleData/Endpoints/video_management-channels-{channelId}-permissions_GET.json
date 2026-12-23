@@ -5,9 +5,10 @@
     {
       "user_id": "IAfJX3jsOLW7w3dokmFl84zOa0MAVGyMEB2",
       "chat_channel_id": "dc1731cf94a842bfb43e8b0fe13d2a46@conference.xmppdev.zoom.us",
+      "email": "jchill@example.com",
       "display_name": "John Doe",
-      "role": "VIEWER",
-      "invite_status": "PENDING"
+      "role": "COLLABORATOR",
+      "invite_status": "ACCEPTED"
     }
   ]
 }

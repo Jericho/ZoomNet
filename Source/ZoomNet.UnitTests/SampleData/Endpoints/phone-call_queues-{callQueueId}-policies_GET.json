@@ -22,7 +22,7 @@
     "locked": false,
     "locked_by": "invalid",
     "modified": true,
-    "recording_calls": "inbound_and_outbound",
+    "recording_calls": "both",
     "recording_transcription": true,
     "allow_stop_resume_recording": true,
     "disconnect_on_recording_failure": true,

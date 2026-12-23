@@ -55,8 +55,6 @@
         },
         "continuous_meeting_chat": {
           "enable": true,
-          "auto_add_invited_external_users": false,
-          "auto_add_meeting_participants": false,
           "channel_id": "cabc1234567defghijkl01234"
         },
         "auto_start_meeting_summary": true,
@@ -71,7 +69,17 @@
         "allow_participants_to_transcribe_meetings_with_my_notes": {
           "enable": true,
           "participant_scope": "organization"
-        }
+        },
+        "approval_type": 0,
+        "resources": [
+          {
+            "resource_type": "whiteboard",
+            "resource_id": "X4Hy02w3QUOdskKofgb9Jg",
+            "permission_level": "editor"
+          }
+        ],
+        "add_audio_watermark": true,
+        "host_email_notification": true
       }
     },
     "old_object": {
@@ -108,8 +116,6 @@
         },
         "continuous_meeting_chat": {
           "enable": true,
-          "auto_add_invited_external_users": true,
-          "auto_add_meeting_participants": true,
           "channel_id": "cabc1234567defghijkl01234"
         },
         "auto_start_meeting_summary": false,
@@ -117,8 +123,18 @@
         "auto_start_ai_companion_questions": false,
         "summary_template_id": "87pkpo08",
         "allow_host_control_participant_mute_state": false,
-        "prevent_screen_capture": false
-      }
+        "prevent_screen_capture": false,
+        "approval_type": 2,
+        "resources": [
+          {
+            "resource_type": "canvas",
+            "resource_id": "X4Hy02w3QUOdskKofgb9Jg"
+          }
+        ],
+        "add_audio_watermark": false
+      },
+      "uuid": "4444AAAiAAAAAiAiAiiAii==",
+      "host_id": "x1yCzABCDEfg23HiJKl4mN"
     },
     "time_stamp": 1724653728243
   }

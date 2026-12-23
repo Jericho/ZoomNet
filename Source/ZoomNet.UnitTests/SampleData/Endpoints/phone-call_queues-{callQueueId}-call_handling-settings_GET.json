@@ -81,8 +81,10 @@
         ]
       },
       "forward_phone_number": "\u002B12058945656",
-      "zoom_contact_center_number": "\u002B12058945600",
-      "zoom_contact_center_flow_name": "Sales Inbound Flow",
+      "forward_to_zoom_contact_center": {
+        "zoom_contact_center_number": "\u002B12058945600",
+        "zoom_contact_center_flow_name": "Sales Inbound Flow"
+      },
       "message_greeting": {
         "audio_id": "yCT14TwySDGVUypVlKNEyA",
         "audio_name": "message.mp3"

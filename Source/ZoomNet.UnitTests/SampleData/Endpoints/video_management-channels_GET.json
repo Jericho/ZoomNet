@@ -7,9 +7,13 @@
       "name": "FoodieFlicks",
       "description": "A cinematic journey through the world of cuisine!.",
       "owner_id": "abc9Dllddp39dagjLj9j",
-      "status": "PUBLISH",
+      "audience_type": "INTERNAL",
+      "status": "DRAFT",
+      "tags": [
+        "Onboarding"
+      ],
       "categories": [
-        "Education"
+        null
       ]
     }
   ]

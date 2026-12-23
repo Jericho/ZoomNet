@@ -15,7 +15,7 @@
           "callee_number_type": 1,
           "callee_name": "Callee Name",
           "duration": 43,
-          "transcript_download_url": "https://some.url.com",
+          "transcript_download_url": "https://zoom.us/v2/phone/recording_transcript/download/the-id-of-the-recording",
           "direction": "outbound",
           "date_time": "2021-06-09T06:09:24Z",
           "recording_type": "OnDemand",

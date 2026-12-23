@@ -1,0 +1,26 @@
+{
+  "executive": {
+    "user_id": "E8-XliWGT-a7tlKPOnrevw",
+    "display_name": "Joan Dev",
+    "extension_number": 11407,
+    "extension_type": "user"
+  },
+  "assistants": [
+    {
+      "user_id": "asst_4JkN3sQ8fT2w",
+      "display_name": "Alex Morgan",
+      "extension_number": 11408,
+      "extension_type": "user"
+    },
+    {
+      "user_id": "ca_9MpR7kT2dV4x",
+      "display_name": "Reception",
+      "extension_number": 11409,
+      "extension_type": "commonArea"
+    }
+  ],
+  "privileges": [
+    "place_calls",
+    "answer_calls"
+  ]
+}

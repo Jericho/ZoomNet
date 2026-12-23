@@ -1,0 +1,17 @@
+{
+  "voicemail_greeting_enforcement_preamble_postamble": {
+    "enable": true,
+    "locked": false,
+    "play_preamble_message_before_voicemail_greeting": {
+      "enable": true,
+      "audio_id": "example_preamble_audio_id",
+      "audio_name": "Example Preamble"
+    },
+    "play_postamble_message_after_voicemail_greeting": {
+      "enable": true,
+      "audio_id": "example_postamble_audio_id",
+      "audio_name": "Example Postamble"
+    },
+    "modified": true
+  }
+}
