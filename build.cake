@@ -1,7 +1,7 @@
 // Install tools.
 #tool dotnet:?package=GitVersion.Tool&version=7.0.2
 #tool nuget:?package=GitReleaseManager&version=0.20.0
-#tool nuget:?package=ReportGenerator&version=5.6.3
+#tool nuget:?package=ReportGenerator&version=5.6.4
 #tool nuget:?package=xunit.runner.console&version=2.9.3
 #tool nuget:?package=CodecovUploader&version=0.8.0
 
@@ -100,9 +100,7 @@ Setup(context =>
 	if (!DirectoryExists(outputDir)) CreateDirectory(outputDir);
 	versionInfo = GitVersion(new GitVersionSettings()
 	{
-		UpdateAssemblyInfo = false,
 		OutputType = GitVersionOutput.Json,
-		Verbosity = GitVersionVerbosity.Diagnostic,
 		LogFilePath = MakeAbsolute(File($"{outputDir}gitversion.json.log")).FullPath,
 		MinToolVersion = 7,
 	});
