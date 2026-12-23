@@ -28,6 +28,11 @@ namespace ZoomNet.Models
 		[JsonPropertyName("name")]
 		public string Name { get; set; }
 
+		/// <summary>Gets or sets the information about the prompt questions.</summary>
+		/// <remarks>Only applies to questions of type 'Matching' and 'Rank'. You must provide at least two prompts and no more than 10 prompts.</remarks>
+		[JsonPropertyName("prompts")]
+		public PollPrompt[] Prompts { get; set; }
+
 		/// <summary>Gets or sets the high score label. This field only applies to questions of type 'Rating'.</summary>
 		[JsonPropertyName("rating_max_label")]
 		public string RatingHighScoreLabel { get; set; }

@@ -10,24 +10,6 @@ namespace ZoomNet.UnitTests.Resources
 {
 	public class PastWebinarsTests
 	{
-		// This JSON string is necessary because "GET /past_webinars/{webinarId}/files" is obsolete and no longer documented which prevents us from generating a sample JSON
-		private const string WEBINAR_FILES_JSON = @"{
-			""in_meeting_files"": [
-				{
-					""file_name"": ""webinar_slides.pdf"",
-					""file_size"": 5242880,
-					""download_url"": ""https://zoom.us/rec/download/webinar123"",
-					""file_extension"": ""pdf""
-				},
-				{
-					""file_name"": ""resources.zip"",
-					""file_size"": 10485760,
-					""download_url"": ""https://zoom.us/rec/download/webinar456"",
-					""file_extension"": ""zip""
-				}
-			]
-		}";
-
 		private readonly ITestOutputHelper _outputHelper;
 
 		public PastWebinarsTests(ITestOutputHelper outputHelper)
@@ -191,40 +173,6 @@ namespace ZoomNet.UnitTests.Resources
 			result[0].ParticipantName.ShouldBe("Jill Chill");
 			result[0].ParticipantEmail.ShouldBe("jchill@example.com");
 			result[0].Details.Length.ShouldBe(1);
-		}
-
-		#endregion
-
-		#region GetFilesAsync Tests
-
-		[Fact]
-		public async Task GetFilesAsync_WithValidWebinarId_ReturnsFiles()
-		{
-			// Arrange
-			var webinarId = 9876543210L;
-
-			var mockHttp = new MockHttpMessageHandler();
-			mockHttp.Expect(HttpMethod.Get, Utils.GetZoomApiUri("past_webinars", webinarId.ToString(), "files"))
-				.Respond("application/json", WEBINAR_FILES_JSON);
-
-			var logger = _outputHelper.ToLogger<IZoomClient>();
-			var client = Utils.GetFluentClient(mockHttp, logger: logger);
-			var pastWebinars = new PastWebinars(client);
-
-			// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-			var result = await pastWebinars.GetFilesAsync(webinarId, TestContext.Current.CancellationToken);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-			// Assert
-			mockHttp.VerifyNoOutstandingExpectation();
-			mockHttp.VerifyNoOutstandingRequest();
-			result.ShouldNotBeNull();
-			result.Length.ShouldBe(2);
-			result[0].Name.ShouldBe("webinar_slides.pdf");
-			result[0].Size.ShouldBe(5242880);
-			result[1].Name.ShouldBe("resources.zip");
-			result[1].Size.ShouldBe(10485760);
 		}
 
 		#endregion

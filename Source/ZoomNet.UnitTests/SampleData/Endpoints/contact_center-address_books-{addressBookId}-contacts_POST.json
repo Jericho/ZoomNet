@@ -36,5 +36,7 @@
   ],
   "custom_fields_url": "https://api.zoom.us/v2/contact_center/address_books/custom_fields/contacts/zeYjXoDOS_eV1QmTpj63PQ",
   "source_id": "R4aF9Oj0fVM2hhezJTEmSKaBSkfesDwGy42",
-  "source_name": "salesforce"
+  "source_name": "salesforce",
+  "language": "en-US",
+  "external_crm_id": "crm-contact-12345"
 }

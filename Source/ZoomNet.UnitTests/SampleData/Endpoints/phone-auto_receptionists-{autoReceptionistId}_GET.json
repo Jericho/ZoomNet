@@ -3,6 +3,7 @@
   "department": "testDepartment",
   "extension_id": "WfsrPERXS8inWrpH1Hi_KQ",
   "extension_number": 555550000000001,
+  "description": "The description of the auto receptionist.",
   "name": "JamieAuto",
   "timezone": "Pacific/Midway",
   "audio_prompt_language": "en-US",

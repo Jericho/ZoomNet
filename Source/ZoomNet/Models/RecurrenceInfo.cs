@@ -14,9 +14,9 @@ namespace ZoomNet.Models
 		[JsonPropertyName("end_times")]
 		public int? EndTimes { get; set; }
 
-		/// <summary>Gets or sets the day of the month for the meeting to be scheduled. The value range is from 1 to 31.</summary>
-		[JsonPropertyName("monthly_day")]
-		public int? MonthlyDay { get; set; }
+		/// <summary>Gets or sets the days of the month for the meeting to be scheduled. The value range for each value is from 1 to 31.</summary>
+		[JsonPropertyName("monthly_days")]
+		public int[] MonthlyDays { get; set; }
 
 		/// <summary>Gets or sets the week for which the meeting should recur each month.</summary>
 		[JsonPropertyName("monthly_week")]
@@ -39,7 +39,7 @@ namespace ZoomNet.Models
 		[JsonPropertyName("type")]
 		public RecurrenceType Type { get; set; }
 
-		/// <summary>Gets or sets the days of the week the meeting should repeat, multiple values separated by comma.</summary>
+		/// <summary>Gets or sets the days of the week the meeting should repeat.</summary>
 		[JsonPropertyName("weekly_days")]
 		public DayOfWeek[] WeeklyDays { get; set; }
 	}

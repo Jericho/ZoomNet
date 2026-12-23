@@ -18,7 +18,16 @@
       "response_status": "accepted",
       "time_format": "12h",
       "time_zone": "Asia/Shanghai",
-      "created": "2026-04-07T06:21:10.9070000\u002B00:00"
+      "created": "2026-04-07T06:21:10.9070000\u002B00:00",
+      "questions_and_answers": [
+        {
+          "question": "Through which channels did you learn about our products?",
+          "answers": [
+            "From network"
+          ],
+          "position": 0
+        }
+      ]
     }
   ],
   "assigned_to": [
@@ -33,5 +42,10 @@
       "tracking_value": "bio_consultation"
     }
   ],
-  "event_id": "b5p14d5ghjvb4t7a9hq8473rv60"
+  "event_id": "b5p14d5ghjvb4t7a9hq8473rv60",
+  "guests": [
+    {
+      "email": "guest@example.com"
+    }
+  ]
 }

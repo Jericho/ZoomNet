@@ -1,0 +1,33 @@
+{
+  "parent_list": [
+    {
+      "name": "Meeting Mesh Test 3",
+      "device_name": "DESKTOP-WIN11PR",
+      "device_type": "DESKTOP",
+      "device_version": "7.3.0 (49620)",
+      "mesh_children": 1,
+      "mesh_location": "NY",
+      "network_type": "WIRED",
+      "local_ip_address": "10.100.108.152",
+      "data_transferred_bytes": 0,
+      "mesh_duration_ms": 226795,
+      "child_list": [
+        {
+          "name": "Meeting Mesh Test 5",
+          "device_name": "DESKTOP-WIN11PR",
+          "device_type": "DESKTOP",
+          "device_version": "7.3.0 (49620)",
+          "mesh_location": "NY",
+          "network_type": "WIRED",
+          "local_ip_address": "10.100.108.153",
+          "data_transferred_bytes": 0,
+          "mesh_duration_ms": 211667
+        }
+      ]
+    }
+  ],
+  "next_page_token": "Tva2CuIdTgsv8wAnhyAdU3m06Y2HuLQtlh3",
+  "page_size": 30,
+  "page_count": 2,
+  "total_records": 76
+}

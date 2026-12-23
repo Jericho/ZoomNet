@@ -84,6 +84,7 @@
         }
       },
       "charge_name": "monthly recurring charge",
+      "subscription_charge_id": "C-376271",
       "charge_type": "recurring",
       "is_channel_discount_applicable": true,
       "description": "Invoice for ABC Pvt. Ltd.",
@@ -93,6 +94,7 @@
       "start_date": "2022-10-25",
       "end_date": "2022-10-25",
       "subscription_number": "A-31231322",
+      "subscription_price_list_id": "SRP-376271",
       "partner_sku_code": "PAR1-PRO-BASE-NH1Y",
       "po_number": "PO-10021-A",
       "quantity": 100,

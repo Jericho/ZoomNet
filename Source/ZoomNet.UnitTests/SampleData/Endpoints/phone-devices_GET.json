@@ -5,7 +5,8 @@
         "extension_number": 123,
         "id": "-tDdYIstSumpA0L13GztIQ",
         "name": "Pooja",
-        "extension_type": "user"
+        "extension_type": "user",
+        "extension_id": null
       },
       "assignees": [
         {

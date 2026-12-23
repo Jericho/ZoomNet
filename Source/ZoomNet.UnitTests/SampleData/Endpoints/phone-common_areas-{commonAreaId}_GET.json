@@ -146,7 +146,7 @@
       "locked_by": "account",
       "modified": true
     },
-    "hide_zoom_phone_calls_in_ios": {
+    "hide_phone_call_history_in_ios": {
       "enable": true,
       "locked": true,
       "locked_by": "account",
@@ -156,5 +156,6 @@
   "site": {
     "id": "SQv52YtkRLC2dwrDdYtGsA",
     "name": "Main site"
-  }
+  },
+  "timezone": "Asia/Shanghai"
 }

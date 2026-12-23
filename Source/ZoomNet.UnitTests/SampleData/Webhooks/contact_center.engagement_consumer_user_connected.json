@@ -1,0 +1,32 @@
+{
+  "event": "contact_center.engagement_connected",
+  "event_ts": 1627906944384,
+  "payload": {
+    "account_id": "D8cJuqWVQ623CI4Q8yQK0Q",
+    "object": {
+      "engagement_id": "u154t5-ASlK83fZb1YWqgw",
+      "engagement_direction": "inbound",
+      "channel": "voice",
+      "task_id": "ZWTVOICEA7FA7A4976925AA3993157A23145",
+      "cc_queue_id": "pfxFLqzhRru8sDoiRUUm4w",
+      "queue_name": "My Queue",
+      "flow_id": "tTV13hASkuCWHfIqdlTxq",
+      "flow_name": "My Flow",
+      "consumer_number": "+18005550101",
+      "user_id": "IGTRVt3gQ2i-WjoUIjeZxw",
+      "user_display_name": "Jane Doe",
+      "teams": [
+        {
+          "team_id": "cLEZQivXRSq2YFOUkW3ctp",
+          "team_name": "My Team"
+        }
+      ],
+      "flow_number": "+18005550100",
+      "consumer_id": "szCyubr_aQhieHNWYbAGMYg",
+      "consumer_display_name": "John Doe",
+      "division_id": "kV9aR7Jt2QmEXfBcUz4LpA",
+      "division_name": "EMEA Operations",
+      "date_time_ms": "2026-12-01T09:27:15.987Z"
+    }
+  }
+}

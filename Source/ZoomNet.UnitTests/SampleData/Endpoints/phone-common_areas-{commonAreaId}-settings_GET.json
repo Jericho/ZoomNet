@@ -43,23 +43,26 @@
     ],
     "business_hour_type": 2
   },
-  "break_hours": [
-    {
-      "break_hour_id": "R4GeDFaLTpeQb1jPDCuPhA",
-      "break_hour_name": "Lunch Break",
-      "break_hour_type": "every_business_day",
-      "break_hour_setting": {
-        "from": "12:00",
-        "to": "13:00",
-        "days": [
-          {
-            "weekday": 7,
-            "enable": true,
-            "from": "12:00",
-            "to": "13:00"
-          }
-        ]
+  "break_hours": {
+    "break_hour_settings": [
+      {
+        "break_hour_id": "R4GeDFaLTpeQb1jPDCuPhA",
+        "break_hour_name": "Lunch Break",
+        "break_hour_type": "every_business_day",
+        "break_hour_inherited_from": "site",
+        "break_hour_setting": {
+          "from": "12:00:00",
+          "to": "13:00:00",
+          "days": [
+            {
+              "weekday": 7,
+              "enable": true,
+              "from": "12:00:00",
+              "to": "13:00:00"
+            }
+          ]
+        }
       }
-    }
-  ]
+    ]
+  }
 }
