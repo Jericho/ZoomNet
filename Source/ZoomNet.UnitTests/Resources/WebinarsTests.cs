@@ -738,7 +738,7 @@ namespace ZoomNet.UnitTests.Resources
 			{
 				Type = RecurrenceType.Monthly,
 				RepeatInterval = 1,
-				MonthlyDay = 15
+				MonthlyDays = new[] { 15 }
 			};
 			var password = "updated456";
 			var settings = new WebinarSettings { StartVideoWhenHostJoins = true };

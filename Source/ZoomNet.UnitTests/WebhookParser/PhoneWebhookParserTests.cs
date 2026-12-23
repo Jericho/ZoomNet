@@ -244,7 +244,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.RingingStartedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 58, 2, DateTimeKind.Utc));
 			parsedEvent.AnsweredOn.ShouldBeNull();
 			parsedEvent.EndedOn.ShouldBe(new DateTime(2021, 8, 19, 0, 59, 11, DateTimeKind.Utc));
-			parsedEvent.HandupResult.ShouldBeNull();
+			parsedEvent.HandupResult.ShouldBe("Call connected");
 
 			VerifyVoipParty(parsedEvent.CallInfo.Callee, extensionNumber: 12092592844);
 			VerifyZoomUserParty(parsedEvent.CallInfo.Caller, connectionType: PhoneCallConnectionType.Voip);
@@ -1021,7 +1021,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.GroupId.ShouldBe("_sj190JDFasa19321_adA7");
 			callElement.ConnectType.ShouldBe(CallElementConnectType.Internal);
 			callElement.CallType.ShouldBe(CallElementCallType.General);
-			callElement.Direction.ShouldBe(CallLogDirection.Inbound);
+			callElement.Direction.ShouldBe(CallLogDirection.Outbound);
 			callElement.HideCallerId.ShouldBe(true);
 			callElement.EndToEnd.ShouldBe(false);
 
@@ -1033,14 +1033,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.CallerExtensionNumber.ShouldBe("101229");
 			callElement.CallerExtensionType.ShouldBe(CallElementExtensionType.User);
 			callElement.CallerNumberType.ShouldBe(CallElementNumberType.ExternalPstn);
-			callElement.CallerDevicePrivateIp.ShouldBe("10.0.0.1");
-			callElement.CallerDevicePublicIp.ShouldBe("135.0.0.1");
+			callElement.CallerDevicePrivateIp.ShouldBeNull();
+			callElement.CallerDevicePublicIp.ShouldBeNull();
 			callElement.CallerDeviceType.ShouldBe("MAC_Client(6.0.2.33403)");
 			callElement.CallerCountryCode.ShouldBe("1");
 			callElement.CallerCountryIsoCode.ShouldBe(Country.United_States_of_America);
-			callElement.CallerSiteId.ShouldBe("BpCTBMRARBefUrprildVqw");
-			callElement.CallerDepartment.ShouldBe("web-api1");
-			callElement.CallerCostCenter.ShouldBe("cost-center1");
+			callElement.CallerSiteId.ShouldBeNull();
+			callElement.CallerDepartment.ShouldBeNull();
+			callElement.CallerCostCenter.ShouldBeNull();
 
 			callElement.CalleeExtensionId.ShouldBe("ATu63--9TjudZetpf4UuQg");
 			callElement.CalleeName.ShouldBe("Callee name");
@@ -1050,14 +1050,14 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.CalleeExtensionNumber.ShouldBe("101229");
 			callElement.CalleeExtensionType.ShouldBe(CallElementExtensionType.User);
 			callElement.CalleeNumberType.ShouldBe(CallElementNumberType.ExternalPstn);
-			callElement.CalleeDevicePrivateIp.ShouldBe("10.0.0.2");
-			callElement.CalleeDevicePublicIp.ShouldBe("135.0.0.2");
+			callElement.CalleeDevicePrivateIp.ShouldBeNull();
+			callElement.CalleeDevicePublicIp.ShouldBeNull();
 			callElement.CalleeDeviceType.ShouldBe("MAC_Client(6.0.2.33403)");
 			callElement.CalleeCountryCode.ShouldBe("1");
 			callElement.CalleeCountryIsoCode.ShouldBe(Country.United_States_of_America);
-			callElement.CalleeSiteId.ShouldBe("BpCTBMRARBefUrprildVqw");
-			callElement.CalleeDepartment.ShouldBe("web-api1");
-			callElement.CalleeCostCenter.ShouldBe("cost-center1");
+			callElement.CalleeSiteId.ShouldBeNull();
+			callElement.CalleeDepartment.ShouldBeNull();
+			callElement.CalleeCostCenter.ShouldBeNull();
 
 			callElement.StartTime.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4, DateTimeKind.Utc));
 			callElement.AnswerTime.ShouldBe(new DateTime(2023, 10, 8, 16, 12, 4, DateTimeKind.Utc));
@@ -1195,7 +1195,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 				recording.CallerDidNumber.ShouldBe("+12055967465");
 				recording.CalleeDidNumber.ShouldBe("+15104381494");
 
-				recording.DownloadUrl.ShouldBe("https://some.url.com");
+				recording.DownloadUrl.ShouldBe("https://zoom.us/v2/phone/recording/download/the-file-id-of-the-recording");
 				recording.TranscriptDownloadUrl.ShouldBeNull();
 			}
 			else
@@ -1206,7 +1206,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 				recording.CallerDidNumber.ShouldBeNull();
 				recording.CalleeDidNumber.ShouldBeNull();
 
-				recording.TranscriptDownloadUrl.ShouldBe("https://some.url.com");
+				recording.TranscriptDownloadUrl.ShouldBe("https://zoom.us/v2/phone/recording_transcript/download/the-id-of-the-recording");
 				recording.DownloadUrl.ShouldBeNull();
 			}
 

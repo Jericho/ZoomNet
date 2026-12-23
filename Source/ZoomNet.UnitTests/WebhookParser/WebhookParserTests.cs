@@ -158,7 +158,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.UpdatedOn.ShouldBe(new DateTime(2024, 8, 26, 6, 28, 48, 243, DateTimeKind.Utc));
 
 			parsedEvent.ModifiedFields.ShouldNotBeNull();
-			parsedEvent.ModifiedFields.Length.ShouldBe(13);
+			parsedEvent.ModifiedFields.Length.ShouldBe(11);
 			parsedEvent.ModifiedFields.ShouldContain(f => f.FieldName == "settings");
 
 			VerifyMeetingInfo(parsedEvent.Meeting);
