@@ -2,12 +2,15 @@ using Shouldly;
 using System;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Xunit;
 using ZoomNet.Json;
+using ZoomNet.Models;
 using ZoomNet.Utilities;
 
 namespace ZoomNet.UnitTests.Json
@@ -206,6 +209,33 @@ namespace ZoomNet.UnitTests.Json
 
 			// Assert
 			result.ShouldBe(expected);
+		}
+
+		[Fact]
+		public void EnumMemberValuesDoNotHaveLeadingOrTrailingWhitespace()
+		{
+			// Arrange
+			var enumFields = typeof(CallElementEventType).Assembly
+				.GetTypes()
+				.Where(t => t.IsEnum)
+				.SelectMany(t => t.GetFields(BindingFlags.Public | BindingFlags.Static));
+
+			// Act
+			var invalidValues = enumFields
+				.SelectMany(f => new[]
+					{
+							f.GetCustomAttribute<EnumMemberAttribute>()?.Value,
+							f.GetCustomAttribute<JsonPropertyNameAttribute>()?.Name,
+							f.GetCustomAttribute<DescriptionAttribute>()?.Description,
+							f.GetCustomAttribute<MultipleValuesEnumMemberAttribute>()?.DefaultValue,
+					}
+					.Concat(f.GetCustomAttribute<MultipleValuesEnumMemberAttribute>()?.OtherValues ?? Array.Empty<string>())
+					.Where(v => v != null && v != v.Trim())
+					.Select(v => $"{f.DeclaringType.FullName}.{f.Name}: \"{v}\""))
+				.ToArray();
+
+			// Assert
+			invalidValues.ShouldBeEmpty();
 		}
 	}
 }
