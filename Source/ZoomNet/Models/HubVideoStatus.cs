@@ -6,7 +6,7 @@ namespace ZoomNet.Models
 	public enum HubVideoStatus
 	{
 		/// <summary>Video is in processing status and not available for viewing yet.</summary>
-		[EnumMember(Value = "processing  ")]
+		[EnumMember(Value = "processing")]
 		Processing,
 
 		/// <summary>Processing complete and available for viewing.</summary>

@@ -10,7 +10,7 @@ namespace ZoomNet.Models
 		Unknown,
 
 		/// <summary>Recording file.</summary>
-		[EnumMember(Value = "RECORDING ")]
+		[EnumMember(Value = "RECORDING")]
 		Recording,
 
 		/// <summary>Manually uploaded file.</summary>

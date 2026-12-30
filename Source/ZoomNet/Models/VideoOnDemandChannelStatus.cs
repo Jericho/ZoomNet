@@ -6,11 +6,11 @@ namespace ZoomNet.Models
 	public enum VideoOnDemandChannelStatus
 	{
 		/// <summary>Published.</summary>
-		[EnumMember(Value = "PUBLISHED ")]
+		[EnumMember(Value = "PUBLISHED")]
 		Published,
 
 		/// <summary>Draft.</summary>
-		[EnumMember(Value = "DRAFT ")]
+		[EnumMember(Value = "DRAFT")]
 		Draft
 	}
 }
