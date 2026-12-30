@@ -272,6 +272,67 @@ namespace ZoomNet.UnitTests.Utilities
 			mockHttp.VerifyNoOutstandingExpectation();
 		}
 
+		[Theory]
+		[InlineData(null, -1, 0, true)]
+		[InlineData(null, 0, 0, true)]
+		[InlineData(null, 60, 0, true)]
+		[InlineData(null, 300, -1, true)]
+		[InlineData(null, 300, 0, true)]
+		[InlineData(null, 300, 1, false)]
+		[InlineData(600, 600, -1, true)]
+		[InlineData(600, 600, 0, true)]
+		[InlineData(600, 600, 1, false)]
+		[InlineData(0, 0, -1, true)]
+		[InlineData(0, 0, 0, true)]
+		[InlineData(0, 0, 1, false)]
+		public void RefreshTokenIfNecessary_UsesExpirationAndClockSkew(int? clockSkewSeconds, int expirationOffsetSeconds, int expirationOffsetTicks, bool shouldRefresh)
+		{
+			// Arrange
+			var clock = new MockSystemClock(2024, 1, 2, 3, 4, 5, 0);
+			var expiration = clock.UtcNow.AddSeconds(expirationOffsetSeconds).AddTicks(expirationOffsetTicks);
+			var connectionInfo = OAuthConnectionInfo.ForServerToServer("clientId", "clientSecret", "accountId");
+			connectionInfo.AccessToken = "existing_token";
+			connectionInfo.TokenExpiration = expiration;
+
+			var mockHttp = new MockHttpMessageHandler();
+			if (shouldRefresh)
+			{
+				mockHttp.Expect(HttpMethod.Post, "https://api.zoom.us/oauth/token")
+					.Respond("application/json", "{\"access_token\":\"refreshed_token\",\"expires_in\":3600}");
+			}
+
+			TimeSpan? clockSkew = clockSkewSeconds.HasValue ? TimeSpan.FromSeconds(clockSkewSeconds.Value) : null;
+			var handler = new OAuthTokenHandler(connectionInfo, mockHttp.ToHttpClient(), clockSkew, clock);
+
+			// Act
+			var token = handler.RefreshTokenIfNecessary(false);
+
+			// Assert
+			token.ShouldBe(shouldRefresh ? "refreshed_token" : "existing_token");
+			connectionInfo.AccessToken.ShouldBe(token);
+			connectionInfo.TokenExpiration.ShouldBe(shouldRefresh ? clock.UtcNow.AddHours(1) : expiration);
+			mockHttp.VerifyNoOutstandingExpectation();
+			mockHttp.VerifyNoOutstandingRequest();
+		}
+
+		[Fact]
+		public void RefreshTokenIfNecessary_WithoutHttpClient_DoesNotRefreshExpiredToken()
+		{
+			// Arrange
+			var clock = new MockSystemClock(2024, 1, 2, 3, 4, 5, 0);
+			var connectionInfo = OAuthConnectionInfo.ForServerToServer("clientId", "clientSecret", "accountId");
+			connectionInfo.AccessToken = "existing_token";
+			connectionInfo.TokenExpiration = clock.UtcNow.AddDays(-1);
+			var handler = new OAuthTokenHandler(connectionInfo, null, null, clock);
+
+			// Act
+			var token = handler.RefreshTokenIfNecessary(false);
+
+			// Assert
+			token.ShouldBe("existing_token");
+			connectionInfo.TokenExpiration.ShouldBe(clock.UtcNow.AddDays(-1));
+		}
+
 		[Fact]
 		public void Token_Property_RefreshesTokenIfNecessary()
 		{

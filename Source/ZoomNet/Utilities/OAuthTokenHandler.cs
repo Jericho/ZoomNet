@@ -38,14 +38,16 @@ namespace ZoomNet.Utilities
 		private readonly OAuthConnectionInfo _connectionInfo;
 		private readonly HttpClient _httpClient;
 		private readonly TimeSpan _clockSkew;
+		private readonly ISystemClock _systemClock;
 
-		public OAuthTokenHandler(OAuthConnectionInfo connectionInfo, HttpClient httpClient, TimeSpan? clockSkew = null)
+		public OAuthTokenHandler(OAuthConnectionInfo connectionInfo, HttpClient httpClient, TimeSpan? clockSkew = null, ISystemClock systemClock = null)
 		{
 			ArgumentNullException.ThrowIfNull(connectionInfo);
 
 			_connectionInfo = connectionInfo;
 			_httpClient = httpClient;
 			_clockSkew = clockSkew.GetValueOrDefault(TimeSpan.FromMinutes(5));
+			_systemClock = systemClock ?? SystemClock.Instance;
 		}
 
 		/// <summary>Method invoked just before the HTTP request is submitted. This method can modify the outgoing HTTP request.</summary>
@@ -98,7 +100,7 @@ namespace ZoomNet.Utilities
 									break;
 							}
 
-							var requestTime = DateTime.UtcNow;
+							var requestTime = _systemClock.UtcNow;
 							var request = new HttpRequestMessage(HttpMethod.Post, "https://api.zoom.us/oauth/token");
 							request.Headers.Authorization = new AuthenticationHeaderValue("Basic", Convert.ToBase64String(Encoding.ASCII.GetBytes($"{_connectionInfo.ClientId}:{_connectionInfo.ClientSecret}")));
 							request.Content = new FormUrlEncodedContent(contentValues);
@@ -146,7 +148,7 @@ namespace ZoomNet.Utilities
 			// If no HttpClient is provided, we assume the token never expires (this is useful for unit testing purposes)
 			if (_httpClient == null) return false;
 
-			return _connectionInfo.TokenExpiration <= DateTime.UtcNow.Add(_clockSkew);
+			return _connectionInfo.TokenExpiration <= _systemClock.UtcNow.Add(_clockSkew);
 		}
 	}
 }

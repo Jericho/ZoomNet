@@ -541,6 +541,10 @@ namespace ZoomNet.UnitTests.Utilities
 			r1.StatusCode.ShouldBe(HttpStatusCode.OK);
 			r2.StatusCode.ShouldBe(HttpStatusCode.Created);
 			r3.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+
+			GC.KeepAlive(response1);
+			GC.KeepAlive(response2);
+			GC.KeepAlive(response3);
 		}
 
 		[Theory]
