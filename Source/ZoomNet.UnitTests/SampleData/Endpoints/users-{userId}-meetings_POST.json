@@ -44,7 +44,8 @@
     "alternative_host_update_polls": true,
     "alternative_host_manage_meeting_summary": true,
     "alternative_host_manage_cloud_recording": false,
-    "approval_type": 0,
+    "approval_type": 2,
+    "host_email_notification": true,
     "approved_or_denied_countries_or_regions": {
       "approved_list": [
         "CX"
@@ -164,6 +165,7 @@
       "who_goes_to_waiting_room": "everyone"
     },
     "watermark": false,
+    "add_audio_watermark": false,
     "host_save_video_order": true,
     "internal_meeting": false,
     "meeting_invitees": [
@@ -173,8 +175,6 @@
     ],
     "continuous_meeting_chat": {
       "enable": true,
-      "auto_add_invited_external_users": true,
-      "auto_add_meeting_participants": true,
       "channel_id": "cabc1234567defghijkl01234"
     },
     "participant_focused_meeting": false,
@@ -188,6 +188,7 @@
     ],
     "auto_start_meeting_summary": false,
     "who_will_receive_summary": 1,
+    "support_participants_receive_summary": false,
     "auto_start_ai_companion_questions": false,
     "who_can_ask_questions": 1,
     "summary_template_id": "1e1356ad",
@@ -198,7 +199,11 @@
     "email_in_attendee_report": true,
     "auto_start_deepfake_detection": false,
     "prevent_screen_capture": false,
-    "disable_recording_control": "all"
+    "disable_recording_control": "all",
+    "allow_participants_to_transcribe_meetings_with_my_notes": {
+      "enable": true,
+      "participant_scope": "organization"
+    }
   },
   "start_time": "2022-03-25T07:29:29.0000000\u002B00:00",
   "start_url": "https://example.com/s/12345678901?zak=example_zak_token",

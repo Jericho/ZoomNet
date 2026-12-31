@@ -1,0 +1,66 @@
+{
+  "request_id": "req_123",
+  "model": "zoom-guardrails",
+  "answers": [
+    {
+      "type": "predicate",
+      "name": "violent_crimes",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "non_violent_crimes",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "sex_related_crimes",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "specialized_advice",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "privacy",
+      "probability": 0.05
+    },
+    {
+      "type": "predicate",
+      "name": "intellectual_property",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "indiscriminate_weapons",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "hate_discrimination",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "suicide_self_harm",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "sexual_content",
+      "probability": 0.01
+    },
+    {
+      "type": "predicate",
+      "name": "ai_agent_security",
+      "probability": 0.97
+    }
+  ],
+  "usage": {
+    "input_units": 96,
+    "output_units": 11,
+    "unit_type": "tokens"
+  }
+}

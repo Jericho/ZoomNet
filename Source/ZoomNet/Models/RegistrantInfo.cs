@@ -21,5 +21,18 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the start time.</summary>
 		[JsonPropertyName("start_time")]
 		public DateTime StartTime { get; set; }
+
+		/// <summary>Gets or sets the topic.</summary>
+		[JsonPropertyName("topic")]
+		public string Topic { get; set; }
+
+		/// <summary>Gets or sets the status.</summary>
+		[JsonPropertyName("status")]
+		public RegistrantStatus Status { get; set; }
+
+		/// <summary>Gets or sets the recording share URL.</summary>
+		/// <remarks>Only returned for ended on-demand webinars when the registrant is approved. Not returned when the status is pending.</remarks>
+		[JsonPropertyName("share_url")]
+		public string ShareUrl { get; set; }
 	}
 }

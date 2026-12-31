@@ -5,6 +5,17 @@
     "support_email": "contact-it@example.com",
     "support_phone": "18798769876"
   },
+  "device": {
+    "camera_control_mode": {
+      "enabled_modes": [
+        "manual",
+        "auto_framing",
+        "multi_focus"
+      ],
+      "default_mode": "multi_focus",
+      "manual_mode_default_position": false
+    }
+  },
   "setup": {
     "apply_background_image_to_all_displays": true,
     "background_image_info": [

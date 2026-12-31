@@ -1,0 +1,20 @@
+{
+  "playbooks": [
+    {
+      "playbook_id": "1o7P5q27QTyoDbWhI78Vcg",
+      "playbook_name": "MEDDPICC",
+      "elements": [
+        {
+          "element_id": "zOy97nfOQnGJSYVRNwfXgA",
+          "element_name": "Identify Pain",
+          "ai_notes": [
+            "The sales team spends about 12 hours each week manually updating the CRM, and forecast accuracy is only 75%, making it hard for leaders to spot at-risk deals early."
+          ],
+          "ai_generate_time": "2026-11-17T01:50:58Z",
+          "manual_notes": "CRM updates take 12 hours weekly. Forecasts miss by 25%.",
+          "manual_modify_time": "2026-11-17T01:50:58Z"
+        }
+      ]
+    }
+  ]
+}

@@ -111,7 +111,7 @@ namespace ZoomNet.UnitTests.Resources
 
 			var mockHttp = new MockHttpMessageHandler();
 			mockHttp.Expect(HttpMethod.Post, Utils.GetZoomApiUri("rooms"))
-				.Respond("application/json", EndpointsResource.rooms_GET);
+				.Respond("application/json", EndpointsResource.rooms_POST);
 
 			var logger = _outputHelper.ToLogger<IZoomClient>();
 			var client = Utils.GetFluentClient(mockHttp, logger: logger);

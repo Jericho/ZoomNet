@@ -51,6 +51,7 @@ namespace ZoomNet.Resources
 		/// you will only see metrics for participants in a live meeting, if any meeting is currently being conducted.To view metrics on past meeting participants,
 		/// provide the appropriate value for type.
 		/// </summary>
+		/// <remarks>If a participant left a meeting and rejoined the same meeting, their information appears as many times as they joined the meeting.</remarks>
 		/// <param name="meetingId">The meeting ID or meeting UUID. If given the meeting ID it will take the last meeting instance.</param>
 		/// <param name="type">The type of meetings. Allowed values: Past, PastOne, Live.</param>
 		/// <param name="recordsPerPage">The number of records returned within a single API call.</param>
@@ -158,7 +159,7 @@ namespace ZoomNet.Resources
 		/// <returns>
 		/// An array of <see cref="DashboardParticipant">participants</see>.
 		/// </returns>
-		Task<PaginatedResponseWithToken<DashboardParticipant>> GetWebinarParticipantsAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default);
+		Task<PaginatedResponseWithToken<DashboardMeetingParticipant>> GetWebinarParticipantsAsync(string webinarId, DashboardMeetingType type = DashboardMeetingType.Live, int recordsPerPage = 30, string pageToken = null, CancellationToken cancellationToken = default);
 
 		/// <summary>
 		/// Retrieve the quality of service for participants from live or past webinars.

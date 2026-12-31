@@ -18,8 +18,33 @@
           "vip"
         ],
         "operator": "equal_to",
-        "compared_value": "1"
-      }
+        "compared_value": "1",
+        "custom_field_id": "custom_field_id",
+        "call_type": "inbound",
+        "engagement_channel_type": "voice"
+      },
+      "condition_groups": [
+        {
+          "conditions": [
+            {
+              "attribute_type": "global_variable",
+              "parameter": {
+                "variable_id": "--FBpU8hSGqIPNUv4lXR4A",
+                "operator": "equal_to",
+                "compared_value": "VIP"
+              }
+            }
+          ]
+        },
+        {
+          "group_operator": "or",
+          "conditions": [
+            {
+              "attribute_type": "new_customer"
+            }
+          ]
+        }
+      ]
     }
   ],
   "accumulated_priorities": [
@@ -39,10 +64,40 @@
           "vip"
         ],
         "operator": "equal_to",
-        "compared_value": "1"
-      }
+        "compared_value": "1",
+        "custom_field_id": "custom_field_id",
+        "call_type": "inbound",
+        "engagement_channel_type": "voice"
+      },
+      "condition_groups": [
+        {
+          "conditions": [
+            {
+              "attribute_type": "global_variable",
+              "parameter": {
+                "variable_id": "--FBpU8hSGqIPNUv4lXR4A",
+                "operator": "equal_to",
+                "compared_value": "VIP"
+              }
+            }
+          ]
+        },
+        {
+          "group_operator": "or",
+          "conditions": [
+            {
+              "attribute_type": "new_customer"
+            }
+          ]
+        }
+      ],
+      "accumulated_priority_type": "manual",
+      "initial_priority": 100
     }
   ],
   "division_name": "EMEA Operations",
-  "division_id": "kV9aR7Jt2QmEXfBcUz4LpA"
+  "division_id": "kV9aR7Jt2QmEXfBcUz4LpA",
+  "is_maximum_dynamic_priority_cap_enabled": false,
+  "is_dynamic_priority_retained_across_queues": false,
+  "dynamic_priority_wait_time_unit": "seconds"
 }

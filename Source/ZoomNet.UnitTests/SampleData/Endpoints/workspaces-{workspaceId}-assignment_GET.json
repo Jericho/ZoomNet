@@ -1,8 +1,19 @@
 {
-  "assign_type": "permanent",
+  "assign_type": "recurring",
   "permanent_assignment": {
     "account_id": "bhmIXpdYRcCK6BB3VhMq6w",
     "user_id": "oyLyxW48QeC3uBBFY2CF3A",
     "user_email": "example@zoom.us"
-  }
+  },
+  "recurring_assignments": [
+    {
+      "account_id": "bhmIXpdYRcCK6BB3VhMq6w",
+      "user_id": "oyLyxW48QeC3uBBFY2CF3A",
+      "user_email": "example@zoom.us",
+      "days_of_week": [
+        "MONDAY",
+        "WEDNESDAY"
+      ]
+    }
+  ]
 }

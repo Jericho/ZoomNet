@@ -8,6 +8,14 @@
       "app_type": "ZoomApp",
       "app_usage": 1,
       "app_status": "PUBLISHED",
+      "app_created_time": "2026-10-01T08:00:00.0000000\u002B00:00",
+      "app_company_name": "Example Corp",
+      "creator_info": {
+        "user_id": "98YRi2DDTFiWksiC18VG8Q",
+        "user_name": "User Name",
+        "user_email": "test@gmail.com",
+        "user_department": "R\u0026D"
+      },
       "request_id": "zZLSQoL6S0OB6asaZ3zAOQ",
       "request_total_number": 8,
       "request_pending_number": 3,
@@ -34,7 +42,14 @@
         "approver_id": "1gAKvx8fSUeTg-mHgmYTRA",
         "approved_time": "2024-03-21T14:32:28Z",
         "app_approval_closed": true
-      }
+      },
+      "adds": "999",
+      "connections": "2",
+      "active_users": "99",
+      "total_calls": "1000",
+      "failed_calls": "10",
+      "first_used": "2026-03-21T14:32:28Z",
+      "last_used": "2026-06-21T14:32:28Z"
     }
   ]
 }

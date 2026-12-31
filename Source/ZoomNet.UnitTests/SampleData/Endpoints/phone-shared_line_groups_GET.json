@@ -4,6 +4,7 @@
   "shared_line_groups": [
     {
       "display_name": "jamieSLGTest",
+      "description": "The description of the shared line group.",
       "extension_id": "FkOFn6d5SGqqqIkyDSXrTg",
       "extension_number": 1000123471,
       "id": "RQinnFtmTJ25mx89tW5Cmw",

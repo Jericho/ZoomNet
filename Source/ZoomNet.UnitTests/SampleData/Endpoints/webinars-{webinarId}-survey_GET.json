@@ -1,5 +1,6 @@
 {
   "custom_survey": {
+    "survey_id": "survey_7f3c2a91",
     "title": "Learn something new",
     "anonymous": false,
     "numbered_questions": false,
@@ -7,6 +8,7 @@
     "feedback": "Thank you so much for taking the time to complete the survey. Your feedback really makes a difference.",
     "questions": [
       {
+        "question_id": "question_2b6e4d80",
         "name": "How useful was this webinar?",
         "type": "single",
         "answer_required": false,

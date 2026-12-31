@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Xunit;
 using ZoomNet.Resources;
+using ZoomNet.UnitTests.Properties;
 
 namespace ZoomNet.UnitTests.Resources
 {
@@ -24,12 +25,8 @@ namespace ZoomNet.UnitTests.Resources
 
 			var mockHttp = new MockHttpMessageHandler();
 			mockHttp
-				.Expect(
-					HttpMethod.Get,
-					Utils.GetZoomApiUri("phone/users/", userId))
-				.Respond(
-					"application/json",
-					Models.PhoneCallUserProfileTests.PHONE_CALL_USER_PROFILE);
+				.Expect(HttpMethod.Get, Utils.GetZoomApiUri("phone/users/", userId))
+				.Respond("application/json", EndpointsResource.phone_users__userId__GET);
 
 			var logger = _outputHelper.ToLogger<IZoomClient>();
 			var client = Utils.GetFluentClient(mockHttp, logger: logger);

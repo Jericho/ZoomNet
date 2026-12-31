@@ -57,6 +57,10 @@ namespace ZoomNet.Models
 		[JsonPropertyName("join_url")]
 		public string JoinUrl { get; set; }
 
+		/// <summary>Gets or sets the language.</summary>
+		[JsonPropertyName("language")]
+		public Language? Language { get; set; }
+
 		/// <summary>Gets or sets the last name.</summary>
 		[JsonPropertyName("last_name")]
 		public string LastName { get; set; }
@@ -85,6 +89,11 @@ namespace ZoomNet.Models
 		/// <summary>Gets or sets the role in purchase process.</summary>
 		[JsonPropertyName("role_in_purchase_process")]
 		public RoleInPurchaseProcess RoleInPurchaseProcess { get; set; }
+
+		/// <summary>Gets or sets the recording share URL.</summary>
+		/// <remarks>Only returned for ended on-demand webinars when the registrant is approved. Not returned when the status is pending.</remarks>
+		[JsonPropertyName("share_url")]
+		public string ShareUrl { get; set; }
 
 		/// <summary>Gets or sets the state/province.</summary>
 		[JsonPropertyName("state")]

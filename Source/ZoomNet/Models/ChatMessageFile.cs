@@ -1,34 +1,34 @@
+using System;
 using System.Text.Json.Serialization;
 
 namespace ZoomNet.Models
 {
 	/// <summary>Chat message file information as received in meeting or webinar chat message file webhook events.</summary>
-	public class ChatMessageFile
+	public class ChatMessageFile : ChatMessageFileBasicInfo
 	{
-		/// <summary>Gets or sets the live meeting or webinar chat file download URL.</summary>
-		/// <remarks>Available only in <see cref="Webhooks.MeetingChatMessageFileSentEvent"/> and <see cref="Webhooks.WebinarChatMessageFileSentEvent"/>.</remarks>
-		[JsonPropertyName("download_url")]
-		public string DownloadUrl { get; set; }
-
-		/// <summary>Gets or sets the live meeting or webinar chat file uuid, in base64 encoded format.</summary>
-		[JsonPropertyName("file_id")]
-		public string Id { get; set; }
-
-		/// <summary>Gets or sets the live meeting or webinar chat file name.</summary>
-		[JsonPropertyName("file_name")]
-		public string Name { get; set; }
+		/// <summary>Gets or sets the date and time the chat file was sent.</summary>
+		[JsonPropertyName("date_time")]
+		public DateTime? SentOn { get; set; }
 
 		/// <summary>Gets or sets id of the user who uploaded the chat file. The value is blank for external users.</summary>
 		/// <remarks>Available only in <see cref="Webhooks.MeetingChatMessageFileDownloadedEvent"/> and <see cref="Webhooks.WebinarChatMessageFileDownloadedEvent"/>.</remarks>
 		[JsonPropertyName("file_owner_id")]
 		public string OwnerId { get; set; }
 
-		/// <summary>Gets or sets the live meeting or webinar chat file size, in bytes.</summary>
-		[JsonPropertyName("file_size")]
-		public long Size { get; set; }
-
 		/// <summary>Gets or sets the live meeting or webinar chat file type.</summary>
 		[JsonPropertyName("file_type")]
 		public string Type { get; set; }
+
+		/// <summary>Gets or sets the sender's email address.</summary>
+		[JsonPropertyName("sender_email")]
+		public string SenderEmail { get; set; }
+
+		/// <summary>Gets or sets the sender's display name.</summary>
+		[JsonPropertyName("sender_name")]
+		public string SenderName { get; set; }
+
+		/// <summary>Gets or sets the sender's session ID.</summary>
+		[JsonPropertyName("sender_session_id")]
+		public string SenderSessionId { get; set; }
 	}
 }

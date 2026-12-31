@@ -1,5 +1,4 @@
 using Pathoschild.Http.Client;
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 using ZoomNet.Models;
@@ -59,16 +58,6 @@ namespace ZoomNet.Resources
 				.GetAsync($"past_meetings/{meetingId}/polls")
 				.WithCancellationToken(cancellationToken)
 				.AsObject<PollResult[]>("questions");
-		}
-
-		/// <inheritdoc/>
-		[Obsolete("This method has been deprecated and is no longer supported due to GCM encryption updates for security purposes")]
-		public Task<MeetingFile[]> GetFilesAsync(long meetingId, CancellationToken cancellationToken = default)
-		{
-			return _client
-				.GetAsync($"past_meetings/{meetingId}/files")
-				.WithCancellationToken(cancellationToken)
-				.AsObject<MeetingFile[]>("in_meeting_files");
 		}
 	}
 }

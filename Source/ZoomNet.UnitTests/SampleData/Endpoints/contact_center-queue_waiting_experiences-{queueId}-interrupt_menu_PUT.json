@@ -742,6 +742,15 @@
                 "audio_variable": "keypress"
               }
             ]
+          },
+          "confirmation_message": null,
+          "confirmation_custom_audio": {
+            "custom_audio": [
+              {
+                "order": 0,
+                "audio_asset_id": null
+              }
+            ]
           }
         }
       ],
@@ -1316,6 +1325,15 @@
                   "order": 1,
                   "audio_asset_id": "-6y2_bOWTBixtxmNywboJg",
                   "audio_variable": "keypress"
+                }
+              ]
+            },
+            "confirmation_message": null,
+            "confirmation_custom_audio": {
+              "custom_audio": [
+                {
+                  "order": 0,
+                  "audio_asset_id": null
                 }
               ]
             }

@@ -10,24 +10,6 @@ namespace ZoomNet.UnitTests.Resources
 {
 	public class PastMeetingsTests
 	{
-		// This JSON string is necessary because "GET /past_meetings/{meetingId}/files" is obsolete and no longer documented which prevents us from generating a sample JSON
-		private const string MEETING_FILES_JSON = @"{
-			""in_meeting_files"": [
-				{
-					""file_name"": ""document.pdf"",
-					""file_size"": 1024000,
-					""download_url"": ""https://zoom.us/rec/download/abc123"",
-					""file_extension"": ""pdf""
-				},
-				{
-					""file_name"": ""presentation.pptx"",
-					""file_size"": 2048000,
-					""download_url"": ""https://zoom.us/rec/download/def456"",
-					""file_extension"": ""pptx""
-				}
-			]
-		}";
-
 		private readonly ITestOutputHelper _outputHelper;
 
 		public PastMeetingsTests(ITestOutputHelper outputHelper)
@@ -185,40 +167,6 @@ namespace ZoomNet.UnitTests.Resources
 			result[0].Details[0].Question.ShouldBe("How are you?");
 			result[0].Details[0].Answer.ShouldBe("Good");
 			result[0].Details[0].PollId.ShouldBe("QalIoKWLTJehBJ8e1xRrbQ");
-		}
-
-		#endregion
-
-		#region GetFilesAsync Tests
-
-		[Fact]
-		public async Task GetFilesAsync_WithValidMeetingId_ReturnsFiles()
-		{
-			// Arrange
-			var meetingId = 1234567890L;
-
-			var mockHttp = new MockHttpMessageHandler();
-			mockHttp.Expect(HttpMethod.Get, Utils.GetZoomApiUri("past_meetings", meetingId.ToString(), "files"))
-				.Respond("application/json", MEETING_FILES_JSON);
-
-			var logger = _outputHelper.ToLogger<IZoomClient>();
-			var client = Utils.GetFluentClient(mockHttp, logger: logger);
-			var pastMeetings = new PastMeetings(client);
-
-			// Act
-#pragma warning disable CS0618 // Type or member is obsolete
-			var result = await pastMeetings.GetFilesAsync(meetingId, TestContext.Current.CancellationToken);
-#pragma warning restore CS0618 // Type or member is obsolete
-
-			// Assert
-			mockHttp.VerifyNoOutstandingExpectation();
-			mockHttp.VerifyNoOutstandingRequest();
-			result.ShouldNotBeNull();
-			result.Length.ShouldBe(2);
-			result[0].Name.ShouldBe("document.pdf");
-			result[0].Size.ShouldBe(1024000);
-			result[1].Name.ShouldBe("presentation.pptx");
-			result[1].Size.ShouldBe(2048000);
 		}
 
 		#endregion
