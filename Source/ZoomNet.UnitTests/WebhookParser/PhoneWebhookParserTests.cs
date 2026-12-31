@@ -386,7 +386,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.CallElements.ShouldNotBeNull();
 			parsedEvent.CallElements.ShouldHaveSingleItem();
 
-			VerifyCallElement(parsedEvent.CallElements[0], id: null, callPathId: null);
+			VerifyCallElement(parsedEvent.CallElements[0], id: null, callPathId: null, direction: CallLogDirection.Outbound);
 		}
 
 		[Fact]
@@ -423,7 +423,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Recordings.ShouldNotBeNull();
 			parsedEvent.Recordings.ShouldHaveSingleItem();
 
-			VerifyPhoneCallRecording(parsedEvent.Recordings[0]);
+			VerifyPhoneCallRecording(parsedEvent.Recordings[0], downloadUrl: "https://zoom.us/v2/phone/recording/download/the-file-id-of-the-recording");
 		}
 
 		[Fact]
@@ -436,7 +436,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			parsedEvent.Recordings.ShouldNotBeNull();
 			parsedEvent.Recordings.ShouldHaveSingleItem();
 
-			VerifyPhoneCallRecording(parsedEvent.Recordings[0], userId: "w0RChiauQeqRlv5fgxYULQ");
+			VerifyPhoneCallRecording(parsedEvent.Recordings[0], userId: "w0RChiauQeqRlv5fgxYULQ", downloadUrl: "https://some.url.com");
 		}
 
 		[Fact]
@@ -1010,7 +1010,8 @@ namespace ZoomNet.UnitTests.WebhookParser
 			string callElementId = CallElementId,
 			string callHistoryUuid = CallHistoryId,
 			string id = "20231008-0f5c57cd-49a7-467d-9570-a012316edbb7",
-			string callPathId = "20231008-e13e793c-a5fb-4e8b-884b-b0c1e867a9c6")
+			string callPathId = "20231008-e13e793c-a5fb-4e8b-884b-b0c1e867a9c6",
+			CallLogDirection direction = CallLogDirection.Inbound)
 		{
 			callElement.ShouldNotBeNull();
 			callElement.CallElementId.ShouldBe(callElementId);
@@ -1021,7 +1022,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 			callElement.GroupId.ShouldBe("_sj190JDFasa19321_adA7");
 			callElement.ConnectType.ShouldBe(CallElementConnectType.Internal);
 			callElement.CallType.ShouldBe(CallElementCallType.General);
-			callElement.Direction.ShouldBe(CallLogDirection.Outbound);
+			callElement.Direction.ShouldBe(direction);
 			callElement.HideCallerId.ShouldBe(true);
 			callElement.EndToEnd.ShouldBe(false);
 
@@ -1171,7 +1172,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 		/// <summary>
 		/// Verify <see cref="PhoneCallRecording"/> properties.
 		/// </summary>
-		private static void VerifyPhoneCallRecording(PhoneCallRecording recording, bool transcriptRecording = false, string userId = "z8yCxjabcdEFGHfp8uQ")
+		private static void VerifyPhoneCallRecording(PhoneCallRecording recording, bool transcriptRecording = false, string userId = "z8yCxjabcdEFGHfp8uQ", string downloadUrl = "https://zoom.us/v2/phone/recording_transcript/the-id-of-the-recording")
 		{
 			VerifyPhoneCallRecordingSimple(recording, userId);
 
@@ -1195,7 +1196,7 @@ namespace ZoomNet.UnitTests.WebhookParser
 				recording.CallerDidNumber.ShouldBe("+12055967465");
 				recording.CalleeDidNumber.ShouldBe("+15104381494");
 
-				recording.DownloadUrl.ShouldBe("https://zoom.us/v2/phone/recording/download/the-file-id-of-the-recording");
+				recording.DownloadUrl.ShouldBe(downloadUrl);
 				recording.TranscriptDownloadUrl.ShouldBeNull();
 			}
 			else
