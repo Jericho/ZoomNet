@@ -23,7 +23,16 @@
     "user_id": "Ih3wZpAjTlitZcAhuYRbxg"
   },
   "device": {
-    "device_profile_id": "J352JVkNRpyAgUaurxmrsh"
+    "device_profile_id": "J352JVkNRpyAgUaurxmrsh",
+    "camera_control_mode": {
+      "enabled_modes": [
+        "manual",
+        "auto_framing",
+        "multi_focus"
+      ],
+      "default_mode": "multi_focus",
+      "manual_mode_default_position": false
+    }
   },
   "setup": {
     "checkin_and_checkout": {

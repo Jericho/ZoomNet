@@ -20892,13 +20892,20 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;support_email&quot;: &quot;contact-it@example.com&quot;,
         ///    &quot;support_phone&quot;: &quot;18798769876&quot;
         ///  },
+        ///  &quot;device&quot;: {
+        ///    &quot;camera_control_mode&quot;: {
+        ///      &quot;enabled_modes&quot;: [
+        ///        &quot;manual&quot;,
+        ///        &quot;auto_framing&quot;,
+        ///        &quot;multi_focus&quot;
+        ///      ],
+        ///      &quot;default_mode&quot;: &quot;multi_focus&quot;,
+        ///      &quot;manual_mode_default_position&quot;: false
+        ///    }
+        ///  },
         ///  &quot;setup&quot;: {
         ///    &quot;apply_background_image_to_all_displays&quot;: true,
-        ///    &quot;background_image_info&quot;: [
-        ///      {
-        ///        &quot;display_id&quot;: &quot;zoom_rooms_display1&quot;,
-        ///        &quot;content_id&quot;: &quot;zrd9DycNSxK6K4dEUS6z-g&quot;,
-        ///        &quot;download_url&quot;: &quot;https://zoom.us/file/Sq2mdxqRQ9eq7wmD5TFD6g?jwt=eyJ0eXAiOiJKV1QiLCJrIjoiaHRlNU05dDciLCJ6bV9za20iOiJ6bV9vMm0iLC [rest of string was truncated]&quot;;.
+        ///    &quot;background_image_info&quot; [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string rooms_account_profile_GET {
             get {
@@ -21306,11 +21313,14 @@ namespace ZoomNet.UnitTests.Properties {
         ///    &quot;timezone&quot;: &quot;Asia/Shanghai&quot;,
         ///    &quot;parent_location_id&quot;: &quot;_HaPEsvmRNmOL4xF9ODXdw&quot;
         ///  },
-        ///  &quot;setup&quot;: {
-        ///    &quot;apply_background_image_to_all_displays&quot;: true,
-        ///    &quot;background_image_info&quot;: [
-        ///      {
-        ///        &quot;display_id&quot;: &quot;zoom_rooms_display1&quot;, [rest of string was truncated]&quot;;.
+        ///  &quot;device&quot;: {
+        ///    &quot;camera_control_mode&quot;: {
+        ///      &quot;enabled_modes&quot;: [
+        ///        &quot;manual&quot;,
+        ///        &quot;auto_framing&quot;,
+        ///        &quot;multi_focus&quot;
+        ///      ],
+        ///     [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string rooms_locations__locationId__GET {
             get {

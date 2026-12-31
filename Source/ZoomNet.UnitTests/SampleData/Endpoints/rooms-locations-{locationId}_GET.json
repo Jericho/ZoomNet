@@ -10,6 +10,17 @@
     "timezone": "Asia/Shanghai",
     "parent_location_id": "_HaPEsvmRNmOL4xF9ODXdw"
   },
+  "device": {
+    "camera_control_mode": {
+      "enabled_modes": [
+        "manual",
+        "auto_framing",
+        "multi_focus"
+      ],
+      "default_mode": "multi_focus",
+      "manual_mode_default_position": false
+    }
+  },
   "setup": {
     "apply_background_image_to_all_displays": true,
     "background_image_info": [
