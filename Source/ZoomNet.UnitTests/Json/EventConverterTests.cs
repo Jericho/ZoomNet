@@ -21,7 +21,7 @@ namespace ZoomNet.UnitTests.Json
     ""type"": 1,
     ""repeat_interval"": 1,
     ""weekly_days"": ""1,2,3"",
-    ""monthly_days"": 1,
+    ""monthly_days"": [10,20],
     ""monthly_week_day"": 1,
     ""end_times"": 1,
     ""end_date_time"": ""2026-12-01T18:31:41.046Z"",
